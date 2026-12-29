@@ -43,7 +43,12 @@ export default function RegisterPage() {
           "Account created! Please check your email inbox to confirm your address before signing in."
         );
       } else {
-        router.push("/dashboard");
+        const nextParam = new URLSearchParams(window.location.search).get("next");
+        const safeNext =
+          nextParam && nextParam.startsWith("/") && !nextParam.startsWith("//")
+            ? nextParam
+            : null;
+        router.push(safeNext || "/dashboard");
         router.refresh();
       }
     } catch {

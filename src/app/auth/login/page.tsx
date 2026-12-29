@@ -28,7 +28,14 @@ export default function LoginPage() {
       if (!res.ok) {
         setError(data.error || "Sign in failed.");
       } else {
-        router.push(data.user?.role === "admin" ? "/admin" : "/dashboard");
+        const nextParam = new URLSearchParams(window.location.search).get("next");
+        const safeNext =
+          nextParam && nextParam.startsWith("/") && !nextParam.startsWith("//")
+            ? nextParam
+            : null;
+        router.push(
+          safeNext || (data.user?.role === "admin" ? "/admin" : "/dashboard")
+        );
         router.refresh();
       }
     } catch {

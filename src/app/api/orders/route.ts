@@ -48,6 +48,14 @@ export async function POST(request: Request) {
   }
 
   try {
+    const session = await getCurrentSession();
+    if (!session) {
+      return NextResponse.json(
+        { error: "Please sign in to submit an order." },
+        { status: 401 }
+      );
+    }
+
     const body = await request.json();
     const parsed = OrderSchema.safeParse(body);
     if (!parsed.success) {
@@ -57,7 +65,6 @@ export async function POST(request: Request) {
       );
     }
 
-    const session = await getCurrentSession();
     const d = parsed.data;
 
     const safeUploads = (d.uploads || [])

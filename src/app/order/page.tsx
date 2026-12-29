@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { getCurrentSession } from "@/lib/auth/session";
 import {
   getSiteSettings,
@@ -24,8 +25,17 @@ export default async function OrderPage({
   searchParams: Promise<{ template?: string; package?: string; category?: string }>;
 }) {
   const params = await searchParams;
-  const [session, categories, templates, packages, settings] = await Promise.all([
-    getCurrentSession(),
+  const session = await getCurrentSession();
+  if (!session) {
+    const qs = new URLSearchParams();
+    if (params.template) qs.set("template", params.template);
+    if (params.package) qs.set("package", params.package);
+    if (params.category) qs.set("category", params.category);
+    const nextPath = qs.toString() ? `/order?${qs.toString()}` : "/order";
+    redirect(`/auth/login?next=${encodeURIComponent(nextPath)}`);
+  }
+
+  const [categories, templates, packages, settings] = await Promise.all([
     listCategories(),
     listTemplates(),
     listPackages(),

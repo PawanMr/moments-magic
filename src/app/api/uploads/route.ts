@@ -2,6 +2,7 @@ import crypto from "crypto";
 import fs from "fs";
 import path from "path";
 import { NextResponse } from "next/server";
+import { getCurrentSession } from "@/lib/auth/session";
 import { createSupabaseAdminClient, isSupabaseServiceConfigured } from "@/lib/supabase/server";
 import { checkRateLimit, getClientIdentifier } from "@/lib/security/rate-limit";
 
@@ -46,6 +47,14 @@ export async function POST(request: Request) {
   }
 
   try {
+    const session = await getCurrentSession();
+    if (!session) {
+      return NextResponse.json(
+        { error: "Authentication required to upload images." },
+        { status: 401 }
+      );
+    }
+
     const formData = await request.formData();
     const files = [
       ...formData.getAll("files"),

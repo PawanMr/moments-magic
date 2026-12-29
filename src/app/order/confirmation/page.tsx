@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
 import { getCurrentSession, verifyOrderAccessToken } from "@/lib/auth/session";
 import { getOrderById, getSiteSettings } from "@/lib/db/repository";
@@ -14,10 +15,19 @@ export default async function OrderConfirmationPage({
   searchParams: Promise<{ order?: string; id?: string; token?: string; cancelled?: string }>;
 }) {
   const params = await searchParams;
-  const [session, settings] = await Promise.all([
-    getCurrentSession(),
-    getSiteSettings(),
-  ]);
+  const session = await getCurrentSession();
+  if (!session) {
+    const qs = new URLSearchParams();
+    if (params.order) qs.set("order", params.order);
+    if (params.id) qs.set("id", params.id);
+    if (params.token) qs.set("token", params.token);
+    const nextPath = qs.toString()
+      ? `/order/confirmation?${qs.toString()}`
+      : "/order/confirmation";
+    redirect(`/auth/login?next=${encodeURIComponent(nextPath)}`);
+  }
+
+  const settings = await getSiteSettings();
 
   const rawOrder = params.id ? await getOrderById(params.id) : null;
   const canViewOrder = Boolean(
