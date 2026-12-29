@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#F6EDE5"/>
+  <rect x="210" y="140" width="380" height="320" rx="26" fill="#FFFCF8" stroke="#DFCCB9" stroke-width="2"/>
+  <!-- Velvet Ring Box Silhouette -->
+  <rect x="330" y="220" width="140" height="125" rx="22" fill="#A66C72"/>
+  <rect x="342" y="232" width="116" height="101" rx="16" fill="#C68F91"/>
+  <circle cx="400" cy="285" r="24" stroke="#F6EDE5" stroke-width="4" fill="none"/>
+  <polygon points="400,247 412,260 400,273 388,260" fill="#FFFCF8" stroke="#C5A46D" stroke-width="1.5"/>
+  <text x="400" y="405" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="26" fill="#352923">She Said Yes</text>
+</svg>

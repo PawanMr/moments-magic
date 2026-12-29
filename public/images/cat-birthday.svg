@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFCF8"/>
+      <stop offset="100%" stop-color="#F6EDE5"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E6CA95"/>
+      <stop offset="100%" stop-color="#B9914F"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <!-- Balloons -->
+  <ellipse cx="185" cy="195" rx="52" ry="64" fill="#C68F91" opacity="0.82"/>
+  <ellipse cx="168" cy="175" rx="14" ry="22" fill="#FFFCF8" opacity="0.35"/>
+  <path d="M185 259 Q175 340 205 420" stroke="#C5A46D" stroke-width="1.5"/>
+  <ellipse cx="620" cy="175" rx="48" ry="58" fill="#C5A46D" opacity="0.78"/>
+  <ellipse cx="605" cy="158" rx="12" ry="18" fill="#FFFCF8" opacity="0.35"/>
+  <path d="M620 233 Q635 320 605 410" stroke="#C5A46D" stroke-width="1.5"/>
+  <ellipse cx="265" cy="145" rx="38" ry="46" fill="#EAD4C4" stroke="#C5A46D" stroke-width="1.5"/>
+  <path d="M265 191 Q255 280 280 390" stroke="#C5A46D" stroke-width="1.2"/>
+  <!-- Tiered Luxury Cake -->
+  <ellipse cx="400" cy="490" rx="150" ry="20" fill="#DFCCB9"/>
+  <rect x="285" y="395" width="230" height="88" rx="12" fill="#FFFCF8" stroke="#DFCCB9" stroke-width="2"/>
+  <rect x="318" y="325" width="164" height="72" rx="10" fill="#F6EDE5" stroke="#DFCCB9" stroke-width="2"/>
+  <rect x="348" y="268" width="104" height="58" rx="8" fill="#FFFCF8" stroke="#C5A46D" stroke-width="1.5"/>
+  <path d="M285 415 Q342 440 400 415 Q458 440 515 415" stroke="#C68F91" stroke-width="4" fill="none"/>
+  <path d="M318 345 Q359 365 400 345 Q441 365 482 345" stroke="url(#gold)" stroke-width="3" fill="none"/>
+  <!-- Candles -->
+  <rect x="372" y="222" width="8" height="46" rx="3" fill="url(#gold)"/>
+  <rect x="396" y="214" width="8" height="54" rx="3" fill="#C68F91"/>
+  <rect x="420" y="222" width="8" height="46" rx="3" fill="url(#gold)"/>
+  <ellipse cx="376" cy="208" rx="6" ry="11" fill="#F5B841"/>
+  <ellipse cx="400" cy="200" rx="6" ry="11" fill="#F5B841"/>
+  <ellipse cx="424" cy="208" rx="6" ry="11" fill="#F5B841"/>
+  <!-- Confetti -->
+  <circle cx="140" cy="110" r="5" fill="#C5A46D"/>
+  <circle cx="670" cy="110" r="6" fill="#C68F91"/>
+  <rect x="520" y="120" width="12" height="6" rx="2" transform="rotate(28 520 120)" fill="#C5A46D"/>
+  <rect x="310" y="105" width="12" height="6" rx="2" transform="rotate(-22 310 105)" fill="#A66C72"/>
+  <circle cx="480" cy="160" r="4" fill="#C5A46D"/>
+</svg>

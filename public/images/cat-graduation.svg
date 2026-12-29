@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#F6EDE5"/>
+  <rect x="170" y="100" width="460" height="400" rx="18" fill="#FFFCF8" stroke="#C5A46D" stroke-width="2"/>
+  <rect x="190" y="120" width="420" height="360" rx="12" stroke="#DFCCB9" stroke-width="1"/>
+  <!-- Graduation Cap & Laurel Crest -->
+  <polygon points="400,205 510,250 400,295 290,250" fill="#352923"/>
+  <path d="M335 270 L335 315 Q400 342 465 315 L465 270" fill="#4D3D35"/>
+  <line x1="490" y1="258" x2="490" y2="330" stroke="#C5A46D" stroke-width="3"/>
+  <circle cx="490" cy="336" r="8" fill="#C5A46D"/>
+  <path d="M285 370 Q400 420 515 370" stroke="#C5A46D" stroke-width="2" fill="none"/>
+  <text x="400" y="425" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="26" fill="#352923">Class Honors Celebration</text>
+</svg>

@@ -1,0 +1,64 @@
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { getInvitationBySlug } from "@/lib/db/repository";
+import { getCurrentSession } from "@/lib/auth/session";
+import { InvitationExperience } from "@/components/invitation/InvitationExperience";
+
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const invitation = await getInvitationBySlug(slug);
+  if (!invitation) {
+    return { title: "Invitation Not Found" };
+  }
+  const title = invitation.title;
+  const desc = invitation.config.message || "You are invited to an interactive celebration.";
+  const cover = invitation.config.photos?.[0] || "/images/hero-celebration.svg";
+
+  return {
+    title,
+    description: desc,
+    alternates: {
+      canonical: `/i/${slug}`,
+    },
+    robots: invitation.is_demo
+      ? { index: true, follow: true }
+      : { index: false, follow: false },
+    openGraph: {
+      title,
+      description: desc,
+      type: "website",
+      images: [cover],
+    },
+  };
+}
+
+export default async function PublicInvitationPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ preview?: string }>;
+}) {
+  const { slug } = await params;
+  const { preview } = await searchParams;
+
+  let invitation = await getInvitationBySlug(slug, false);
+  if (!invitation && preview === "1") {
+    const session = await getCurrentSession();
+    if (session?.role === "admin") {
+      invitation = await getInvitationBySlug(slug, true);
+    }
+  }
+
+  if (!invitation) {
+    notFound();
+  }
+
+  return <InvitationExperience invitation={invitation} />;
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#FFFCF8"/>
+  <circle cx="400" cy="300" r="240" fill="#F6EDE5"/>
+  <!-- Pastel Clouds -->
+  <g fill="#FFFFFF" stroke="#E5D5C5" stroke-width="1.5">
+    <path d="M210 275 Q210 238 248 238 Q265 212 300 222 Q335 212 350 242 Q380 246 380 275 Z"/>
+    <path d="M440 230 Q440 198 474 198 Q492 174 524 185 Q555 178 570 205 Q595 208 595 230 Z"/>
+  </g>
+  <!-- Crescent Moon & Stars -->
+  <path d="M420 270 A62 62 0 1 0 475 375 A48 48 0 1 1 420 270 Z" fill="#C5A46D" opacity="0.85"/>
+  <circle cx="315" cy="180" r="4" fill="#C5A46D"/>
+  <circle cx="495" cy="340" r="5" fill="#C68F91"/>
+  <circle cx="290" cy="370" r="4" fill="#C5A46D"/>
+  <text x="400" y="455" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="28" fill="#352923">Little Miracle</text>
+</svg>

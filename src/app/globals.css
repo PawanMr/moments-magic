@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+:root {
+  --mm-champagne: #f6ede5;
+  --mm-ivory: #fffcf8;
+  --mm-dusty-rose: #c68f91;
+  --mm-deep-rose: #a66c72;
+  --mm-gold: #c5a46d;
+  --mm-brown: #352923;
+  --mm-muted: #76645b;
+  --mm-border: #e7d8cb;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--mm-ivory);
+    color: var(--mm-brown);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--mm-ivory);
+    color: var(--mm-brown);
+    font-family: var(--font-dm-sans), var(--font-noto-sinhala), system-ui, sans-serif;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-serif-luxury {
+    font-family: var(--font-playfair), var(--font-noto-sinhala), Georgia, serif;
+  }
+}
+
+.luxury-card {
+  background: linear-gradient(180deg, #fffcf8 0%, #faf3ec 100%);
+  border: 1px solid var(--mm-border);
+  box-shadow: 0 14px 40px -18px rgba(53, 41, 35, 0.14);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #9c7942 0%, #c5a46d 45%, #a66c72 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

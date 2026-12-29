@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#FFFCF8"/>
+  <rect x="160" y="110" width="480" height="380" rx="16" fill="#F6EDE5" stroke="#C5A46D" stroke-width="1.5"/>
+  <path d="M160 130 L400 300 L640 130" fill="#FFFCF8" stroke="#DFCCB9" stroke-width="1.5"/>
+  <circle cx="400" cy="295" r="34" fill="#C68F91"/>
+  <circle cx="400" cy="295" r="26" stroke="#FFFCF8" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <text x="400" y="303" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="18" fill="#FFFCF8">With Love</text>
+  <text x="400" y="420" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="26" fill="#352923">Bespoke Digital Greetings</text>
+</svg>

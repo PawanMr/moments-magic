@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#F6EDE5"/>
+  <circle cx="400" cy="300" r="230" fill="#FFFCF8" stroke="#C5A46D" stroke-width="1.5" opacity="0.85"/>
+  <circle cx="400" cy="300" r="205" stroke="#DFCCB9" stroke-width="1" stroke-dasharray="5 5"/>
+  <!-- Champagne Flutes -->
+  <path d="M342 205 L368 205 L362 300 Q355 322 355 322 Q348 322 348 300 Z" fill="#F5DFC0" stroke="#C5A46D" stroke-width="2"/>
+  <line x1="355" y1="322" x2="355" y2="395" stroke="#C5A46D" stroke-width="2.5"/>
+  <ellipse cx="355" cy="396" rx="22" ry="5" fill="#C5A46D"/>
+  <path d="M432 205 L458 205 L452 300 Q445 322 445 322 Q438 322 438 300 Z" fill="#F5DFC0" stroke="#C5A46D" stroke-width="2"/>
+  <line x1="445" y1="322" x2="445" y2="395" stroke="#C5A46D" stroke-width="2.5"/>
+  <ellipse cx="445" cy="396" rx="22" ry="5" fill="#C5A46D"/>
+  <!-- Floating Hearts -->
+  <path d="M400 175 C400 160 380 155 375 170 C370 185 400 205 400 205 C400 205 430 185 425 170 C420 155 400 160 400 175 Z" fill="#C68F91"/>
+  <path d="M270 255 C270 247 258 244 255 252 C252 260 270 272 270 272 C270 272 288 260 285 252 C282 244 270 247 270 255 Z" fill="#A66C72" opacity="0.65"/>
+  <path d="M530 245 C530 237 518 234 515 242 C512 250 530 262 530 262 C530 262 548 250 545 242 C542 234 530 237 530 245 Z" fill="#C5A46D" opacity="0.7"/>
+  <text x="400" y="455" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="28" fill="#352923">Years of Grace</text>
+</svg>
