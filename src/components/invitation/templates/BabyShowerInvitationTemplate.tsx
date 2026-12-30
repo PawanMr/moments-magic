@@ -16,6 +16,7 @@ import {
   Star,
 } from "lucide-react";
 import { sanitizeSafeUrl } from "@/lib/security/sanitize";
+import { AnimatedCharacter } from "@/components/invitation/AnimatedCharacter";
 import { CountdownTimer } from "@/components/invitation/CountdownTimer";
 import { MusicPlayer } from "@/components/invitation/MusicPlayer";
 import { PhotoGallery } from "@/components/invitation/PhotoGallery";
@@ -300,6 +301,13 @@ export function BabyShowerInvitationTemplate({
           />
 
           <div className="relative z-10 space-y-6">
+            <AnimatedCharacter
+              type="baby-shower"
+              size="md"
+              primaryColor={primary}
+              accentColor={accent}
+              animationsEnabled={animationsActive}
+            />
             <CuteTeddyBearCrest
               goldColor={accent}
               pinkColor={softPink}

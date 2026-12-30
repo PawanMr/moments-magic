@@ -13,6 +13,7 @@ import {
   Wine,
 } from "lucide-react";
 import { sanitizeSafeUrl } from "@/lib/security/sanitize";
+import { AnimatedCharacter } from "@/components/invitation/AnimatedCharacter";
 import { CountdownTimer } from "@/components/invitation/CountdownTimer";
 import { MusicPlayer } from "@/components/invitation/MusicPlayer";
 import { PhotoGallery } from "@/components/invitation/PhotoGallery";
@@ -241,6 +242,14 @@ export function AnniversaryInvitationTemplate({
 
           <div className="relative z-10 space-y-6">
             <ChampagneToastCrest accent={accent} primary={primary} />
+
+            <AnimatedCharacter
+              type="anniversary"
+              size="md"
+              primaryColor={primary}
+              accentColor={accent}
+              animationsEnabled={animationsActive}
+            />
 
             {cfg.ageOrMilestone && (
               <div

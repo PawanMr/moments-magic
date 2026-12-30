@@ -14,6 +14,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { sanitizeSafeUrl } from "@/lib/security/sanitize";
+import { AnimatedCharacter } from "@/components/invitation/AnimatedCharacter";
 import { CountdownTimer } from "@/components/invitation/CountdownTimer";
 import { MusicPlayer } from "@/components/invitation/MusicPlayer";
 import { PhotoGallery } from "@/components/invitation/PhotoGallery";
@@ -348,14 +349,23 @@ export function BirthdayInvitationTemplate({
               <span>{displayTitle}</span>
             </div>
 
-            {/* Interactive Cake */}
-            <InteractiveBirthdayCake
-              primary={primary}
-              accent={accent}
-              animationsActive={animationsActive}
-              lang={lang}
-              onBlowConfetti={fireConfettiBurst}
-            />
+            {/* Interactive Cake + Animated Party Character */}
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <AnimatedCharacter
+                type="birthday"
+                size="md"
+                primaryColor={primary}
+                accentColor={accent}
+                animationsEnabled={animationsActive}
+              />
+              <InteractiveBirthdayCake
+                primary={primary}
+                accent={accent}
+                animationsActive={animationsActive}
+                lang={lang}
+                onBlowConfetti={fireConfettiBurst}
+              />
+            </div>
 
             {/* Milestone Age Medallion + Name */}
             <div className="space-y-3">

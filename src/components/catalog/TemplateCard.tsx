@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { Eye, Sparkles, Wand2 } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
+import { AnimatedCharacter } from "@/components/invitation/AnimatedCharacter";
 import type { Category, Template } from "@/types/database";
 
 const DEMO_SLUG_BY_TYPE: Record<string, string> = {
@@ -70,6 +71,15 @@ export function TemplateCard({
             <Sparkles className="w-3 h-3 text-[#C5A46D]" />
             {template.animation_style}
           </span>
+        </div>
+
+        <div className="absolute bottom-3 left-3 rounded-2xl bg-[#FFFCF8]/92 backdrop-blur-sm border border-[#E7D8CB] p-1 shadow-sm transition-transform duration-300 group-hover:scale-110">
+          <AnimatedCharacter
+            type={template.template_type}
+            size="sm"
+            primaryColor={template.default_palette?.primary}
+            accentColor={template.default_palette?.accent}
+          />
         </div>
 
         {onQuickPreview && (
