@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import {
@@ -122,6 +122,38 @@ function FloatingPetals({ primary, accent }: { primary: string; accent: string }
   );
 }
 
+function SriLankanPoruwaBackdrop({ accent, primary }: { accent: string; primary: string }) {
+  return (
+    <svg
+      viewBox="0 0 360 115"
+      className="w-full max-w-md mx-auto opacity-85 select-none"
+      fill="none"
+      aria-hidden="true"
+    >
+      {/* Left & Right Palm Fronds */}
+      <path d="M24 108 Q32 62 56 44" stroke={accent} strokeWidth="1.4" strokeOpacity="0.55" />
+      <path d="M56 44 Q40 42 32 52 M56 44 Q64 36 72 44 M56 44 Q46 32 42 34" stroke={accent} strokeWidth="1.2" strokeOpacity="0.45" />
+      <path d="M336 108 Q328 62 304 44" stroke={accent} strokeWidth="1.4" strokeOpacity="0.55" />
+      <path d="M304 44 Q320 42 328 52 M304 44 Q296 36 288 44 M304 44 Q314 32 318 34" stroke={accent} strokeWidth="1.2" strokeOpacity="0.45" />
+
+      {/* Traditional Poruwa Pavilion */}
+      <path d="M98 34 L180 12 L262 34 Z" fill="#F6EDE5" stroke={accent} strokeWidth="1.5" />
+      <path d="M110 34 Q180 44 250 34" stroke={primary} strokeWidth="1.4" strokeDasharray="3 3" />
+      <rect x="116" y="34" width="6" height="68" fill="#F6EDE5" stroke={accent} strokeWidth="1.2" />
+      <rect x="238" y="34" width="6" height="68" fill="#F6EDE5" stroke={accent} strokeWidth="1.2" />
+      <rect x="92" y="102" width="176" height="6" rx="2" fill={accent} fillOpacity="0.35" />
+
+      {/* Brass Oil Lamps (Pahana) */}
+      <line x1="76" y1="68" x2="76" y2="104" stroke={accent} strokeWidth="2" />
+      <ellipse cx="76" cy="105" rx="7" ry="2.2" fill={accent} />
+      <ellipse cx="76" cy="64" rx="2.2" ry="3.8" fill="#F4B942" />
+      <line x1="284" y1="68" x2="284" y2="104" stroke={accent} strokeWidth="2" />
+      <ellipse cx="284" cy="105" rx="7" ry="2.2" fill={accent} />
+      <ellipse cx="284" cy="64" rx="2.2" ry="3.8" fill="#F4B942" />
+    </svg>
+  );
+}
+
 export function WeddingInvitationTemplate({
   invitation,
   lang,
@@ -137,6 +169,7 @@ export function WeddingInvitationTemplate({
   const accent = cfg.palette?.accent || "#C5A46D";
   const animationsActive = cfg.animationsEnabled !== false && !prefersReducedMotion;
   const safeMapUrl = sanitizeSafeUrl(cfg.googleMapsUrl);
+  const [heartRevealed, setHeartRevealed] = useState(false);
 
   const displayTitle =
     lang === "si" && cfg.eventTitleSi
@@ -240,6 +273,9 @@ export function WeddingInvitationTemplate({
               <InterlockingRingsSvg accent={accent} primary={primary} />
             </div>
 
+            <p className="text-[10px] uppercase tracking-[0.28em] text-[#76645B] font-semibold">
+              {lang === "si" ? "දෙමාපිය ආශිර්වාදයෙන්" : "Together With Our Families"}
+            </p>
             <p className="text-[11px] uppercase tracking-[0.28em] text-[#A66C72] font-semibold">
               {displayTitle}
             </p>
@@ -350,7 +386,68 @@ export function WeddingInvitationTemplate({
                 </a>
               </div>
             )}
+
+            <div className="pt-2">
+              <SriLankanPoruwaBackdrop accent={accent} primary={primary} />
+            </div>
           </div>
+        </motion.section>
+
+        {/* SECTION 1B: INTERACTIVE GOLDEN HEART DATE REVEAL ("We are getting MARRIED") */}
+        <motion.section
+          {...revealMotion}
+          className="rounded-3xl border border-[#DFCCB9] bg-gradient-to-b from-[#FAF0EE] to-[#FFFCF8] p-8 sm:p-12 text-center shadow-sm space-y-5"
+        >
+          <p className="font-serif-luxury italic text-2xl sm:text-3xl text-[#A66C72]">
+            {lang === "si" ? "අපි විවාහ වෙමු" : "We are getting"}
+          </p>
+          <h2 className="font-serif-luxury text-3xl sm:text-5xl font-semibold tracking-[0.14em] uppercase text-[#352923]">
+            {lang === "si" ? "මංගල දිනය" : "Married"}
+          </h2>
+          <p className="text-xs uppercase tracking-[0.22em] text-[#76645B] max-w-md mx-auto leading-relaxed">
+            {lang === "si"
+              ? "අපගේ සතුට බෙදාගැනීමට ඔබ සැමට ආදරයෙන් ආරාධනා"
+              : "You are warmly invited to celebrate this milestone with us"}
+          </p>
+
+          <button
+            type="button"
+            onClick={() => setHeartRevealed((r) => !r)}
+            className="touch-manipulation group relative mx-auto flex items-center justify-center w-56 h-52 focus:outline-none"
+            aria-label="Tap golden heart to reveal wedding date"
+          >
+            <svg viewBox="0 0 200 185" className="w-full h-full drop-shadow-md" fill="none">
+              <path
+                d="M100 168 C100 168 18 118 18 60 C18 30 42 12 68 12 C84 12 96 22 100 32 C104 22 116 12 132 12 C158 12 182 30 182 60 C182 118 100 168 100 168 Z"
+                fill={heartRevealed ? "#FFFCF8" : "#E8CFA0"}
+                stroke={accent}
+                strokeWidth="4"
+                className="transition-colors duration-500"
+              />
+            </svg>
+            <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center pointer-events-none">
+              {heartRevealed ? (
+                <>
+                  <span className="text-[10px] uppercase tracking-[0.2em] text-[#A66C72] font-semibold">
+                    {lang === "si" ? "සුභ මොහොත" : "Save The Date"}
+                  </span>
+                  <span className="font-serif-luxury text-lg sm:text-xl font-semibold text-[#352923] mt-1">
+                    {cfg.eventDate || "Date TBA"}
+                  </span>
+                  {cfg.eventTime && (
+                    <span className="text-xs text-[#76645B] mt-0.5">{cfg.eventTime}</span>
+                  )}
+                </>
+              ) : (
+                <>
+                  <Sparkles className="w-5 h-5 text-[#352923] mb-1.5 group-hover:scale-110 transition-transform" />
+                  <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#352923]">
+                    {lang === "si" ? "දිනය බැලීමට ස්පර්ශ කරන්න" : "Tap To Reveal Date"}
+                  </span>
+                </>
+              )}
+            </div>
+          </button>
         </motion.section>
 
         {/* SECTION 2: WEDDING SCHEDULE / TIMELINE */}
