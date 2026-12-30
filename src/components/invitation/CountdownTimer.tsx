@@ -182,19 +182,19 @@ export function CountdownTimer({
 
   return (
     <div className="space-y-3">
-      <div className="grid grid-cols-4 gap-2 sm:gap-4 max-w-lg mx-auto">
+      <div className="grid grid-cols-4 gap-1.5 sm:gap-4 max-w-lg mx-auto">
         {units.map((u) => (
           <div
             key={u.label}
-            className="rounded-2xl border border-[#E7D8CB] bg-[#FFFCF8]/90 px-2 py-3 sm:py-4 text-center shadow-sm transition-transform hover:-translate-y-0.5"
+            className="rounded-2xl border border-[#E7D8CB] bg-[#FFFCF8]/90 px-1 sm:px-2 py-2.5 sm:py-4 text-center shadow-sm transition-transform hover:-translate-y-0.5"
           >
             <span
-              className="block font-serif-luxury text-2xl sm:text-4xl font-semibold tabular-nums"
+              className="block font-serif-luxury text-xl sm:text-4xl font-semibold tabular-nums"
               style={{ color: accentColor }}
             >
               {String(u.value).padStart(2, "0")}
             </span>
-            <span className="mt-1 block text-[11px] uppercase tracking-widest text-[#76645B]">
+            <span className="mt-1 block text-[9px] sm:text-[11px] uppercase tracking-wider sm:tracking-widest text-[#76645B] truncate">
               {u.label}
             </span>
           </div>

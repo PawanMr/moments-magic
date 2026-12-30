@@ -19,71 +19,13 @@ interface KandyanWeddingOpenerProps {
   onReveal: () => void;
 }
 
-function BlushOrchidCluster({
-  roseColor,
-  goldColor,
-  className = "",
-}: {
-  roseColor: string;
-  goldColor: string;
-  className?: string;
-}) {
-  return (
-    <svg
-      viewBox="0 0 200 200"
-      className={`pointer-events-none select-none ${className}`}
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M8 156 C38 100 88 46 184 12"
-        stroke={goldColor}
-        strokeOpacity="0.45"
-        strokeWidth="1.5"
-      />
-      <ellipse
-        cx="54"
-        cy="82"
-        rx="20"
-        ry="7.5"
-        transform="rotate(-35 54 82)"
-        fill={roseColor}
-        fillOpacity="0.2"
-      />
-      <ellipse
-        cx="104"
-        cy="42"
-        rx="16"
-        ry="6.5"
-        transform="rotate(-22 104 42)"
-        fill={goldColor}
-        fillOpacity="0.2"
-      />
-      {[
-        { cx: 38, cy: 42, r: 19 },
-        { cx: 74, cy: 28, r: 14 },
-        { cx: 26, cy: 82, r: 14 },
-        { cx: 120, cy: 20, r: 11 },
-      ].map((b, i) => (
-        <g key={i}>
-          <circle cx={b.cx - b.r * 0.4} cy={b.cy} r={b.r * 0.55} fill="#F7D6DB" fillOpacity="0.92" />
-          <circle cx={b.cx + b.r * 0.4} cy={b.cy} r={b.r * 0.55} fill="#F4C5CE" fillOpacity="0.9" />
-          <circle cx={b.cx} cy={b.cy - b.r * 0.35} r={b.r * 0.5} fill="#FFFCF8" fillOpacity="0.9" />
-          <circle cx={b.cx} cy={b.cy + b.r * 0.35} r={b.r * 0.5} fill={roseColor} fillOpacity="0.45" />
-          <circle cx={b.cx} cy={b.cy} r={b.r * 0.22} fill={goldColor} fillOpacity="0.85" />
-        </g>
-      ))}
-    </svg>
-  );
-}
-
-const FLOATING_PETALS_AND_SPARKLES = [
-  { left: "10%", top: "18%", kind: "petal", delay: 0, dur: 5.2 },
-  { left: "86%", top: "20%", kind: "sparkle", delay: 0.5, dur: 4.4 },
-  { left: "18%", top: "64%", kind: "sparkle", delay: 1.0, dur: 4.8 },
-  { left: "80%", top: "68%", kind: "petal", delay: 0.3, dur: 5.6 },
-  { left: "34%", top: "14%", kind: "petal", delay: 1.3, dur: 5.0 },
-  { left: "66%", top: "16%", kind: "sparkle", delay: 0.8, dur: 4.6 },
+const FLOATING_PETALS = [
+  { left: "8%", top: "24%", delay: 0, dur: 6.2, size: "w-4 h-4 sm:w-5 sm:h-5" },
+  { left: "88%", top: "22%", delay: 0.6, dur: 5.8, size: "w-3.5 h-3.5 sm:w-4 sm:h-4" },
+  { left: "16%", top: "56%", delay: 1.1, dur: 6.8, size: "w-3.5 h-3.5 sm:w-4 sm:h-4" },
+  { left: "82%", top: "58%", delay: 0.4, dur: 6.0, size: "w-4 h-4 sm:w-5 sm:h-5" },
+  { left: "30%", top: "14%", delay: 1.5, dur: 5.6, size: "w-3 h-3 sm:w-4 sm:h-4" },
+  { left: "70%", top: "16%", delay: 0.9, dur: 6.4, size: "w-3 h-3 sm:w-4 sm:h-4" },
 ];
 
 export function KandyanWeddingOpener({
@@ -101,6 +43,7 @@ export function KandyanWeddingOpener({
 }: KandyanWeddingOpenerProps) {
   const prefersReducedMotion = useReducedMotion();
   const [met, setMet] = useState(Boolean(prefersReducedMotion));
+  const [btnPressed, setBtnPressed] = useState(false);
 
   useEffect(() => {
     if (prefersReducedMotion) {
@@ -109,75 +52,92 @@ export function KandyanWeddingOpener({
     }
     const timer = window.setTimeout(() => {
       setMet(true);
-    }, 2200);
+    }, 2550);
     return () => window.clearTimeout(timer);
   }, [prefersReducedMotion]);
 
   const isEnvelopeOpening = stage === "breaking" || stage === "opening";
 
+  const handleOpenClick = () => {
+    setBtnPressed(true);
+    // Start music only on explicit user interaction if available and paused
+    if (hasMusic && onToggleMusic && !musicPlaying) {
+      onToggleMusic();
+    }
+    window.setTimeout(() => {
+      onReveal();
+    }, 160);
+  };
+
   return (
-    <div className="relative z-10 min-h-[82vh] w-full flex flex-col items-center justify-between px-4 py-10 sm:py-14 overflow-x-hidden overflow-y-hidden bg-gradient-to-b from-[#FFFCF8] via-[#FAF2EE] to-[#F7EAE7]">
-      {/* Top Pink Floral Corner Botanicals */}
-      <BlushOrchidCluster
-        roseColor={primaryColor}
-        goldColor={accentColor}
-        className="absolute top-0 left-0 w-36 h-36 sm:w-56 sm:h-56 opacity-90"
+    <div className="relative z-10 min-h-[calc(100svh-104px)] sm:min-h-[calc(100svh-60px)] w-full flex flex-col items-center justify-between px-4 pt-8 pb-5 sm:pt-12 sm:pb-7 overflow-hidden bg-gradient-to-b from-[#FFFCF8] via-[#FAF3F0] to-[#EFE7E6]">
+      {/* Watercolor Blush-Pink Orchid Floral Corners */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/images/wedding/watercolor-orchid-corner.png"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute top-0 left-0 w-36 sm:w-56 md:w-64 opacity-95"
       />
-      <BlushOrchidCluster
-        roseColor={primaryColor}
-        goldColor={accentColor}
-        className="absolute top-0 right-0 w-36 h-36 sm:w-56 sm:h-56 -scale-x-100 opacity-90"
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/images/wedding/watercolor-orchid-corner.png"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute top-0 right-0 w-36 sm:w-56 md:w-64 -scale-x-100 opacity-95"
       />
 
-      {/* Floating Rose Petals & Subtle Golden Sparkles */}
+      {/* Soft Floating Rose Petals */}
       {!prefersReducedMotion && (
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          {FLOATING_PETALS_AND_SPARKLES.map((p, idx) => (
+          {FLOATING_PETALS.map((p, idx) => (
             <motion.div
               key={idx}
               animate={{
-                y: [0, 18, 0],
-                x: [0, idx % 2 === 0 ? 10 : -10, 0],
-                rotate: [0, idx % 2 === 0 ? 22 : -22, 0],
-                opacity: [0.3, 0.78, 0.3],
+                y: [0, 22, 0],
+                x: [0, idx % 2 === 0 ? 12 : -12, 0],
+                rotate: [0, idx % 2 === 0 ? 28 : -28, 0],
+                opacity: [0.22, 0.65, 0.22],
               }}
               transition={{ repeat: Infinity, duration: p.dur, delay: p.delay, ease: "easeInOut" }}
               style={{ left: p.left, top: p.top }}
               className="absolute"
             >
-              {p.kind === "petal" ? (
-                <svg viewBox="0 0 20 20" className="w-4 h-4 sm:w-5 sm:h-5" fill="none">
-                  <path
-                    d="M10 2 C15 6 16 14 10 18 C4 14 5 6 10 2 Z"
-                    fill={primaryColor}
-                    fillOpacity="0.65"
-                  />
-                </svg>
-              ) : (
-                <Sparkles className="w-4 h-4" style={{ color: accentColor }} />
-              )}
+              <svg viewBox="0 0 20 20" className={p.size} fill="none">
+                <path
+                  d="M10 2 C15 6 16 14 10 18 C4 14 5 6 10 2 Z"
+                  fill={idx % 2 === 0 ? "#E6B8BC" : "#DFC9A4"}
+                  fillOpacity="0.72"
+                />
+              </svg>
             </motion.div>
           ))}
         </div>
       )}
 
-      {/* Top Couple Header */}
-      <div className="relative z-10 text-center space-y-2 pt-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E7D8CB] bg-[#FFFCF8]/90 px-4 py-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#A66C72] shadow-sm">
-          <Sparkles className="w-3 h-3 text-[#C5A46D]" />
-          {displayTitle || (lang === "si" ? "මංගල ආරාධනාව" : "Wedding Invitation")}
-        </span>
-        <h1 className="font-serif-luxury italic text-2xl sm:text-3xl text-[#352923]">
+      {/* Top Airy Couple Monogram & Title */}
+      <div className="relative z-10 text-center space-y-2 max-w-md mx-auto">
+        <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.28em] text-[#A66C72]">
+          {displayTitle || (lang === "si" ? "මංගල ආරාධනාව" : "The Wedding Celebration Of")}
+        </p>
+        <h1 className="font-serif-luxury italic text-3xl sm:text-4xl text-[#352923] tracking-tight">
           {displayPerson}
-          {displayPartner ? ` & ${displayPartner}` : ""}
+          {displayPartner ? (
+            <>
+              <span className="mx-2 not-italic text-2xl sm:text-3xl" style={{ color: accentColor }}>
+                &amp;
+              </span>
+              {displayPartner}
+            </>
+          ) : null}
         </h1>
 
         {hasMusic && onToggleMusic && (
-          <div className="pt-1">
+          <div className="pt-1.5">
             <button
               type="button"
               onClick={onToggleMusic}
-              className="touch-manipulation inline-flex items-center gap-1.5 rounded-full border border-[#E7D8CB] bg-[#FFFCF8]/90 px-3.5 py-1 text-[11px] font-semibold text-[#352923] hover:border-[#C5A46D] transition-colors"
+              className="touch-manipulation inline-flex items-center gap-1.5 rounded-full border border-[#E7D8CB] bg-[#FFFCF8]/85 backdrop-blur-sm px-3.5 py-1 text-[11px] font-semibold text-[#352923] hover:border-[#C5A46D] transition-colors shadow-sm"
               aria-label={musicPlaying ? "Pause wedding music" : "Play wedding music"}
             >
               {musicPlaying ? (
@@ -197,133 +157,115 @@ export function KandyanWeddingOpener({
         )}
       </div>
 
-      {/* Center Stage: Separate Groom & Bride PNGs Walking & Meeting */}
-      <div
-        className="relative z-10 w-full max-w-lg mx-auto my-6 min-h-[220px] sm:min-h-[260px] flex items-end justify-center"
-        style={{ perspective: "900px" }}
-      >
-        {/* Soft blush floor shadow */}
-        <div
-          className="pointer-events-none absolute left-10 right-10 bottom-1 h-5 rounded-full bg-[#C68F91]/25 blur-md"
-          aria-hidden="true"
-        />
-
-        {/* Romantic Heart appearing once they meet */}
-        {met && (
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.4, y: 12 }}
-            animate={
-              prefersReducedMotion
-                ? { opacity: 1 }
-                : { opacity: [0.65, 1, 0.75], scale: [0.95, 1.15, 1], y: [0, -8, 0] }
-            }
-            transition={{ repeat: Infinity, duration: 2.2, ease: "easeInOut" }}
-            className="pointer-events-none absolute top-1 left-1/2 -translate-x-1/2 z-20"
-            style={{ color: primaryColor }}
+      {/* Center Walking Stage: Separate Watercolor Groom & Bride Facing Each Other */}
+      <div className="relative z-10 w-full max-w-2xl mx-auto my-auto pt-2 pb-1 flex flex-col items-center justify-end">
+        <div className="relative w-full min-h-[220px] sm:min-h-[290px] flex items-end justify-center">
+          {/* Subtle floor contact blush shadow */}
+          <div
+            className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-1 w-64 sm:w-96 h-5 rounded-full bg-[#B98D8F]/20 blur-md"
             aria-hidden="true"
-          >
-            <Heart className="w-7 h-7 fill-current drop-shadow-sm" />
-          </motion.div>
-        )}
+          />
 
-        <div className="relative flex items-end justify-center gap-2 sm:gap-4">
-          {/* GROOM: Separate Image Element entering from left */}
-          <motion.div
-            initial={prefersReducedMotion ? false : { x: "-55vw", opacity: 0 }}
-            animate={
-              prefersReducedMotion
-                ? { x: 0, opacity: 1 }
-                : met
-                  ? { x: 0, opacity: 1, rotate: [0, 3, 2], rotateY: 12 }
-                  : {
-                      x: 0,
-                      opacity: 1,
-                      y: [0, -8, 0, -8, 0],
-                      rotate: [0, -2, 0, 2, 0],
-                    }
-            }
-            transition={
-              met
-                ? { duration: 0.7, ease: "easeOut" }
-                : {
-                    x: { duration: 2.15, ease: [0.22, 1, 0.36, 1] },
-                    opacity: { duration: 0.4 },
-                    y: { duration: 2.1, ease: "easeInOut" },
-                    rotate: { duration: 2.1, ease: "easeInOut" },
-                  }
-            }
-            className="relative"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/wedding-groom.png"
-              alt="Sri Lankan Kandyan Groom"
-              className="w-32 h-44 sm:w-44 sm:h-56 object-contain select-none drop-shadow-[0_12px_20px_rgba(53,41,35,0.12)]"
-            />
-          </motion.div>
+          {/* Romantic Sparkle Burst when Groom & Bride Meet */}
+          {met && (
+            <div
+              className={`pointer-events-none absolute top-4 sm:top-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center ${
+                prefersReducedMotion ? "" : "animate-sparkle-pop"
+              }`}
+              aria-hidden="true"
+            >
+              <div className="relative flex items-center justify-center">
+                <Sparkles className="w-7 h-7 sm:w-8 sm:h-8" style={{ color: accentColor }} />
+                <Heart
+                  className="w-4 h-4 fill-current absolute -top-2 -right-3"
+                  style={{ color: primaryColor }}
+                />
+                <Sparkles
+                  className="w-4 h-4 absolute -bottom-1 -left-4 opacity-80"
+                  style={{ color: primaryColor }}
+                />
+              </div>
+            </div>
+          )}
 
-          {/* BRIDE: Separate Image Element entering from right & turning towards groom */}
-          <motion.div
-            initial={prefersReducedMotion ? false : { x: "55vw", opacity: 0 }}
-            animate={
-              prefersReducedMotion
-                ? { x: 0, opacity: 1 }
-                : met
-                  ? { x: 0, opacity: 1, rotate: [0, -3, -2], rotateY: -12 }
-                  : {
-                      x: 0,
-                      opacity: 1,
-                      y: [0, -8, 0, -8, 0],
-                      rotate: [0, 2, 0, -2, 0],
-                    }
-            }
-            transition={
-              met
-                ? { duration: 0.7, ease: "easeOut" }
-                : {
-                    x: { duration: 2.15, ease: [0.22, 1, 0.36, 1] },
-                    opacity: { duration: 0.4 },
-                    y: { duration: 2.1, ease: "easeInOut" },
-                    rotate: { duration: 2.1, ease: "easeInOut" },
-                  }
-            }
-            className="relative"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/wedding-bride.png"
-              alt="Sri Lankan Kandyan Bride"
-              className="w-36 h-44 sm:w-48 sm:h-56 object-contain select-none -scale-x-100 drop-shadow-[0_12px_20px_rgba(53,41,35,0.12)]"
-            />
-          </motion.div>
+          {/* Groom & Bride Separate Character Layers */}
+          <div className="relative flex items-end justify-center gap-0 sm:gap-2">
+            {/* GROOM: Bottom-left walking right with CSS keyframe animation */}
+            <div
+              className={`relative ${
+                prefersReducedMotion ? "" : "animate-groom-walk"
+              }`}
+            >
+              <div
+                className={`relative origin-bottom ${
+                  prefersReducedMotion
+                    ? ""
+                    : met
+                      ? "animate-meet-left"
+                      : "animate-stride-left"
+                }`}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/wedding/kandyan-groom-walk.png"
+                  alt="Sri Lankan Kandyan Groom walking toward the bride"
+                  className="w-36 h-48 sm:w-48 sm:h-64 md:w-56 md:h-72 object-contain object-bottom select-none drop-shadow-[0_14px_22px_rgba(53,41,35,0.14)]"
+                />
+              </div>
+            </div>
+
+            {/* BRIDE: Bottom-right walking left facing the groom with subtle dress sway */}
+            <div
+              className={`relative ${
+                prefersReducedMotion ? "" : "animate-bride-walk"
+              }`}
+            >
+              <div
+                className={`relative origin-bottom ${
+                  prefersReducedMotion
+                    ? ""
+                    : met
+                      ? "animate-meet-right"
+                      : "animate-stride-right"
+                }`}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/wedding/kandyan-bride-walk.png"
+                  alt="Sri Lankan Kandyan Bride walking toward the groom"
+                  className="w-40 h-48 sm:w-56 sm:h-64 md:w-64 md:h-72 object-contain object-bottom select-none drop-shadow-[0_14px_22px_rgba(53,41,35,0.14)]"
+                />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Bottom Reveal: Appears after Groom & Bride arrive */}
-      <div className="relative z-20 w-full max-w-xs mx-auto min-h-[104px] flex items-center justify-center">
+      {/* Bottom Frosted Glass Pill Button matching reference aesthetic */}
+      <div className="relative z-20 w-full max-w-sm mx-auto min-h-[88px] flex items-center justify-center pt-1">
         <AnimatePresence>
           {met && !isEnvelopeOpening && (
             <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 16, scale: 0.94 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 18, scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, scale: btnPressed ? 0.95 : 1 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
               className="w-full"
             >
               <button
                 type="button"
-                onClick={onReveal}
+                onClick={handleOpenClick}
                 aria-label="Open Invitation"
-                className={`touch-manipulation w-full rounded-[2rem] border border-[#E7D8CB] bg-[#FFFCF8]/90 backdrop-blur-md px-6 py-5 hover:border-[#C5A46D] hover:-translate-y-0.5 transition-all ${
+                className={`touch-manipulation group w-full rounded-[2.5rem] border border-[#FFFCF8]/90 bg-[#FBF7F4]/85 backdrop-blur-md px-7 py-4 sm:py-5 hover:bg-[#FFFCF8]/95 hover:-translate-y-0.5 active:scale-[0.98] transition-all shadow-[0_18px_45px_-20px_rgba(118,90,82,0.3)] ${
                   prefersReducedMotion ? "" : "animate-reveal-glow"
                 }`}
               >
-                <span className="flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-[0.28em] text-[#A66C72]">
-                  <Heart className="w-3.5 h-3.5 fill-current text-[#C68F91]" />
-                  <span>{lang === "si" ? "ආරාධනාව විවෘත කරන්න" : "Open Invitation"}</span>
+                <span className="block text-sm sm:text-[15px] font-semibold uppercase tracking-[0.32em] text-[#8E3A47]">
+                  {lang === "si" ? "ආරාධනාව විවෘත කරන්න" : "OPEN INVITATION"}
                 </span>
-                <span className="mt-1.5 block text-[10px] uppercase tracking-[0.22em] text-[#76645B]">
-                  {lang === "si" ? "බැලීමට ස්පර්ශ කරන්න" : "Tap to Reveal"}
+                <span className="mx-auto my-2 block h-px w-10 bg-[#C5A46D]/60 group-hover:w-16 transition-all duration-300" />
+                <span className="block text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.26em] text-[#6E5C53]">
+                  {lang === "si" ? "බැලීමට ස්පර්ශ කරන්න" : "TAP TO REVEAL"}
                 </span>
               </button>
             </motion.div>
@@ -331,7 +273,7 @@ export function KandyanWeddingOpener({
         </AnimatePresence>
       </div>
 
-      {/* Envelope Opening Transition Overlay when OPEN INVITATION is clicked */}
+      {/* Cream & Gold Envelope Opening Transition Overlay */}
       <AnimatePresence>
         {isEnvelopeOpening && (
           <motion.div
@@ -339,33 +281,33 @@ export function KandyanWeddingOpener({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35 }}
-            className="fixed inset-0 z-40 flex items-center justify-center bg-[#FAF1EF]/85 backdrop-blur-sm p-6"
+            className="fixed inset-0 z-40 flex items-center justify-center bg-[#FAF1EF]/88 backdrop-blur-sm p-6"
             aria-hidden="true"
           >
             <motion.div
               initial={{ scale: 0.88, y: 24 }}
-              animate={{ scale: 1.04, y: -10 }}
+              animate={{ scale: 1.05, y: -10 }}
               transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
               className="relative w-full max-w-sm h-56 rounded-2xl border border-[#DFCCB9] bg-gradient-to-b from-[#FFFCF8] to-[#F3E6DC] shadow-2xl overflow-hidden flex items-center justify-center"
             >
               <motion.div
                 initial={{ rotateX: 0 }}
                 animate={{ rotateX: 175 }}
-                transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
                 style={{ transformOrigin: "top center" }}
                 className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#FFFFFF] to-[#F4E9E0] border-b border-[#DFCCB9]"
               />
               <motion.div
                 initial={{ y: 30, opacity: 0 }}
-                animate={{ y: -26, opacity: 1 }}
-                transition={{ delay: 0.2, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                animate={{ y: -24, opacity: 1 }}
+                transition={{ delay: 0.18, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                 className="relative z-10 w-4/5 rounded-xl border border-[#C5A46D]/60 bg-[#FFFCF8] p-4 text-center shadow-md"
               >
                 <p className="font-serif-luxury italic text-lg text-[#352923]">
                   {displayPerson}
                   {displayPartner ? ` & ${displayPartner}` : ""}
                 </p>
-                <p className="text-[10px] uppercase tracking-[0.2em] text-[#A66C72] mt-1">
+                <p className="text-[10px] uppercase tracking-[0.22em] text-[#A66C72] mt-1">
                   {lang === "si" ? "ආරාධනාව විවෘත වෙමින්..." : "Unveiling Invitation..."}
                 </p>
               </motion.div>
