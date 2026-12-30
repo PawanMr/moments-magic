@@ -25,7 +25,6 @@ export function AnimatedCharacter({
   const active = animationsEnabled && !prefersReducedMotion;
   const dims = size === "sm" ? "w-16 h-14" : "w-44 h-32 sm:w-52 sm:h-36";
 
-  // 3D Shared Gradients & Soft Drop Shadow
   const sharedDefs = (
     <defs>
       <radialGradient id="skin3d" cx="38%" cy="32%" r="68%">
@@ -59,8 +58,8 @@ export function AnimatedCharacter({
     </defs>
   );
 
-  // WEDDING & ENGAGEMENT: 3D-shaded Couple Kissing with floating hearts
-  if (type === "wedding" || type === "engagement") {
+  // 1. WEDDING: 3D Couple Kissing with rising hearts
+  if (type === "wedding") {
     return (
       <div
         className={`inline-flex items-center justify-center select-none ${dims} ${className}`}
@@ -70,7 +69,6 @@ export function AnimatedCharacter({
           {sharedDefs}
           <ellipse cx="90" cy="108" rx="58" ry="6" fill="#352923" fillOpacity="0.12" />
 
-          {/* Rising 3D Hearts */}
           <motion.path
             d="M90 28 C90 23 82 21 80 26 C78 32 90 39 90 39 C90 39 102 32 100 26 C98 21 90 23 90 28 Z"
             fill="url(#rose3d)"
@@ -95,7 +93,6 @@ export function AnimatedCharacter({
             style={{ originX: "106px", originY: "20px" }}
           />
 
-          {/* Groom */}
           <motion.g
             filter="url(#charShadow)"
             animate={active ? { x: [0, 7, 7, 0], rotate: [0, 5, 5, 0] } : undefined}
@@ -113,7 +110,6 @@ export function AnimatedCharacter({
             <path d="M75 74 Q85 78 89 74" stroke="url(#hairDark3d)" strokeWidth="4.8" strokeLinecap="round" />
           </motion.g>
 
-          {/* Bride */}
           <motion.g
             filter="url(#charShadow)"
             animate={active ? { x: [0, -7, -7, 0], rotate: [0, -5, -5, 0] } : undefined}
@@ -136,7 +132,63 @@ export function AnimatedCharacter({
     );
   }
 
-  // ANNIVERSARY: 3D Couple Kissing + Sparkles
+  // 2. ENGAGEMENT: 3D Romantic Proposal with Sparkling Ring Box
+  if (type === "engagement") {
+    return (
+      <div
+        className={`inline-flex items-center justify-center select-none ${dims} ${className}`}
+        aria-hidden="true"
+      >
+        <svg viewBox="0 0 180 120" className="w-full h-full" fill="none">
+          {sharedDefs}
+          <ellipse cx="90" cy="108" rx="58" ry="6" fill="#352923" fillOpacity="0.12" />
+
+          {/* Kneeling Partner holding sparkling ring box */}
+          <motion.g
+            filter="url(#charShadow)"
+            animate={active ? { x: [0, 4, 0] } : undefined}
+            transition={{ repeat: Infinity, duration: 2.8, ease: "easeInOut" }}
+          >
+            <path d="M44 84 L68 84 L74 104 L42 104 Z" fill="url(#hairDark3d)" />
+            <path d="M46 66 Q58 62 68 68 L68 88 L46 88 Z" fill="url(#hairDark3d)" />
+            <circle cx="58" cy="50" r="14" fill="url(#skin3d)" />
+            <path d="M44 48 C45 35 70 35 72 47 C66 41 51 41 44 48 Z" fill="url(#hairDark3d)" />
+            <circle cx="63" cy="49" r="1.6" fill="#352923" />
+            <path d="M58 55 Q62 58 66 55" stroke="#8A5E4B" strokeWidth="1.5" strokeLinecap="round" />
+            {/* Extended arm + velvet ring box */}
+            <path d="M66 72 L86 68" stroke="url(#hairDark3d)" strokeWidth="4.5" strokeLinecap="round" />
+            <rect x="85" y="61" width="12" height="10" rx="2.5" fill="url(#rose3d)" />
+            <polygon points="91,52 95,57 91,61 87,57" fill="#E3F5FF" stroke={accentColor} strokeWidth="1" />
+          </motion.g>
+
+          {/* Sparkling Diamond Glow */}
+          <motion.path
+            d="M91 40 L93 45 L98 47 L93 49 L91 54 L89 49 L84 47 L89 45 Z"
+            fill="url(#gold3d)"
+            animate={active ? { scale: [0.8, 1.35, 0.8], opacity: [0.4, 1, 0.4] } : undefined}
+            transition={{ repeat: Infinity, duration: 1.7 }}
+            style={{ originX: "91px", originY: "47px" }}
+          />
+
+          {/* Partner cheering happily */}
+          <motion.g
+            filter="url(#charShadow)"
+            animate={active ? { y: [0, -4, 0] } : undefined}
+            transition={{ repeat: Infinity, duration: 2.4, ease: "easeInOut" }}
+          >
+            <path d="M108 66 Q122 61 134 66 L140 104 L102 104 Z" fill="url(#rose3d)" />
+            <circle cx="121" cy="47" r="14.5" fill="url(#skin3d)" />
+            <path d="M107 45 C109 32 134 32 135 46 C129 39 114 39 107 45 Z" fill="url(#hairDark3d)" />
+            <path d="M112 46 Q115 44 118 46" stroke="#352923" strokeWidth="1.6" strokeLinecap="round" />
+            <circle cx="115" cy="52" r="2.6" fill="#F08A95" fillOpacity="0.65" />
+            <path d="M109 73 Q100 66 102 58" stroke="url(#skin3d)" strokeWidth="4" strokeLinecap="round" />
+          </motion.g>
+        </svg>
+      </div>
+    );
+  }
+
+  // 3. ANNIVERSARY: 3D Couple Clinking Champagne Flutes
   if (type === "anniversary") {
     return (
       <div
@@ -148,49 +200,53 @@ export function AnimatedCharacter({
           <ellipse cx="90" cy="108" rx="58" ry="6" fill="#352923" fillOpacity="0.12" />
 
           <motion.path
-            d="M90 24 C90 19 82 17 80 22 C78 28 90 36 90 36 C90 36 102 28 100 22 C98 17 90 19 90 24 Z"
+            d="M90 22 C90 17 82 15 80 20 C78 26 90 34 90 34 C90 34 102 26 100 20 C98 15 90 17 90 22 Z"
             fill="url(#rose3d)"
             filter="url(#charShadow)"
-            animate={
-              active
-                ? { y: [6, -12, -18], opacity: [0, 1, 0], scale: [0.7, 1.18, 0.85] }
-                : undefined
-            }
-            transition={{ repeat: Infinity, duration: 3.0, ease: "easeInOut" }}
-            style={{ originX: "90px", originY: "26px" }}
+            animate={active ? { y: [4, -10, -16], opacity: [0, 1, 0], scale: [0.7, 1.2, 0.85] } : undefined}
+            transition={{ repeat: Infinity, duration: 2.8, ease: "easeInOut" }}
+            style={{ originX: "90px", originY: "24px" }}
           />
 
+          {/* Partner 1 + Flute */}
           <motion.g
             filter="url(#charShadow)"
-            animate={active ? { x: [0, 6, 6, 0], rotate: [0, 4, 4, 0] } : undefined}
-            transition={{ repeat: Infinity, duration: 3.0, times: [0, 0.35, 0.65, 1] }}
-            style={{ originX: "68px", originY: "104px" }}
+            animate={active ? { rotate: [0, 4, 0] } : undefined}
+            transition={{ repeat: Infinity, duration: 2.6, ease: "easeInOut" }}
+            style={{ originX: "58px", originY: "104px" }}
           >
-            <path d="M53 67 Q68 62 81 68 L83 105 L51 105 Z" fill="url(#rose3d)" />
-            <circle cx="67" cy="48" r="15" fill="url(#skin3d)" />
-            <path d="M52 46 C52 32 79 30 82 44 C76 38 60 38 52 46 Z" fill="url(#hairDark3d)" />
-            <path d="M70 47 Q74 44.5 78 47" stroke="#352923" strokeWidth="1.7" strokeLinecap="round" />
-            <circle cx="71" cy="53" r="3" fill="#F08A95" fillOpacity="0.6" />
+            <path d="M44 67 Q58 62 70 68 L72 105 L42 105 Z" fill="url(#rose3d)" />
+            <circle cx="57" cy="48" r="14.5" fill="url(#skin3d)" />
+            <path d="M43 46 C43 32 69 30 72 44 C66 38 50 38 43 46 Z" fill="url(#hairDark3d)" />
+            <path d="M60 47 Q63.5 44.5 67 47" stroke="#352923" strokeWidth="1.7" strokeLinecap="round" />
+            <circle cx="62" cy="53" r="2.6" fill="#F08A95" fillOpacity="0.6" />
+            <path d="M68 74 L83 64" stroke="url(#skin3d)" strokeWidth="4" strokeLinecap="round" />
+            <polygon points="81,50 89,50 86,62 84,62" fill="#F8E7BF" stroke={accentColor} strokeWidth="1.2" />
+            <line x1="85" y1="62" x2="85" y2="68" stroke={accentColor} strokeWidth="1.4" />
           </motion.g>
 
+          {/* Partner 2 + Flute */}
           <motion.g
             filter="url(#charShadow)"
-            animate={active ? { x: [0, -6, -6, 0], rotate: [0, -4, -4, 0] } : undefined}
-            transition={{ repeat: Infinity, duration: 3.0, times: [0, 0.35, 0.65, 1] }}
-            style={{ originX: "112px", originY: "104px" }}
+            animate={active ? { rotate: [0, -4, 0] } : undefined}
+            transition={{ repeat: Infinity, duration: 2.6, ease: "easeInOut" }}
+            style={{ originX: "122px", originY: "104px" }}
           >
-            <path d="M97 68 Q112 63 125 68 L131 105 L93 105 Z" fill="url(#ivory3d)" stroke={primaryColor} strokeWidth="1.2" />
-            <circle cx="111" cy="49" r="15" fill="url(#skin3d)" />
-            <path d="M96 47 C98 33 125 33 126 48 C120 40 103 40 96 47 Z" fill="url(#hairDark3d)" />
-            <path d="M101 48 Q105 45.5 109 48" stroke="#352923" strokeWidth="1.7" strokeLinecap="round" />
-            <circle cx="106" cy="54" r="3" fill="#F08A95" fillOpacity="0.65" />
+            <path d="M108 68 Q122 63 135 68 L140 105 L104 105 Z" fill="url(#ivory3d)" stroke={primaryColor} strokeWidth="1.2" />
+            <circle cx="121" cy="49" r="14.5" fill="url(#skin3d)" />
+            <path d="M107 47 C109 33 134 33 135 48 C129 40 114 40 107 47 Z" fill="url(#hairDark3d)" />
+            <path d="M111 48 Q114.5 45.5 118 48" stroke="#352923" strokeWidth="1.7" strokeLinecap="round" />
+            <circle cx="116" cy="54" r="2.6" fill="#F08A95" fillOpacity="0.65" />
+            <path d="M110 74 L97 64" stroke="url(#skin3d)" strokeWidth="4" strokeLinecap="round" />
+            <polygon points="91,50 99,50 96,62 94,62" fill="#F8E7BF" stroke={accentColor} strokeWidth="1.2" />
+            <line x1="95" y1="62" x2="95" y2="68" stroke={accentColor} strokeWidth="1.4" />
           </motion.g>
         </svg>
       </div>
     );
   }
 
-  // BABY SHOWER: 3D Parents & Teddy on Cloud
+  // 4. BABY SHOWER: 3D Parents & Teddy on Cloud
   if (type === "baby-shower") {
     return (
       <div
@@ -255,7 +311,142 @@ export function AnimatedCharacter({
     );
   }
 
-  // BIRTHDAY & CELEBRATIONS: 3D-shaded Friends Cutting & Feeding Cake Together
+  // 5. GRADUATION: 3D Graduate Scholar tossing mortarboard cap & holding diploma
+  if (type === "graduation") {
+    return (
+      <div
+        className={`inline-flex items-center justify-center select-none ${dims} ${className}`}
+        aria-hidden="true"
+      >
+        <svg viewBox="0 0 180 120" className="w-full h-full" fill="none">
+          {sharedDefs}
+          <ellipse cx="90" cy="108" rx="48" ry="6" fill="#352923" fillOpacity="0.12" />
+
+          {/* Tossed Mortarboard Cap */}
+          <motion.g
+            filter="url(#charShadow)"
+            animate={active ? { y: [0, -14, 0], rotate: [0, -12, 0] } : undefined}
+            transition={{ repeat: Infinity, duration: 2.6, ease: "easeInOut" }}
+            style={{ originX: "90px", originY: "26px" }}
+          >
+            <polygon points="90,14 66,24 90,34 114,24" fill="url(#hairDark3d)" stroke={accentColor} strokeWidth="1.2" />
+            <rect x="78" y="27" width="24" height="8" rx="2" fill="url(#hairDark3d)" />
+            <path d="M111 24 L115 38" stroke="url(#gold3d)" strokeWidth="2.2" strokeLinecap="round" />
+            <circle cx="115" cy="40" r="2.6" fill="url(#gold3d)" />
+          </motion.g>
+
+          {/* Graduate Scholar */}
+          <motion.g
+            filter="url(#charShadow)"
+            animate={active ? { y: [0, -3, 0] } : undefined}
+            transition={{ repeat: Infinity, duration: 2.6, ease: "easeInOut" }}
+          >
+            {/* Academic Gown + Gold Stole */}
+            <path d="M68 68 Q90 62 112 68 L118 104 L62 104 Z" fill="url(#hairDark3d)" />
+            <path d="M80 65 L86 104 M100 65 L94 104" stroke="url(#gold3d)" strokeWidth="4.5" strokeLinecap="round" />
+            {/* Head */}
+            <circle cx="90" cy="49" r="15.5" fill="url(#skin3d)" />
+            <path d="M75 46 C77 33 103 33 105 46 C99 39 81 39 75 46 Z" fill="url(#hairDark3d)" />
+            <path d="M82 48 Q84.5 45.5 87 48" stroke="#352923" strokeWidth="1.6" strokeLinecap="round" />
+            <path d="M93 48 Q95.5 45.5 98 48" stroke="#352923" strokeWidth="1.6" strokeLinecap="round" />
+            <path d="M86 55 Q90 59 94 55" stroke="#8A5E4B" strokeWidth="1.6" strokeLinecap="round" />
+            <circle cx="80" cy="53" r="2.6" fill="#F08A95" fillOpacity="0.55" />
+            <circle cx="100" cy="53" r="2.6" fill="#F08A95" fillOpacity="0.55" />
+            {/* Diploma Scroll in hand */}
+            <path d="M111 76 L126 68" stroke="url(#skin3d)" strokeWidth="4.5" strokeLinecap="round" />
+            <rect x="122" y="54" width="8" height="22" rx="3" transform="rotate(24 122 54)" fill="url(#ivory3d)" stroke={accentColor} strokeWidth="1.2" />
+            <line x1="120" y1="64" x2="128" y2="67" stroke={primaryColor} strokeWidth="2.5" />
+          </motion.g>
+
+          {/* Celebratory Stars */}
+          <motion.path
+            d="M46 28 L48 33 L53 35 L48 37 L46 42 L44 37 L39 35 L44 33 Z"
+            fill="url(#gold3d)"
+            animate={active ? { opacity: [0.35, 1, 0.35], scale: [0.8, 1.2, 0.8] } : undefined}
+            transition={{ repeat: Infinity, duration: 2.1 }}
+            style={{ originX: "46px", originY: "35px" }}
+          />
+        </svg>
+      </div>
+    );
+  }
+
+  // 6. GREETING CARD: 3D Fluffy Bunny hugging a wax-sealed letter & flower
+  if (type === "greeting-card") {
+    return (
+      <div
+        className={`inline-flex items-center justify-center select-none ${dims} ${className}`}
+        aria-hidden="true"
+      >
+        <svg viewBox="0 0 180 120" className="w-full h-full" fill="none">
+          {sharedDefs}
+          <ellipse cx="90" cy="108" rx="46" ry="6" fill="#352923" fillOpacity="0.12" />
+
+          <motion.g
+            filter="url(#charShadow)"
+            animate={active ? { y: [0, -4, 0] } : undefined}
+            transition={{ repeat: Infinity, duration: 2.8, ease: "easeInOut" }}
+          >
+            {/* Floppy Bunny Ears */}
+            <motion.ellipse
+              cx="76"
+              cy="28"
+              rx="6.5"
+              ry="16"
+              transform="rotate(-12 76 28)"
+              fill="url(#ivory3d)"
+              stroke="#DFCCB9"
+              strokeWidth="1.2"
+              animate={active ? { rotate: [-12, -18, -12] } : undefined}
+              transition={{ repeat: Infinity, duration: 2.4 }}
+              style={{ originX: "80px", originY: "42px" }}
+            />
+            <ellipse cx="76" cy="28" rx="3.2" ry="10" transform="rotate(-12 76 28)" fill="#F7D6DB" />
+            <motion.ellipse
+              cx="104"
+              cy="28"
+              rx="6.5"
+              ry="16"
+              transform="rotate(12 104 28)"
+              fill="url(#ivory3d)"
+              stroke="#DFCCB9"
+              strokeWidth="1.2"
+              animate={active ? { rotate: [12, 18, 12] } : undefined}
+              transition={{ repeat: Infinity, duration: 2.4 }}
+              style={{ originX: "100px", originY: "42px" }}
+            />
+            <ellipse cx="104" cy="28" rx="3.2" ry="10" transform="rotate(12 104 28)" fill="#F7D6DB" />
+
+            {/* Bunny Body & Head */}
+            <ellipse cx="90" cy="84" rx="20" ry="18" fill="url(#ivory3d)" stroke="#DFCCB9" strokeWidth="1.2" />
+            <circle cx="90" cy="54" r="18" fill="url(#ivory3d)" stroke="#DFCCB9" strokeWidth="1.2" />
+            <circle cx="83" cy="52" r="2" fill="#352923" />
+            <circle cx="97" cy="52" r="2" fill="#352923" />
+            <circle cx="83.6" cy="51.4" r="0.65" fill="#FFFFFF" />
+            <circle cx="97.6" cy="51.4" r="0.65" fill="#FFFFFF" />
+            <ellipse cx="90" cy="56" rx="2.8" ry="2" fill="url(#rose3d)" />
+            <circle cx="77" cy="56" r="2.8" fill="#F7B2BE" fillOpacity="0.7" />
+            <circle cx="103" cy="56" r="2.8" fill="#F7B2BE" fillOpacity="0.7" />
+
+            {/* Wax-sealed Letter held in paws */}
+            <rect x="74" y="72" width="32" height="22" rx="4" fill="#FAF0EE" stroke={accentColor} strokeWidth="1.3" />
+            <path d="M74 74 L90 85 L106 74" stroke={accentColor} strokeWidth="1.2" />
+            <circle cx="90" cy="85" r="4" fill="url(#rose3d)" />
+          </motion.g>
+
+          <motion.path
+            d="M126 36 C126 32 121 30 119 34 C117 38 126 44 126 44 C126 44 135 38 133 34 C131 30 126 32 126 36 Z"
+            fill="url(#rose3d)"
+            animate={active ? { y: [0, -6, 0], scale: [1, 1.15, 1] } : undefined}
+            transition={{ repeat: Infinity, duration: 2.2 }}
+            style={{ originX: "126px", originY: "36px" }}
+          />
+        </svg>
+      </div>
+    );
+  }
+
+  // 7. BIRTHDAY: 3D Friends Cutting & Feeding Cake Together
   return (
     <div
       className={`inline-flex items-center justify-center select-none ${dims} ${className}`}

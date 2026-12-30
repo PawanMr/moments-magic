@@ -285,6 +285,36 @@ VALUES
     }'::jsonb
   ),
   (
+    'nadia-graduation-2026',
+    'Nadia’s Graduation Celebration (Demo)',
+    'graduation',
+    'en',
+    'published',
+    TRUE,
+    NOW(),
+    '{
+      "demoLabel": "Sample Demo Invitation",
+      "eventTitle": "Class of 2027 Honours Dinner",
+      "eventTitleSi": "උපාධි උත්සව සැමරුම් රාත්‍රී භෝජන සංග්‍රහය",
+      "personName": "Nadia Wijesinghe",
+      "ageOrMilestone": "BSc Honours in Architecture",
+      "eventDate": "2027-07-09",
+      "eventTime": "6:30 PM",
+      "venueName": "Mount Lavinia Hotel — Governor’s Terrace",
+      "venueAddress": "100 Hotel Road, Dehiwala-Mount Lavinia",
+      "googleMapsUrl": "https://maps.google.com/?q=Mount+Lavinia+Hotel",
+      "message": "Late nights turned into bright horizons. Please join family and friends to celebrate Nadia’s graduation dinner by the sea.",
+      "messageSi": "නාඩියාගේ උපාධි ජයග්‍රහණය සැමරීම සඳහා ගල්කිස්ස මහ හෝටලයේදී අප හා එක්වන්න.",
+      "dressCode": "Smart Evening Attire",
+      "palette": { "primary": "#C5A46D", "accent": "#352923", "background": "#FFFCF8", "text": "#352923" },
+      "animationsEnabled": true,
+      "countdownEnabled": true,
+      "rsvpEnabled": true,
+      "musicTrack": "champagne-waltz",
+      "photos": ["/images/cat-graduation.svg"]
+    }'::jsonb
+  ),
+  (
     'warm-wishes-greeting-card',
     'Warm Seasonal Wishes Greeting Card (Demo)',
     'greeting-card',
