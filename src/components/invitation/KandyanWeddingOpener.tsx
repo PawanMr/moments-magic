@@ -110,6 +110,31 @@ export function KandyanWeddingOpener({
         />
 
         <svg viewBox="0 0 320 200" className="w-full h-auto" fill="none">
+          <defs>
+            <radialGradient id="kandyanSkin3d" cx="38%" cy="32%" r="68%">
+              <stop offset="0%" stopColor="#FFE5D4" />
+              <stop offset="65%" stopColor="#EDBFA3" />
+              <stop offset="100%" stopColor="#CF9676" />
+            </radialGradient>
+            <radialGradient id="kandyanHair3d" cx="35%" cy="25%" r="75%">
+              <stop offset="0%" stopColor="#5C443A" />
+              <stop offset="70%" stopColor="#352923" />
+              <stop offset="100%" stopColor="#1B120F" />
+            </radialGradient>
+            <radialGradient id="kandyanGold3d" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stopColor="#F8E7BF" />
+              <stop offset="55%" stopColor={accentColor} />
+              <stop offset="100%" stopColor="#8E6C33" />
+            </radialGradient>
+            <linearGradient id="kandyanIvory3d" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#FFFFFF" />
+              <stop offset="65%" stopColor="#F8EFE6" />
+              <stop offset="100%" stopColor="#DFCCB9" />
+            </linearGradient>
+            <filter id="kandyanShadow" x="-15%" y="-15%" width="130%" height="140%">
+              <feDropShadow dx="0" dy="4" stdDeviation="3" floodColor="#352923" floodOpacity="0.18" />
+            </filter>
+          </defs>
           {/* Floating Heart when they meet */}
           <motion.path
             d="M160 54 C160 47 150 44 147 51 C144 59 160 69 160 69 C160 69 176 59 173 51 C170 44 160 47 160 54 Z"
@@ -128,6 +153,7 @@ export function KandyanWeddingOpener({
 
           {/* LEFT: Kandyan Nilame Groom walking right */}
           <motion.g
+            filter="url(#kandyanShadow)"
             initial={active ? { x: -45, opacity: 0 } : false}
             animate={
               isMovingCloser
@@ -153,12 +179,13 @@ export function KandyanWeddingOpener({
             {/* Gold Sash */}
             <rect x="74" y="126" width="36" height="6" rx="2" fill={accentColor} />
             {/* Head */}
-            <circle cx="92" cy="76" r="15.5" fill="#E9C3AC" />
+            <circle cx="92" cy="76" r="15.5" fill="url(#kandyanSkin3d)" />
             {/* Traditional Kandyan Crown (Thorappuwa) */}
-            <path d="M76 70 Q92 52 108 70 Z" fill={accentColor} stroke="#9B7436" strokeWidth="1.2" />
+            <path d="M76 70 Q92 52 108 70 Z" fill="url(#kandyanGold3d)" stroke="#9B7436" strokeWidth="1.2" />
             <circle cx="92" cy="54" r="3.5" fill="#A66C72" />
             {/* Face */}
-            <circle cx="96" cy="75" r="1.6" fill="#352923" />
+            <circle cx="96" cy="75" r="1.8" fill="#352923" />
+            <circle cx="96.6" cy="74.4" r="0.6" fill="#FFFFFF" />
             <path d="M91 82 Q95 85 99 82" stroke="#8A5E4B" strokeWidth="1.5" strokeLinecap="round" />
             <circle cx="98" cy="79" r="2.5" fill={primaryColor} fillOpacity="0.45" />
             {/* Outstretched Hand toward bride */}
@@ -168,6 +195,7 @@ export function KandyanWeddingOpener({
 
           {/* RIGHT: Sri Lankan Osariya Bride walking left */}
           <motion.g
+            filter="url(#kandyanShadow)"
             initial={active ? { x: 45, opacity: 0 } : false}
             animate={
               isMovingCloser
@@ -188,15 +216,16 @@ export function KandyanWeddingOpener({
             <path d="M214 98 Q228 94 242 98 L244 128 L212 128 Z" fill="#FFFCF8" stroke={accentColor} strokeWidth="1.3" />
             <path d="M238 98 L214 132 L224 134 L244 102 Z" fill="#F8E7EA" stroke={accentColor} strokeWidth="1" />
             {/* Head */}
-            <circle cx="228" cy="77" r="15" fill="#E9C3AC" />
+            <circle cx="228" cy="77" r="15" fill="url(#kandyanSkin3d)" />
             {/* Hair & Jasmine Konde */}
-            <path d="M213 75 C215 61 241 61 243 75 C236 68 220 68 213 75 Z" fill="#352923" />
-            <circle cx="242" cy="72" r="6" fill="#352923" />
+            <path d="M213 75 C215 61 241 61 243 75 C236 68 220 68 213 75 Z" fill="url(#kandyanHair3d)" />
+            <circle cx="242" cy="72" r="6" fill="url(#kandyanHair3d)" />
             <circle cx="242" cy="72" r="4" fill="#FFFCF8" stroke={accentColor} strokeWidth="0.8" />
             {/* Nalalpata Headpiece */}
-            <circle cx="225" cy="65" r="2.2" fill={accentColor} />
+            <circle cx="225" cy="65" r="2.2" fill="url(#kandyanGold3d)" />
             {/* Face */}
-            <circle cx="223" cy="76" r="1.6" fill="#352923" />
+            <circle cx="223" cy="76" r="1.8" fill="#352923" />
+            <circle cx="223.6" cy="75.4" r="0.6" fill="#FFFFFF" />
             <path d="M220 82 Q223.5 85 227 82" stroke="#8A5E4B" strokeWidth="1.5" strokeLinecap="round" />
             <circle cx="221" cy="80" r="2.5" fill={primaryColor} fillOpacity="0.55" />
             {/* Bouquet in hand */}

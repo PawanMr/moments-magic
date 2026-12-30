@@ -23,12 +23,43 @@ export function AnimatedCharacter({
 }: AnimatedCharacterProps) {
   const prefersReducedMotion = useReducedMotion();
   const active = animationsEnabled && !prefersReducedMotion;
-  const dims =
-    size === "sm"
-      ? "w-16 h-14"
-      : "w-40 h-28 sm:w-48 sm:h-32";
+  const dims = size === "sm" ? "w-16 h-14" : "w-44 h-32 sm:w-52 sm:h-36";
 
-  // WEDDING & ENGAGEMENT: Cute couple leaning in for a sweet kiss with floating hearts
+  // 3D Shared Gradients & Soft Drop Shadow
+  const sharedDefs = (
+    <defs>
+      <radialGradient id="skin3d" cx="38%" cy="32%" r="68%">
+        <stop offset="0%" stopColor="#FFE8D9" />
+        <stop offset="65%" stopColor="#F1C5AC" />
+        <stop offset="100%" stopColor="#D79F82" />
+      </radialGradient>
+      <radialGradient id="hairDark3d" cx="35%" cy="25%" r="75%">
+        <stop offset="0%" stopColor="#5D463B" />
+        <stop offset="65%" stopColor="#352923" />
+        <stop offset="100%" stopColor="#1E1511" />
+      </radialGradient>
+      <radialGradient id="gold3d" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stopColor="#F3DFB2" />
+        <stop offset="55%" stopColor={accentColor} />
+        <stop offset="100%" stopColor="#8E6C33" />
+      </radialGradient>
+      <radialGradient id="rose3d" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stopColor="#F8D8DC" />
+        <stop offset="55%" stopColor={primaryColor} />
+        <stop offset="100%" stopColor="#8D5259" />
+      </radialGradient>
+      <linearGradient id="ivory3d" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stopColor="#FFFFFF" />
+        <stop offset="60%" stopColor="#F8EFE6" />
+        <stop offset="100%" stopColor="#DFCCB9" />
+      </linearGradient>
+      <filter id="charShadow" x="-15%" y="-15%" width="130%" height="140%">
+        <feDropShadow dx="0" dy="3" stdDeviation="2.4" floodColor="#352923" floodOpacity="0.18" />
+      </filter>
+    </defs>
+  );
+
+  // WEDDING & ENGAGEMENT: 3D-shaded Couple Kissing with floating hearts
   if (type === "wedding" || type === "engagement") {
     return (
       <div
@@ -36,112 +67,76 @@ export function AnimatedCharacter({
         aria-hidden="true"
       >
         <svg viewBox="0 0 180 120" className="w-full h-full" fill="none">
-          {/* Soft floor shadow */}
-          <ellipse cx="90" cy="106" rx="54" ry="6" fill={accentColor} fillOpacity="0.16" />
+          {sharedDefs}
+          <ellipse cx="90" cy="108" rx="58" ry="6" fill="#352923" fillOpacity="0.12" />
 
-          {/* Floating Hearts rising when they kiss */}
+          {/* Rising 3D Hearts */}
           <motion.path
-            d="M90 30 C90 25 83 23 81 28 C79 33 90 40 90 40 C90 40 101 33 99 28 C97 23 90 25 90 30 Z"
-            fill={primaryColor}
+            d="M90 28 C90 23 82 21 80 26 C78 32 90 39 90 39 C90 39 102 32 100 26 C98 21 90 23 90 28 Z"
+            fill="url(#rose3d)"
+            filter="url(#charShadow)"
             animate={
               active
-                ? { y: [8, -14, -22], opacity: [0, 1, 0], scale: [0.6, 1.15, 0.85] }
+                ? { y: [8, -14, -22], opacity: [0, 1, 0], scale: [0.65, 1.2, 0.85] }
                 : undefined
             }
             transition={{ repeat: Infinity, duration: 3.2, ease: "easeInOut" }}
-            style={{ originX: "90px", originY: "32px" }}
+            style={{ originX: "90px", originY: "30px" }}
           />
           <motion.path
-            d="M104 20 C104 17 100 16 99 19 C98 22 104 26 104 26 C104 26 110 22 109 19 C108 16 104 17 104 20 Z"
-            fill={accentColor}
+            d="M106 19 C106 16 101 15 100 18 C99 21 106 25 106 25 C106 25 113 21 112 18 C111 15 106 16 106 19 Z"
+            fill="url(#gold3d)"
             animate={
               active
-                ? { y: [10, -10, -18], opacity: [0, 0.95, 0], scale: [0.5, 1, 0.7] }
+                ? { y: [10, -10, -18], opacity: [0, 0.95, 0], scale: [0.55, 1, 0.7] }
                 : undefined
             }
-            transition={{ repeat: Infinity, duration: 3.2, delay: 0.5, ease: "easeInOut" }}
-            style={{ originX: "104px", originY: "21px" }}
+            transition={{ repeat: Infinity, duration: 3.2, delay: 0.45, ease: "easeInOut" }}
+            style={{ originX: "106px", originY: "20px" }}
           />
 
-          {/* Left Partner (Groom) leaning right to kiss */}
+          {/* Groom */}
           <motion.g
+            filter="url(#charShadow)"
             animate={active ? { x: [0, 7, 7, 0], rotate: [0, 5, 5, 0] } : undefined}
-            transition={{
-              repeat: Infinity,
-              duration: 3.2,
-              times: [0, 0.35, 0.65, 1],
-              ease: "easeInOut",
-            }}
-            style={{ originX: "68px", originY: "102px" }}
+            transition={{ repeat: Infinity, duration: 3.2, times: [0, 0.35, 0.65, 1], ease: "easeInOut" }}
+            style={{ originX: "68px", originY: "104px" }}
           >
-            {/* Suit */}
-            <path d="M54 66 Q68 62 80 68 L82 103 L52 103 Z" fill="#352923" />
-            <polygon points="63,66 71,66 67,79" fill="#FFFCF8" />
-            {/* Bowtie */}
-            <polygon points="63,66 67,68.5 63,71" fill={accentColor} />
-            <polygon points="71,66 67,68.5 71,71" fill={accentColor} />
-            {/* Head */}
-            <circle cx="67" cy="48" r="15" fill="#F5D6C3" />
-            {/* Hair */}
-            <path d="M52 46 C52 33 78 31 82 44 C76 39 60 39 52 46 Z" fill="#352923" />
-            {/* Happy closed eye */}
-            <path
-              d="M70 47 Q73.5 44.5 77 47"
-              stroke="#352923"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-            />
-            {/* Rosy cheek */}
-            <circle cx="71" cy="52" r="2.8" fill={primaryColor} fillOpacity="0.55" />
-            {/* Gentle arm around */}
-            <path
-              d="M74 74 Q84 78 88 74"
-              stroke="#352923"
-              strokeWidth="4.5"
-              strokeLinecap="round"
-            />
+            <path d="M53 66 Q68 61 81 68 L83 105 L51 105 Z" fill="url(#hairDark3d)" />
+            <polygon points="63,66 72,66 67.5,81" fill="url(#ivory3d)" />
+            <polygon points="63,66 67.5,68.5 63,71" fill="url(#gold3d)" />
+            <polygon points="72,66 67.5,68.5 72,71" fill="url(#gold3d)" />
+            <circle cx="67" cy="47" r="15.5" fill="url(#skin3d)" />
+            <path d="M51 45 C51 31 79 29 83 43 C77 37 59 37 51 45 Z" fill="url(#hairDark3d)" />
+            <path d="M70 46 Q74 43 78 46" stroke="#352923" strokeWidth="1.7" strokeLinecap="round" />
+            <circle cx="72" cy="52" r="3" fill="#F08A95" fillOpacity="0.55" />
+            <path d="M75 74 Q85 78 89 74" stroke="url(#hairDark3d)" strokeWidth="4.8" strokeLinecap="round" />
           </motion.g>
 
-          {/* Right Partner (Bride) leaning left to kiss */}
+          {/* Bride */}
           <motion.g
+            filter="url(#charShadow)"
             animate={active ? { x: [0, -7, -7, 0], rotate: [0, -5, -5, 0] } : undefined}
-            transition={{
-              repeat: Infinity,
-              duration: 3.2,
-              times: [0, 0.35, 0.65, 1],
-              ease: "easeInOut",
-            }}
-            style={{ originX: "112px", originY: "102px" }}
+            transition={{ repeat: Infinity, duration: 3.2, times: [0, 0.35, 0.65, 1], ease: "easeInOut" }}
+            style={{ originX: "112px", originY: "104px" }}
           >
-            {/* Veil */}
-            <path d="M114 34 Q134 48 130 84 Q118 76 112 52 Z" fill="#FFFCF8" fillOpacity="0.9" stroke="#E7D8CB" strokeWidth="1" />
-            {/* Gown */}
-            <path d="M98 68 Q112 64 124 68 L132 103 L92 103 Z" fill="#FFFCF8" stroke={accentColor} strokeWidth="1.3" />
-            {/* Bouquet */}
-            <circle cx="96" cy="80" r="5" fill={primaryColor} />
-            <circle cx="100" cy="77" r="3.5" fill="#F3CBD4" />
-            {/* Head */}
-            <circle cx="111" cy="49" r="14.5" fill="#F5D6C3" />
-            {/* Hair bun & crown */}
-            <path d="M97 47 C99 34 124 34 125 48 C119 41 104 41 97 47 Z" fill="#4A342B" />
-            <circle cx="124" cy="41" r="5.5" fill="#4A342B" />
-            <path d="M104 35 L108 31 L112 35" stroke={accentColor} strokeWidth="1.6" strokeLinecap="round" />
-            {/* Happy closed eye */}
-            <path
-              d="M101 48 Q104.5 45.5 108 48"
-              stroke="#352923"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-            />
-            {/* Rosy cheek */}
-            <circle cx="106" cy="53" r="2.8" fill={primaryColor} fillOpacity="0.65" />
+            <path d="M114 32 Q136 47 132 85 Q120 77 112 52 Z" fill="url(#ivory3d)" fillOpacity="0.92" />
+            <path d="M97 68 Q112 63 125 68 L133 105 L91 105 Z" fill="url(#ivory3d)" stroke={accentColor} strokeWidth="1.2" />
+            <circle cx="96" cy="80" r="5.5" fill="url(#rose3d)" />
+            <circle cx="101" cy="77" r="3.8" fill="#FFF7F8" />
+            <circle cx="111" cy="48" r="15" fill="url(#skin3d)" />
+            <path d="M96 46 C98 32 125 32 126 47 C120 39 103 39 96 46 Z" fill="url(#hairDark3d)" />
+            <circle cx="125" cy="40" r="6" fill="url(#hairDark3d)" />
+            <path d="M104 33 L108 29 L112 33" stroke="url(#gold3d)" strokeWidth="2" strokeLinecap="round" />
+            <path d="M101 47 Q105 44 109 47" stroke="#352923" strokeWidth="1.7" strokeLinecap="round" />
+            <circle cx="106" cy="53" r="3" fill="#F08A95" fillOpacity="0.65" />
           </motion.g>
         </svg>
       </div>
     );
   }
 
-  // ANNIVERSARY: Romantic couple swaying & sharing a sweet kiss with champagne & sparkles
+  // ANNIVERSARY: 3D Couple Kissing + Sparkles
   if (type === "anniversary") {
     return (
       <div
@@ -149,59 +144,53 @@ export function AnimatedCharacter({
         aria-hidden="true"
       >
         <svg viewBox="0 0 180 120" className="w-full h-full" fill="none">
-          <ellipse cx="90" cy="106" rx="54" ry="6" fill={primaryColor} fillOpacity="0.16" />
+          {sharedDefs}
+          <ellipse cx="90" cy="108" rx="58" ry="6" fill="#352923" fillOpacity="0.12" />
 
-          {/* Floating Heart */}
           <motion.path
-            d="M90 26 C90 21 82 19 80 24 C78 30 90 38 90 38 C90 38 102 30 100 24 C98 19 90 21 90 26 Z"
-            fill={primaryColor}
+            d="M90 24 C90 19 82 17 80 22 C78 28 90 36 90 36 C90 36 102 28 100 22 C98 17 90 19 90 24 Z"
+            fill="url(#rose3d)"
+            filter="url(#charShadow)"
             animate={
               active
-                ? { y: [6, -12, -18], opacity: [0, 1, 0], scale: [0.7, 1.15, 0.85] }
+                ? { y: [6, -12, -18], opacity: [0, 1, 0], scale: [0.7, 1.18, 0.85] }
                 : undefined
             }
             transition={{ repeat: Infinity, duration: 3.0, ease: "easeInOut" }}
-            style={{ originX: "90px", originY: "28px" }}
-          />
-          <motion.path
-            d="M42 26 L44 31 L49 33 L44 35 L42 40 L40 35 L35 33 L40 31 Z"
-            fill={accentColor}
-            animate={active ? { opacity: [0.3, 1, 0.3], scale: [0.8, 1.15, 0.8] } : undefined}
-            transition={{ repeat: Infinity, duration: 2.2 }}
-            style={{ originX: "42px", originY: "33px" }}
+            style={{ originX: "90px", originY: "26px" }}
           />
 
-          {/* Partner 1 leaning in */}
           <motion.g
+            filter="url(#charShadow)"
             animate={active ? { x: [0, 6, 6, 0], rotate: [0, 4, 4, 0] } : undefined}
             transition={{ repeat: Infinity, duration: 3.0, times: [0, 0.35, 0.65, 1] }}
-            style={{ originX: "68px", originY: "102px" }}
+            style={{ originX: "68px", originY: "104px" }}
           >
-            <path d="M54 67 Q68 63 80 68 L82 103 L52 103 Z" fill="#A66C72" />
-            <circle cx="67" cy="49" r="14.5" fill="#F5D6C3" />
-            <path d="M53 47 C53 34 78 32 81 45 C75 40 60 40 53 47 Z" fill="#352923" />
-            <path d="M70 48 Q73.5 45.5 77 48" stroke="#352923" strokeWidth="1.6" strokeLinecap="round" />
-            <circle cx="71" cy="53" r="2.8" fill={primaryColor} fillOpacity="0.6" />
+            <path d="M53 67 Q68 62 81 68 L83 105 L51 105 Z" fill="url(#rose3d)" />
+            <circle cx="67" cy="48" r="15" fill="url(#skin3d)" />
+            <path d="M52 46 C52 32 79 30 82 44 C76 38 60 38 52 46 Z" fill="url(#hairDark3d)" />
+            <path d="M70 47 Q74 44.5 78 47" stroke="#352923" strokeWidth="1.7" strokeLinecap="round" />
+            <circle cx="71" cy="53" r="3" fill="#F08A95" fillOpacity="0.6" />
           </motion.g>
 
-          {/* Partner 2 leaning in */}
           <motion.g
+            filter="url(#charShadow)"
             animate={active ? { x: [0, -6, -6, 0], rotate: [0, -4, -4, 0] } : undefined}
             transition={{ repeat: Infinity, duration: 3.0, times: [0, 0.35, 0.65, 1] }}
-            style={{ originX: "112px", originY: "102px" }}
+            style={{ originX: "112px", originY: "104px" }}
           >
-            <path d="M98 68 Q112 64 124 68 L130 103 L94 103 Z" fill="#E8BFC3" stroke={accentColor} strokeWidth="1.2" />
-            <circle cx="111" cy="50" r="14.5" fill="#F5D6C3" />
-            <path d="M97 48 C99 35 124 35 125 49 C119 42 104 42 97 48 Z" fill="#4A342B" />
-            <path d="M101 49 Q104.5 46.5 108 49" stroke="#352923" strokeWidth="1.6" strokeLinecap="round" />
-            <circle cx="106" cy="54" r="2.8" fill={primaryColor} fillOpacity="0.7" />
+            <path d="M97 68 Q112 63 125 68 L131 105 L93 105 Z" fill="url(#ivory3d)" stroke={primaryColor} strokeWidth="1.2" />
+            <circle cx="111" cy="49" r="15" fill="url(#skin3d)" />
+            <path d="M96 47 C98 33 125 33 126 48 C120 40 103 40 96 47 Z" fill="url(#hairDark3d)" />
+            <path d="M101 48 Q105 45.5 109 48" stroke="#352923" strokeWidth="1.7" strokeLinecap="round" />
+            <circle cx="106" cy="54" r="3" fill="#F08A95" fillOpacity="0.65" />
           </motion.g>
         </svg>
       </div>
     );
   }
 
-  // BABY SHOWER: Parents-to-be smiling together with cute teddy bear on cloud
+  // BABY SHOWER: 3D Parents & Teddy on Cloud
   if (type === "baby-shower") {
     return (
       <div
@@ -209,47 +198,45 @@ export function AnimatedCharacter({
         aria-hidden="true"
       >
         <svg viewBox="0 0 180 120" className="w-full h-full" fill="none">
-          {/* Soft pastel cloud */}
+          {sharedDefs}
           <path
             d="M36 104 C24 104 17 97 19 88 C21 80 29 76 38 78 C45 69 58 67 68 74 C76 66 92 66 101 74 C111 69 125 73 130 82 C139 82 147 89 145 97 C144 102 138 104 130 104 Z"
-            fill="#FFFCF8"
-            stroke="#B8D8EB"
-            strokeWidth="1.6"
+            fill="url(#ivory3d)"
+            filter="url(#charShadow)"
           />
-          {/* Floating heart */}
           <motion.path
-            d="M90 24 C90 20 84 18 82 22 C80 26 90 33 90 33 C90 33 100 26 98 22 C96 18 90 20 90 24 Z"
-            fill="#F3CBD4"
-            animate={active ? { y: [0, -7, 0], scale: [1, 1.16, 1] } : undefined}
-            transition={{ repeat: Infinity, duration: 2.6 }}
-            style={{ originX: "90px", originY: "25px" }}
+            d="M90 22 L92 27 L97 29 L92 31 L90 36 L88 31 L83 29 L88 27 Z"
+            fill="url(#gold3d)"
+            animate={active ? { scale: [0.85, 1.2, 0.85], opacity: [0.5, 1, 0.5] } : undefined}
+            transition={{ repeat: Infinity, duration: 2.4 }}
+            style={{ originX: "90px", originY: "29px" }}
           />
-          {/* Left parent gently rocking */}
           <motion.g
+            filter="url(#charShadow)"
             animate={active ? { rotate: [0, 3, 0] } : undefined}
             transition={{ repeat: Infinity, duration: 3.0, ease: "easeInOut" }}
             style={{ originX: "62px", originY: "94px" }}
           >
             <path d="M48 64 Q62 60 74 65 L75 94 L47 94 Z" fill="#8DB8D6" />
-            <circle cx="61" cy="47" r="13.5" fill="#F5D6C3" />
-            <path d="M48 45 C48 33 72 32 74 44 C68 39 54 39 48 45 Z" fill="#352923" />
-            <path d="M64 46 Q67 44 70 46" stroke="#352923" strokeWidth="1.5" strokeLinecap="round" />
-            <circle cx="66" cy="51" r="2.3" fill="#F3CBD4" />
+            <circle cx="61" cy="47" r="14" fill="url(#skin3d)" />
+            <path d="M47 45 C47 32 73 31 75 44 C69 38 54 38 47 45 Z" fill="url(#hairDark3d)" />
+            <path d="M64 46 Q67 44 70 46" stroke="#352923" strokeWidth="1.6" strokeLinecap="round" />
+            <circle cx="66" cy="51" r="2.5" fill="#F08A95" fillOpacity="0.6" />
           </motion.g>
-          {/* Right parent gently rocking */}
           <motion.g
+            filter="url(#charShadow)"
             animate={active ? { rotate: [0, -3, 0] } : undefined}
             transition={{ repeat: Infinity, duration: 3.0, ease: "easeInOut" }}
             style={{ originX: "114px", originY: "94px" }}
           >
-            <path d="M100 65 Q114 60 126 65 L129 94 L98 94 Z" fill="#F3CBD4" />
-            <circle cx="113" cy="48" r="13.5" fill="#F5D6C3" />
-            <path d="M99 46 C101 34 126 34 127 47 C121 40 106 40 99 46 Z" fill="#4A342B" />
-            <path d="M103 47 Q106 45 109 47" stroke="#352923" strokeWidth="1.5" strokeLinecap="round" />
-            <circle cx="108" cy="52" r="2.3" fill={primaryColor} fillOpacity="0.65" />
+            <path d="M100 65 Q114 60 126 65 L129 94 L98 94 Z" fill="url(#rose3d)" />
+            <circle cx="113" cy="48" r="14" fill="url(#skin3d)" />
+            <path d="M98 46 C100 33 127 33 128 47 C122 39 105 39 98 46 Z" fill="url(#hairDark3d)" />
+            <path d="M103 47 Q106 45 109 47" stroke="#352923" strokeWidth="1.6" strokeLinecap="round" />
+            <circle cx="108" cy="52" r="2.5" fill="#F08A95" fillOpacity="0.65" />
           </motion.g>
-          {/* Cute little teddy in the middle */}
           <motion.g
+            filter="url(#charShadow)"
             animate={active ? { y: [0, -4, 0] } : undefined}
             transition={{ repeat: Infinity, duration: 2.4, ease: "easeInOut" }}
           >
@@ -257,8 +244,10 @@ export function AnimatedCharacter({
             <circle cx="96" cy="64" r="4" fill="#D4B093" />
             <ellipse cx="89" cy="84" rx="10" ry="9" fill="#DFBEA3" />
             <circle cx="89" cy="72" r="9.5" fill="#DFBEA3" />
-            <circle cx="85.5" cy="71" r="1.2" fill="#352923" />
-            <circle cx="92.5" cy="71" r="1.2" fill="#352923" />
+            <circle cx="85.5" cy="71" r="1.4" fill="#352923" />
+            <circle cx="92.5" cy="71" r="1.4" fill="#352923" />
+            <circle cx="85.9" cy="70.5" r="0.45" fill="#FFFFFF" />
+            <circle cx="92.9" cy="70.5" r="0.45" fill="#FFFFFF" />
             <ellipse cx="89" cy="74.5" rx="3.5" ry="2.5" fill="#F8ECE1" />
           </motion.g>
         </svg>
@@ -266,40 +255,36 @@ export function AnimatedCharacter({
     );
   }
 
-  // BIRTHDAY & CELEBRATIONS: Friends/Family cutting & feeding cake together!
+  // BIRTHDAY & CELEBRATIONS: 3D-shaded Friends Cutting & Feeding Cake Together
   return (
     <div
       className={`inline-flex items-center justify-center select-none ${dims} ${className}`}
       aria-hidden="true"
     >
       <svg viewBox="0 0 180 120" className="w-full h-full" fill="none">
-        <ellipse cx="90" cy="106" rx="60" ry="6" fill={accentColor} fillOpacity="0.16" />
+        {sharedDefs}
+        <ellipse cx="90" cy="108" rx="62" ry="6" fill="#352923" fillOpacity="0.12" />
 
-        {/* Left Person (Birthday Honoree) happily receiving cake */}
+        {/* Left Person (Birthday Honoree) */}
         <motion.g
+          filter="url(#charShadow)"
           animate={active ? { y: [0, -3, 0] } : undefined}
           transition={{ repeat: Infinity, duration: 2.8, ease: "easeInOut" }}
         >
-          {/* Party hat */}
-          <polygon points="50,15 41,33 59,33" fill={accentColor} />
-          <circle cx="50" cy="14" r="3" fill={primaryColor} />
-          {/* Outfit */}
-          <path d="M36 67 Q50 63 64 67 L66 102 L34 102 Z" fill={primaryColor} />
-          {/* Head */}
-          <circle cx="50" cy="48" r="14.5" fill="#F5D6C3" />
-          <path d="M36 45 C37 33 63 33 64 45 C58 39 42 39 36 45 Z" fill="#4A342B" />
-          {/* Happy smiling eyes */}
-          <path d="M44 47 Q46.5 44.5 49 47" stroke="#352923" strokeWidth="1.5" strokeLinecap="round" />
-          <path d="M52 47 Q54.5 44.5 57 47" stroke="#352923" strokeWidth="1.5" strokeLinecap="round" />
-          {/* Open happy mouth */}
-          <path d="M47 53 Q50 57 53 53" stroke="#A66C72" strokeWidth="1.6" strokeLinecap="round" />
-          <circle cx="42" cy="52" r="2.4" fill={primaryColor} fillOpacity="0.6" />
-          <circle cx="58" cy="52" r="2.4" fill={primaryColor} fillOpacity="0.6" />
-          {/* Clapping / cheering arm */}
+          <polygon points="50,14 40,34 60,34" fill="url(#gold3d)" />
+          <circle cx="50" cy="13" r="3.4" fill="url(#rose3d)" />
+          <path d="M35 67 Q50 62 65 67 L67 103 L33 103 Z" fill="url(#rose3d)" />
+          <circle cx="50" cy="48" r="15" fill="url(#skin3d)" />
+          <path d="M35 45 C36 32 64 32 65 45 C59 38 41 38 35 45 Z" fill="url(#hairDark3d)" />
+          <path d="M44 47 Q46.5 44.5 49 47" stroke="#352923" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M52 47 Q54.5 44.5 57 47" stroke="#352923" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M47 53 Q50 57 53 53" stroke="#A66C72" strokeWidth="1.7" strokeLinecap="round" />
+          <circle cx="42" cy="52" r="2.6" fill="#F08A95" fillOpacity="0.65" />
+          <circle cx="58" cy="52" r="2.6" fill="#F08A95" fillOpacity="0.65" />
           <motion.path
             d="M37 74 Q26 66 30 58"
-            stroke="#F5D6C3"
-            strokeWidth="4.5"
+            stroke="url(#skin3d)"
+            strokeWidth="4.8"
             strokeLinecap="round"
             animate={active ? { rotate: [0, 12, 0] } : undefined}
             transition={{ repeat: Infinity, duration: 1.5 }}
@@ -307,60 +292,57 @@ export function AnimatedCharacter({
           />
         </motion.g>
 
-        {/* Center Birthday Cake on Stand */}
-        <g>
-          <rect x="76" y="94" width="28" height="4" rx="2" fill={accentColor} />
-          <rect x="87" y="98" width="6" height="6" fill={accentColor} />
-          <rect x="74" y="79" width="32" height="15" rx="4" fill="#F6EDE5" stroke={primaryColor} strokeWidth="1.3" />
-          <path d="M74 84 Q80 88 85 84 Q90 88 95 84 Q100 88 106 84" stroke={primaryColor} strokeWidth="2" strokeLinecap="round" />
-          {/* Lit Candle */}
-          <rect x="89" y="69" width="2.8" height="10" rx="1" fill={accentColor} />
+        {/* 3D Cake on Stand */}
+        <g filter="url(#charShadow)">
+          <rect x="75" y="94" width="30" height="4" rx="2" fill="url(#gold3d)" />
+          <rect x="87" y="98" width="6" height="7" fill="url(#gold3d)" />
+          <rect x="73" y="79" width="34" height="15" rx="4" fill="url(#ivory3d)" stroke={primaryColor} strokeWidth="1.3" />
+          <path d="M73 84 Q80 88 85 84 Q90 88 95 84 Q100 88 107 84" stroke="url(#rose3d)" strokeWidth="2.2" strokeLinecap="round" />
+          <rect x="89" y="69" width="3" height="10" rx="1" fill="url(#gold3d)" />
           <motion.ellipse
-            cx="90.4"
+            cx="90.5"
             cy="65.5"
-            rx="2.3"
-            ry="3.8"
+            rx="2.5"
+            ry="4"
             fill="#F4B942"
-            animate={active ? { scaleY: [1, 1.2, 0.95, 1.15, 1] } : undefined}
+            animate={active ? { scaleY: [1, 1.22, 0.95, 1.15, 1] } : undefined}
             transition={{ repeat: Infinity, duration: 1.2 }}
-            style={{ originX: "90.4px", originY: "69px" }}
+            style={{ originX: "90.5px", originY: "69px" }}
           />
         </g>
 
-        {/* Right Person cutting & feeding a slice of cake to the left! */}
+        {/* Right Person feeding slice */}
         <motion.g
+          filter="url(#charShadow)"
           animate={active ? { x: [0, -6, -6, 0] } : undefined}
           transition={{ repeat: Infinity, duration: 2.8, times: [0, 0.4, 0.7, 1], ease: "easeInOut" }}
         >
-          {/* Outfit */}
-          <path d="M116 67 Q130 63 144 67 L146 102 L114 102 Z" fill="#352923" />
-          {/* Head */}
-          <circle cx="130" cy="48" r="14.5" fill="#F5D6C3" />
-          <path d="M116 46 C117 34 143 34 144 46 C138 40 122 40 116 46 Z" fill="#352923" />
-          <circle cx="125" cy="47" r="1.6" fill="#352923" />
-          <circle cx="134" cy="47" r="1.6" fill="#352923" />
-          <path d="M126 53 Q129.5 56 133 53" stroke="#8A5E4B" strokeWidth="1.5" strokeLinecap="round" />
-          <circle cx="122" cy="52" r="2.3" fill={primaryColor} fillOpacity="0.55" />
+          <path d="M115 67 Q130 62 145 67 L147 103 L113 103 Z" fill="url(#hairDark3d)" />
+          <circle cx="130" cy="48" r="15" fill="url(#skin3d)" />
+          <path d="M115 46 C116 33 144 33 145 46 C139 39 121 39 115 46 Z" fill="url(#hairDark3d)" />
+          <circle cx="125" cy="47" r="1.8" fill="#352923" />
+          <circle cx="134" cy="47" r="1.8" fill="#352923" />
+          <circle cx="125.6" cy="46.4" r="0.6" fill="#FFFFFF" />
+          <circle cx="134.6" cy="46.4" r="0.6" fill="#FFFFFF" />
+          <path d="M126 53 Q129.5 56 133 53" stroke="#8A5E4B" strokeWidth="1.6" strokeLinecap="round" />
+          <circle cx="122" cy="52" r="2.5" fill="#F08A95" fillOpacity="0.6" />
 
-          {/* Feeding arm + fork + cake slice */}
           <motion.g
             animate={active ? { x: [0, -26, -26, 0], y: [0, -14, -14, 0] } : undefined}
             transition={{ repeat: Infinity, duration: 2.8, times: [0, 0.4, 0.7, 1], ease: "easeInOut" }}
           >
-            <path d="M117 75 L96 72" stroke="#F5D6C3" strokeWidth="4.2" strokeLinecap="round" />
-            <line x1="96" y1="72" x2="84" y2="70" stroke={accentColor} strokeWidth="2" strokeLinecap="round" />
-            {/* Mini cake slice */}
-            <polygon points="84,65 76,71 84,72" fill="#F6EDE5" stroke={primaryColor} strokeWidth="1.2" />
+            <path d="M117 75 L96 72" stroke="url(#skin3d)" strokeWidth="4.4" strokeLinecap="round" />
+            <line x1="96" y1="72" x2="84" y2="70" stroke="url(#gold3d)" strokeWidth="2.2" strokeLinecap="round" />
+            <polygon points="84,65 76,71 84,72" fill="url(#ivory3d)" stroke={primaryColor} strokeWidth="1.2" />
           </motion.g>
         </motion.g>
 
-        {/* Celebratory Sparkle */}
         <motion.path
-          d="M90 22 L92 27 L97 29 L92 31 L90 36 L88 31 L83 29 L88 27 Z"
-          fill={accentColor}
+          d="M90 20 L92 25 L97 27 L92 29 L90 34 L88 29 L83 27 L88 25 Z"
+          fill="url(#gold3d)"
           animate={active ? { opacity: [0.35, 1, 0.35], scale: [0.85, 1.2, 0.85] } : undefined}
           transition={{ repeat: Infinity, duration: 2.0 }}
-          style={{ originX: "90px", originY: "29px" }}
+          style={{ originX: "90px", originY: "27px" }}
         />
       </svg>
     </div>
