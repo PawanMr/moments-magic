@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { ambientPlayer } from "@/lib/audio/synth-music";
 import { sanitizeSafeUrl } from "@/lib/security/sanitize";
+import { AnimatedCharacter } from "@/components/invitation/AnimatedCharacter";
 import { CountdownTimer } from "@/components/invitation/CountdownTimer";
 import { EnvelopeOpener } from "@/components/invitation/EnvelopeOpener";
 import { RsvpSection } from "@/components/invitation/RsvpSection";
@@ -373,6 +374,16 @@ export function InvitationExperience({
 
             {/* Main Hero Card */}
             <section className="relative rounded-[2rem] border border-[#E7D8CB] bg-[#FFFCF8]/95 p-6 sm:p-12 text-center shadow-xl space-y-6">
+              <div>
+                <AnimatedCharacter
+                  type={invitation.template_type}
+                  size="md"
+                  primaryColor={primary}
+                  accentColor={accent}
+                  animationsEnabled={animationsActive}
+                />
+              </div>
+
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F6EDE5] text-xs uppercase tracking-[0.22em] text-[#A66C72]">
                 <span>{displayTitle}</span>
               </div>
