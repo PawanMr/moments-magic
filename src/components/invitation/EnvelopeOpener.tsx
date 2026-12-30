@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Heart, Sparkles, Star } from "lucide-react";
+import { KandyanWeddingOpener } from "@/components/invitation/KandyanWeddingOpener";
 import type { Language, TemplateType } from "@/types/database";
 
 interface EnvelopeTheme {
@@ -188,6 +189,20 @@ export function EnvelopeOpener({
 
   const isBreakingOrOpening = stage === "breaking" || stage === "opening";
   const isOpening = stage === "opening";
+
+  if (templateType === "wedding") {
+    return (
+      <KandyanWeddingOpener
+        displayPerson={displayPerson}
+        displayPartner={displayPartner}
+        accentColor={accentColor}
+        primaryColor={primaryColor}
+        lang={lang}
+        stage={stage}
+        onReveal={handleBreakSeal}
+      />
+    );
+  }
 
   return (
     <div className="relative z-10 flex flex-col items-center justify-center px-4 pt-12 pb-14 sm:pt-20 sm:pb-20 text-center">
