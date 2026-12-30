@@ -25,6 +25,7 @@ import { sanitizeSafeUrl } from "@/lib/security/sanitize";
 import { AnimatedCharacter } from "@/components/invitation/AnimatedCharacter";
 import { CountdownTimer } from "@/components/invitation/CountdownTimer";
 import { EnvelopeOpener } from "@/components/invitation/EnvelopeOpener";
+import { FallingHeartsShower } from "@/components/invitation/FallingHeartsShower";
 import { RsvpSection } from "@/components/invitation/RsvpSection";
 import { BirthdayInvitationTemplate } from "@/components/invitation/templates/BirthdayInvitationTemplate";
 import { WeddingInvitationTemplate } from "@/components/invitation/templates/WeddingInvitationTemplate";
@@ -45,6 +46,8 @@ export function InvitationExperience({
 }: InvitationExperienceProps) {
   const prefersReducedMotion = useReducedMotion();
   const [opened, setOpened] = useState(false);
+  const [heartsShowerKey, setHeartsShowerKey] = useState(0);
+  const [showHeartsShower, setShowHeartsShower] = useState(false);
   const [replayCount, setReplayCount] = useState(0);
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [lang, setLang] = useState<Language>(invitation.language || "en");
@@ -76,13 +79,30 @@ export function InvitationExperience({
     };
   }, []);
 
+  useEffect(() => {
+    if (!showHeartsShower) return;
+    const t = window.setTimeout(() => {
+      setShowHeartsShower(false);
+    }, 7000);
+    return () => window.clearTimeout(t);
+  }, [showHeartsShower, heartsShowerKey]);
+
   const handleOpenEnvelope = () => {
     setOpened(true);
+    if (!animationsActive) return;
+
     if (
-      animationsActive &&
-      (invitation.template_type === "birthday" ||
-        invitation.template_type === "graduation" ||
-        invitation.template_type === "wedding")
+      invitation.template_type === "wedding" ||
+      invitation.template_type === "anniversary"
+    ) {
+      setHeartsShowerKey((k) => k + 1);
+      setShowHeartsShower(true);
+      return;
+    }
+
+    if (
+      invitation.template_type === "birthday" ||
+      invitation.template_type === "graduation"
     ) {
       try {
         confetti({
@@ -196,6 +216,17 @@ export function InvitationExperience({
           : "min-h-screen"
       }`}
     >
+      {/* Romantic Falling Hearts Shower on Opening Wedding & Anniversary Invitations */}
+      {(invitation.template_type === "wedding" ||
+        invitation.template_type === "anniversary") && (
+        <FallingHeartsShower
+          key={`hearts-${heartsShowerKey}`}
+          active={showHeartsShower && animationsActive}
+          primaryColor={primary}
+          accentColor={accent}
+        />
+      )}
+
       {/* Top Controls Bar */}
       <div className="relative z-20 flex flex-wrap items-center justify-between gap-3 px-4 sm:px-8 py-4 border-b border-[#E7D8CB]/70 bg-[#FFFCF8]/80 backdrop-blur-sm">
         <div className="flex items-center gap-2">

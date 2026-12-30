@@ -156,6 +156,34 @@
   }
 }
 
+@keyframes heart-rain-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg) scale(0.75);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.92;
+  }
+  50% {
+    transform: translate3d(var(--heart-sway, 18px), 52vh, 0) rotate(14deg) scale(1);
+    opacity: 0.88;
+  }
+  88% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(calc(var(--heart-sway, 18px) * -0.6), 112vh, 0) rotate(-18deg) scale(0.9);
+    opacity: 0;
+  }
+}
+
+.animate-heart-fall {
+  animation-name: heart-rain-fall;
+  animation-timing-function: cubic-bezier(0.32, 0.04, 0.56, 0.95);
+  animation-fill-mode: forwards;
+  will-change: transform, opacity;
+}
+
 .animate-groom-walk {
   animation: groom-walk-in 2.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
