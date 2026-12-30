@@ -77,12 +77,13 @@ function BlushOrchidCluster({
   );
 }
 
-const FLOATING_PARTICLES = [
-  { left: "14%", top: "24%", delay: 0, dur: 4.4 },
-  { left: "84%", top: "26%", delay: 0.6, dur: 4.9 },
-  { left: "22%", top: "68%", delay: 1.1, dur: 5.2 },
-  { left: "78%", top: "70%", delay: 0.4, dur: 4.7 },
-  { left: "50%", top: "18%", delay: 0.8, dur: 5.4 },
+const FLOATING_PETALS_AND_SPARKLES = [
+  { left: "10%", top: "18%", kind: "petal", delay: 0, dur: 5.2 },
+  { left: "86%", top: "20%", kind: "sparkle", delay: 0.5, dur: 4.4 },
+  { left: "18%", top: "64%", kind: "sparkle", delay: 1.0, dur: 4.8 },
+  { left: "80%", top: "68%", kind: "petal", delay: 0.3, dur: 5.6 },
+  { left: "34%", top: "14%", kind: "petal", delay: 1.3, dur: 5.0 },
+  { left: "66%", top: "16%", kind: "sparkle", delay: 0.8, dur: 4.6 },
 ];
 
 export function KandyanWeddingOpener({
@@ -108,7 +109,7 @@ export function KandyanWeddingOpener({
     }
     const timer = window.setTimeout(() => {
       setMet(true);
-    }, 2150);
+    }, 2200);
     return () => window.clearTimeout(timer);
   }, [prefersReducedMotion]);
 
@@ -128,30 +129,32 @@ export function KandyanWeddingOpener({
         className="absolute top-0 right-0 w-36 h-36 sm:w-56 sm:h-56 -scale-x-100 opacity-90"
       />
 
-      {/* Floating Decorative Particles after meeting */}
-      {met && !prefersReducedMotion && (
+      {/* Floating Rose Petals & Subtle Golden Sparkles */}
+      {!prefersReducedMotion && (
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          {FLOATING_PARTICLES.map((p, idx) => (
+          {FLOATING_PETALS_AND_SPARKLES.map((p, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, scale: 0.5 }}
               animate={{
-                y: [0, -16, 0],
-                opacity: [0.25, 0.72, 0.25],
-                scale: [0.85, 1.15, 0.85],
+                y: [0, 18, 0],
+                x: [0, idx % 2 === 0 ? 10 : -10, 0],
+                rotate: [0, idx % 2 === 0 ? 22 : -22, 0],
+                opacity: [0.3, 0.78, 0.3],
               }}
               transition={{ repeat: Infinity, duration: p.dur, delay: p.delay, ease: "easeInOut" }}
-              style={{
-                left: p.left,
-                top: p.top,
-                color: idx % 2 === 0 ? primaryColor : accentColor,
-              }}
+              style={{ left: p.left, top: p.top }}
               className="absolute"
             >
-              {idx % 2 === 0 ? (
-                <Heart className="w-4 h-4 fill-current" />
+              {p.kind === "petal" ? (
+                <svg viewBox="0 0 20 20" className="w-4 h-4 sm:w-5 sm:h-5" fill="none">
+                  <path
+                    d="M10 2 C15 6 16 14 10 18 C4 14 5 6 10 2 Z"
+                    fill={primaryColor}
+                    fillOpacity="0.65"
+                  />
+                </svg>
               ) : (
-                <Sparkles className="w-4 h-4" />
+                <Sparkles className="w-4 h-4" style={{ color: accentColor }} />
               )}
             </motion.div>
           ))}
@@ -194,8 +197,11 @@ export function KandyanWeddingOpener({
         )}
       </div>
 
-      {/* Center Stage: Walking Kandyan Groom & Bride */}
-      <div className="relative z-10 w-full max-w-md mx-auto my-6 min-h-[210px] sm:min-h-[245px] flex items-end justify-center">
+      {/* Center Stage: Separate Groom & Bride PNGs Walking & Meeting */}
+      <div
+        className="relative z-10 w-full max-w-lg mx-auto my-6 min-h-[220px] sm:min-h-[260px] flex items-end justify-center"
+        style={{ perspective: "900px" }}
+      >
         {/* Soft blush floor shadow */}
         <div
           className="pointer-events-none absolute left-10 right-10 bottom-1 h-5 rounded-full bg-[#C68F91]/25 blur-md"
@@ -209,10 +215,10 @@ export function KandyanWeddingOpener({
             animate={
               prefersReducedMotion
                 ? { opacity: 1 }
-                : { opacity: [0.6, 1, 0.75], scale: [0.95, 1.15, 1], y: [0, -8, 0] }
+                : { opacity: [0.65, 1, 0.75], scale: [0.95, 1.15, 1], y: [0, -8, 0] }
             }
             transition={{ repeat: Infinity, duration: 2.2, ease: "easeInOut" }}
-            className="pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 z-20"
+            className="pointer-events-none absolute top-1 left-1/2 -translate-x-1/2 z-20"
             style={{ color: primaryColor }}
             aria-hidden="true"
           >
@@ -220,50 +226,80 @@ export function KandyanWeddingOpener({
           </motion.div>
         )}
 
-        <div className="relative flex items-end justify-center gap-0 sm:gap-1">
-          {/* Groom walking from left */}
-          <div className={prefersReducedMotion ? "" : "animate-groom-walk"}>
-            <div
-              className={
-                prefersReducedMotion
-                  ? ""
-                  : met
-                    ? "animate-meet-left"
-                    : "animate-walk-bob"
-              }
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/wedding/kandyan-groom.svg"
-                alt="Traditional Sri Lankan Kandyan Groom"
-                className="w-32 h-40 sm:w-40 sm:h-48 object-contain select-none"
-              />
-            </div>
-          </div>
+        <div className="relative flex items-end justify-center gap-2 sm:gap-4">
+          {/* GROOM: Separate Image Element entering from left */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { x: "-55vw", opacity: 0 }}
+            animate={
+              prefersReducedMotion
+                ? { x: 0, opacity: 1 }
+                : met
+                  ? { x: 0, opacity: 1, rotate: [0, 3, 2], rotateY: 12 }
+                  : {
+                      x: 0,
+                      opacity: 1,
+                      y: [0, -8, 0, -8, 0],
+                      rotate: [0, -2, 0, 2, 0],
+                    }
+            }
+            transition={
+              met
+                ? { duration: 0.7, ease: "easeOut" }
+                : {
+                    x: { duration: 2.15, ease: [0.22, 1, 0.36, 1] },
+                    opacity: { duration: 0.4 },
+                    y: { duration: 2.1, ease: "easeInOut" },
+                    rotate: { duration: 2.1, ease: "easeInOut" },
+                  }
+            }
+            className="relative"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/wedding-groom.png"
+              alt="Sri Lankan Kandyan Groom"
+              className="w-32 h-44 sm:w-44 sm:h-56 object-contain select-none drop-shadow-[0_12px_20px_rgba(53,41,35,0.12)]"
+            />
+          </motion.div>
 
-          {/* Bride walking from right */}
-          <div className={prefersReducedMotion ? "" : "animate-bride-walk"}>
-            <div
-              className={
-                prefersReducedMotion
-                  ? ""
-                  : met
-                    ? "animate-meet-right"
-                    : "animate-walk-bob"
-              }
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/wedding/kandyan-bride.svg"
-                alt="Traditional Sri Lankan Kandyan Bride"
-                className="w-32 h-40 sm:w-40 sm:h-48 object-contain select-none"
-              />
-            </div>
-          </div>
+          {/* BRIDE: Separate Image Element entering from right & turning towards groom */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { x: "55vw", opacity: 0 }}
+            animate={
+              prefersReducedMotion
+                ? { x: 0, opacity: 1 }
+                : met
+                  ? { x: 0, opacity: 1, rotate: [0, -3, -2], rotateY: -12 }
+                  : {
+                      x: 0,
+                      opacity: 1,
+                      y: [0, -8, 0, -8, 0],
+                      rotate: [0, 2, 0, -2, 0],
+                    }
+            }
+            transition={
+              met
+                ? { duration: 0.7, ease: "easeOut" }
+                : {
+                    x: { duration: 2.15, ease: [0.22, 1, 0.36, 1] },
+                    opacity: { duration: 0.4 },
+                    y: { duration: 2.1, ease: "easeInOut" },
+                    rotate: { duration: 2.1, ease: "easeInOut" },
+                  }
+            }
+            className="relative"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/wedding-bride.png"
+              alt="Sri Lankan Kandyan Bride"
+              className="w-36 h-44 sm:w-48 sm:h-56 object-contain select-none -scale-x-100 drop-shadow-[0_12px_20px_rgba(53,41,35,0.12)]"
+            />
+          </motion.div>
         </div>
       </div>
 
-      {/* Bottom Reveal: Appears after Groom & Bride meet */}
+      {/* Bottom Reveal: Appears after Groom & Bride arrive */}
       <div className="relative z-20 w-full max-w-xs mx-auto min-h-[104px] flex items-center justify-center">
         <AnimatePresence>
           {met && !isEnvelopeOpening && (
@@ -312,7 +348,6 @@ export function KandyanWeddingOpener({
               transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
               className="relative w-full max-w-sm h-56 rounded-2xl border border-[#DFCCB9] bg-gradient-to-b from-[#FFFCF8] to-[#F3E6DC] shadow-2xl overflow-hidden flex items-center justify-center"
             >
-              {/* Lifting Envelope Flap */}
               <motion.div
                 initial={{ rotateX: 0 }}
                 animate={{ rotateX: 175 }}
@@ -320,7 +355,6 @@ export function KandyanWeddingOpener({
                 style={{ transformOrigin: "top center" }}
                 className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#FFFFFF] to-[#F4E9E0] border-b border-[#DFCCB9]"
               />
-              {/* Rising Invitation Card */}
               <motion.div
                 initial={{ y: 30, opacity: 0 }}
                 animate={{ y: -26, opacity: 1 }}
