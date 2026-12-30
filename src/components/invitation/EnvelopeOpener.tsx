@@ -128,6 +128,7 @@ const FLOATING_DECOR = [
 
 interface EnvelopeOpenerProps {
   templateType: TemplateType;
+  entranceStyle?: "kandyan-walk" | "wax-envelope";
   displayTitle: string;
   displayPerson: string;
   displayPartner?: string;
@@ -135,11 +136,15 @@ interface EnvelopeOpenerProps {
   accentColor: string;
   primaryColor: string;
   lang: Language;
+  hasMusic?: boolean;
+  musicPlaying?: boolean;
+  onToggleMusic?: () => void;
   onOpened: () => void;
 }
 
 export function EnvelopeOpener({
   templateType,
+  entranceStyle,
   displayTitle,
   displayPerson,
   displayPartner,
@@ -147,6 +152,9 @@ export function EnvelopeOpener({
   accentColor,
   primaryColor,
   lang,
+  hasMusic,
+  musicPlaying,
+  onToggleMusic,
   onOpened,
 }: EnvelopeOpenerProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -190,15 +198,19 @@ export function EnvelopeOpener({
   const isBreakingOrOpening = stage === "breaking" || stage === "opening";
   const isOpening = stage === "opening";
 
-  if (templateType === "wedding") {
+  if (templateType === "wedding" && entranceStyle !== "wax-envelope") {
     return (
       <KandyanWeddingOpener
+        displayTitle={displayTitle}
         displayPerson={displayPerson}
         displayPartner={displayPartner}
         accentColor={accentColor}
         primaryColor={primaryColor}
         lang={lang}
         stage={stage}
+        hasMusic={hasMusic}
+        musicPlaying={musicPlaying}
+        onToggleMusic={onToggleMusic}
         onReveal={handleBreakSeal}
       />
     );

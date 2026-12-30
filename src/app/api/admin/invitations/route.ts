@@ -48,6 +48,7 @@ const InvitationSaveSchema = z.object({
       text: z.string(),
     }),
     animationsEnabled: z.boolean(),
+    entranceStyle: z.enum(["kandyan-walk", "wax-envelope"]).optional(),
     countdownEnabled: z.boolean(),
     rsvpEnabled: z.boolean(),
     musicTrack: z.enum([

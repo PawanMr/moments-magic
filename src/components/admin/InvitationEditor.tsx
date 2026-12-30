@@ -386,6 +386,26 @@ export function InvitationEditor({
               />
             </div>
 
+            {state.template_type === "wedding" && (
+              <div>
+                <label className="block text-[11px] uppercase tracking-wider text-[#76645B] mb-1">
+                  Wedding Entrance Style
+                </label>
+                <select
+                  value={state.config.entranceStyle || "kandyan-walk"}
+                  onChange={(e) =>
+                    updateConfig({
+                      entranceStyle: e.target.value as "kandyan-walk" | "wax-envelope",
+                    })
+                  }
+                  className="w-full rounded-xl border border-[#E7D8CB] bg-[#FFFCF8] px-3 py-2 text-sm"
+                >
+                  <option value="kandyan-walk">Kandyan Couple Walking Entrance</option>
+                  <option value="wax-envelope">Classic 3D Wax-Seal Envelope</option>
+                </select>
+              </div>
+            )}
+
             <div>
               <label className="block text-[11px] uppercase tracking-wider text-[#76645B] mb-1">
                 Primary Language

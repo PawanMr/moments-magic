@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" fill="none">
+  <defs>
+    <radialGradient id="gSkin" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FFE6D5"/>
+      <stop offset="65%" stop-color="#EEBFA3"/>
+      <stop offset="100%" stop-color="#CE9474"/>
+    </radialGradient>
+    <radialGradient id="gHair" cx="35%" cy="25%" r="75%">
+      <stop offset="0%" stop-color="#5B4339"/>
+      <stop offset="70%" stop-color="#352923"/>
+      <stop offset="100%" stop-color="#1B120F"/>
+    </radialGradient>
+    <radialGradient id="gGold" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#F9E8C2"/>
+      <stop offset="55%" stop-color="#C5A46D"/>
+      <stop offset="100%" stop-color="#8C6A32"/>
+    </radialGradient>
+    <linearGradient id="gIvory" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#F9F1E8"/>
+      <stop offset="100%" stop-color="#E2D0BE"/>
+    </linearGradient>
+    <filter id="gShadow" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#352923" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#gShadow)">
+    <!-- Walking Legs & Traditional Shoes -->
+    <path d="M74 166 L64 198" stroke="#352923" stroke-width="7" stroke-linecap="round"/>
+    <ellipse cx="62" cy="201" rx="9" ry="4.5" fill="#352923"/>
+    <path d="M98 166 L112 198" stroke="#352923" stroke-width="7" stroke-linecap="round"/>
+    <ellipse cx="115" cy="201" rx="9" ry="4.5" fill="#352923"/>
+
+    <!-- Kandyan Mul Anduma Draped Lower Wrap -->
+    <path d="M56 126 Q88 118 118 126 L126 174 Q88 182 50 174 Z" fill="url(#gIvory)" stroke="#C5A46D" stroke-width="1.6"/>
+    <path d="M68 128 Q88 142 108 128" stroke="#C5A46D" stroke-width="1.4" fill="none"/>
+    <path d="M60 168 Q88 175 116 168" stroke="#C5A46D" stroke-width="2.2" fill="none"/>
+
+    <!-- Embroidered Nilame Jacket -->
+    <path d="M60 88 Q88 82 114 88 L120 128 L54 128 Z" fill="url(#gIvory)" stroke="#C5A46D" stroke-width="1.6"/>
+    <!-- Puff Sleeves -->
+    <ellipse cx="56" cy="98" rx="11" ry="12" fill="url(#gIvory)" stroke="#C5A46D" stroke-width="1.4"/>
+    <ellipse cx="116" cy="98" rx="11" ry="12" fill="url(#gIvory)" stroke="#C5A46D" stroke-width="1.4"/>
+
+    <!-- Gold Collar & Royal Necklaces -->
+    <path d="M68 86 Q88 103 108 86" stroke="url(#gGold)" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M72 95 Q88 110 104 95" stroke="#A66C72" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="88" cy="107" r="3" fill="url(#gGold)"/>
+
+    <!-- Gold Waistband & Dagger (Kastane) Accent -->
+    <rect x="57" y="122" width="60" height="8" rx="3" fill="url(#gGold)"/>
+    <circle cx="88" cy="126" r="3.8" fill="#A66C72" stroke="#F9E8C2" stroke-width="1"/>
+
+    <!-- Head & Expressive Face -->
+    <circle cx="88" cy="62" r="21" fill="url(#gSkin)"/>
+    <path d="M67 57 C67 39 107 37 109 55 C101 47 75 47 67 57 Z" fill="url(#gHair)"/>
+
+    <!-- Traditional Kandyan Crown (Thorappuwa) -->
+    <path d="M65 52 Q88 26 111 52 Z" fill="url(#gGold)" stroke="#8C6A32" stroke-width="1.4"/>
+    <path d="M70 50 Q88 38 106 50" stroke="#A66C72" stroke-width="1.8" fill="none"/>
+    <circle cx="88" cy="28" r="4.5" fill="#A66C72" stroke="#F9E8C2" stroke-width="1.2"/>
+
+    <!-- Eyes, Smile & Blush -->
+    <circle cx="84" cy="60" r="2.2" fill="#352923"/>
+    <circle cx="96" cy="60" r="2.2" fill="#352923"/>
+    <circle cx="84.7" cy="59.3" r="0.7" fill="#FFFFFF"/>
+    <circle cx="96.7" cy="59.3" r="0.7" fill="#FFFFFF"/>
+    <path d="M84 68 Q90 73 96 68" stroke="#8A5E4B" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="98" cy="65" r="3.2" fill="#F08A95" fill-opacity="0.5"/>
+
+    <!-- Outstretched Hand Greeting Bride -->
+    <path d="M114 102 L144 110" stroke="url(#gIvory)" stroke-width="8" stroke-linecap="round"/>
+    <path d="M114 102 L144 110" stroke="#C5A46D" stroke-width="1.2" stroke-linecap="round"/>
+    <circle cx="147" cy="111" r="5" fill="url(#gSkin)"/>
+  </g>
+</svg>

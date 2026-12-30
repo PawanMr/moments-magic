@@ -288,6 +288,7 @@ export function InvitationExperience({
           >
             <EnvelopeOpener
               templateType={invitation.template_type}
+              entranceStyle={cfg.entranceStyle}
               displayTitle={displayTitle}
               displayPerson={displayPerson}
               displayPartner={displayPartner}
@@ -295,6 +296,9 @@ export function InvitationExperience({
               accentColor={accent}
               primaryColor={primary}
               lang={lang}
+              hasMusic={Boolean(cfg.musicUrl || (cfg.musicTrack && cfg.musicTrack !== "none"))}
+              musicPlaying={musicPlaying}
+              onToggleMusic={toggleMusic}
               onOpened={handleOpenEnvelope}
             />
           </motion.div>
