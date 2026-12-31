@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
 import { TemplateCard } from "@/components/catalog/TemplateCard";
+import { getLuxuryCategoryCover } from "@/lib/media/category-covers";
 import { InvitationExperience } from "@/components/invitation/InvitationExperience";
 import { PricingComparisonSection } from "@/components/home/PricingComparisonSection";
 import { PricingTiersSection } from "@/components/home/PricingTiersSection";
@@ -306,7 +307,7 @@ export function HomeClient({
               <div className="aspect-[16/10] bg-[#F6EDE5] overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={cat.cover_image}
+                  src={getLuxuryCategoryCover(cat.slug, cat.cover_image)}
                   alt={language === "si" ? cat.name_si : cat.name_en}
                   loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

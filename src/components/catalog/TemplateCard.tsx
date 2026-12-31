@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Eye, Sparkles, Wand2 } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
 import { AnimatedCharacter } from "@/components/invitation/AnimatedCharacter";
+import { getLuxuryCategoryCover } from "@/lib/media/category-covers";
 import type { Category, Template } from "@/types/database";
 
 const DEMO_SLUG_BY_TYPE: Record<string, string> = {
@@ -48,7 +49,7 @@ export function TemplateCard({
         {!imgError ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={template.cover_image}
+            src={getLuxuryCategoryCover(template.template_type, template.cover_image)}
             alt={name}
             loading="lazy"
             onError={() => setImgError(true)}

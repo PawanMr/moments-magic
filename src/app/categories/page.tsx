@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import { getCurrentSession } from "@/lib/auth/session";
 import { getSiteSettings, listCategories, listTemplates } from "@/lib/db/repository";
+import { getLuxuryCategoryCover } from "@/lib/media/category-covers";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 
@@ -55,7 +56,7 @@ export default async function CategoriesPage() {
                 <div className="aspect-[16/10] bg-[#F6EDE5] overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={cat.cover_image}
+                    src={getLuxuryCategoryCover(cat.slug, cat.cover_image)}
                     alt={cat.name_en}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
