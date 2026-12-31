@@ -36,8 +36,8 @@ export function SiteHeader({ session, announcement }: SiteHeaderProps) {
 
   const navLinks = [
     { href: "/gallery", label: language === "si" ? "නිර්මාණ" : "Templates" },
-    { href: "/templates/weddings", label: language === "si" ? "මංගල 120+" : "120 Weddings" },
     { href: "/#how-it-works", label: language === "si" ? "ක්‍රියා කරන හැටි" : "How it Works" },
+    { href: "/#features", label: language === "si" ? "විශේෂාංග" : "Features" },
     { href: "/pricing", label: language === "si" ? "මිල ගණන්" : "Pricing" },
     { href: "/categories/greeting-cards", label: language === "si" ? "සුභ පැතුම්" : "Gift Cards" },
     { href: "/contact", label: language === "si" ? "සම්බන්ධ වන්න" : "Contact" },
