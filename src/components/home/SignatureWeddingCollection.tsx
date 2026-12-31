@@ -25,7 +25,7 @@ const SIGNATURE_DESIGNS: SignatureDesign[] = [
     image: "/images/wedding/templates/kandyan-mandala-crest.jpg",
     packageLabel: "Signature",
     packageSlug: "signature-experience",
-    demoHref: "/i/kavinda-and-nethmi-wedding",
+    demoHref: "/i/kavinda-and-nethmi-wedding?design=kandyan-mandala-crest",
   },
   {
     slug: "royal-crimson-poruwa",
@@ -35,7 +35,7 @@ const SIGNATURE_DESIGNS: SignatureDesign[] = [
     image: "/images/wedding/templates/royal-crimson-poruwa.jpg",
     packageLabel: "Royal Luxe",
     packageSlug: "royal-bespoke-suite",
-    demoHref: "/i/kavinda-and-nethmi-wedding?style=royal-bespoke",
+    demoHref: "/i/kavinda-and-nethmi-wedding?design=royal-crimson-poruwa",
   },
   {
     slug: "olive-linen-envelope",
@@ -45,7 +45,7 @@ const SIGNATURE_DESIGNS: SignatureDesign[] = [
     image: "/images/wedding/templates/olive-linen-envelope.jpg",
     packageLabel: "Essential",
     packageSlug: "essential-elegance",
-    demoHref: "/i/kavinda-and-nethmi-wedding?style=wax-envelope",
+    demoHref: "/i/kavinda-and-nethmi-wedding?design=olive-linen-envelope",
   },
   {
     slug: "watercolor-couple-walk",
@@ -55,7 +55,7 @@ const SIGNATURE_DESIGNS: SignatureDesign[] = [
     image: "/images/wedding/templates/watercolor-couple-walk.jpg",
     packageLabel: "Signature",
     packageSlug: "signature-experience",
-    demoHref: "/i/kavinda-and-nethmi-wedding",
+    demoHref: "/i/kavinda-and-nethmi-wedding?design=watercolor-couple-walk",
   },
   {
     slug: "emerald-garden-rings",
@@ -65,7 +65,7 @@ const SIGNATURE_DESIGNS: SignatureDesign[] = [
     image: "/images/wedding/templates/emerald-garden-rings.jpg",
     packageLabel: "Essential",
     packageSlug: "essential-elegance",
-    demoHref: "/i/kavinda-and-nethmi-wedding?style=wax-envelope",
+    demoHref: "/i/kavinda-and-nethmi-wedding?design=emerald-garden-rings",
   },
   {
     slug: "black-gold-nilame",
@@ -75,7 +75,7 @@ const SIGNATURE_DESIGNS: SignatureDesign[] = [
     image: "/images/wedding/templates/black-gold-nilame.jpg",
     packageLabel: "Royal Luxe",
     packageSlug: "royal-bespoke-suite",
-    demoHref: "/i/kavinda-and-nethmi-wedding",
+    demoHref: "/i/kavinda-and-nethmi-wedding?design=black-gold-nilame",
   },
   {
     slug: "royal-sunset-vintage-car",
@@ -85,7 +85,7 @@ const SIGNATURE_DESIGNS: SignatureDesign[] = [
     image: "/images/wedding/royal-sunset-bg.jpg",
     packageLabel: "Royal Luxe",
     packageSlug: "royal-bespoke-suite",
-    demoHref: "/i/kavinda-and-nethmi-wedding?style=royal-bespoke",
+    demoHref: "/i/kavinda-and-nethmi-wedding?design=royal-sunset-vintage-car",
   },
   {
     slug: "kandyan-poruwa-watercolor",
@@ -95,7 +95,7 @@ const SIGNATURE_DESIGNS: SignatureDesign[] = [
     image: "/images/wedding/poruwa-pavilion.png",
     packageLabel: "Signature",
     packageSlug: "signature-experience",
-    demoHref: "/i/kavinda-and-nethmi-wedding",
+    demoHref: "/i/kavinda-and-nethmi-wedding?design=kandyan-poruwa-watercolor",
   },
 ];
 

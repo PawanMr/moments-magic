@@ -15,6 +15,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { sanitizeSafeUrl } from "@/lib/security/sanitize";
+import { getSignatureTheme } from "@/lib/templates/signature-themes";
 import { CountdownTimer } from "@/components/invitation/CountdownTimer";
 import { MusicPlayer } from "@/components/invitation/MusicPlayer";
 import { PhotoGallery } from "@/components/invitation/PhotoGallery";
@@ -84,9 +85,17 @@ export function WeddingInvitationTemplate({
 }: WeddingInvitationTemplateProps) {
   const prefersReducedMotion = useReducedMotion();
   const cfg = invitation.config || ({} as Invitation["config"]);
+  const sigTheme = getSignatureTheme(cfg.designSlug);
 
-  const primary = cfg.palette?.primary || "#C68F91";
-  const accent = cfg.palette?.accent || "#C5A46D";
+  const primary = sigTheme?.primary || cfg.palette?.primary || "#C68F91";
+  const accent = sigTheme?.accent || cfg.palette?.accent || "#C5A46D";
+  const pageBg = sigTheme?.bg || "#FAF0ED";
+  const cardBg = sigTheme?.cardBg || "#FFFCF8";
+  const inkText = sigTheme?.text || "#352923";
+  const mutedText = sigTheme?.muted || "#76645B";
+  const borderCol = sigTheme?.border || "#E2CEBF";
+  const heroArt = sigTheme?.heroImage || "/images/wedding/poruwa-pavilion.png";
+  const showOrchids = sigTheme ? Boolean(sigTheme.showOrchidCorners) : true;
   const animationsActive = cfg.animationsEnabled !== false && !prefersReducedMotion;
   const safeMapUrl = sanitizeSafeUrl(cfg.googleMapsUrl);
   const [heartRevealed, setHeartRevealed] = useState(false);
@@ -240,50 +249,67 @@ export function WeddingInvitationTemplate({
     <div
       className="relative min-h-screen overflow-x-hidden"
       style={{
-        background:
-          "radial-gradient(circle at 20% 10%, #FAF0ED 0%, #FFFCF8 45%, #F6ECE9 100%)",
+        background: sigTheme
+          ? `linear-gradient(180deg, ${pageBg} 0%, ${cardBg} 50%, ${pageBg} 100%)`
+          : "radial-gradient(circle at 20% 10%, #FAF0ED 0%, #FFFCF8 45%, #F6ECE9 100%)",
+        color: inkText,
       }}
     >
       {animationsActive && <FloatingPetals primary={primary} accent={accent} />}
 
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-8 py-8 sm:py-14 space-y-12 sm:space-y-16">
-        {/* SECTION 1: BLUSH-IVORY EDITORIAL HERO WITH PORUWA PAVILION & COUNTDOWN */}
+        {/* SECTION 1: UNIQUE DESIGN HERO WITH CENTERPIECE ARTWORK & COUNTDOWN */}
         <motion.section
           {...revealMotion}
-          className="relative rounded-[2.25rem] border border-[#E2CEBF] bg-gradient-to-b from-[#FAF0EE] via-[#FFFCF8] to-[#FBF3F0] px-5 pt-12 pb-8 sm:px-12 sm:pt-16 sm:pb-12 text-center shadow-[0_28px_75px_-30px_rgba(92,62,56,0.22)] overflow-hidden"
+          className="relative rounded-[2.25rem] border px-5 pt-12 pb-8 sm:px-12 sm:pt-16 sm:pb-12 text-center shadow-[0_28px_75px_-30px_rgba(48,35,42,0.22)] overflow-hidden"
+          style={{
+            borderColor: borderCol,
+            background: `linear-gradient(180deg, ${pageBg} 0%, ${cardBg} 45%, ${cardBg} 100%)`,
+          }}
         >
-          {/* Delicate Watercolor Orchid Corner Artwork */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/wedding/watercolor-orchid-corner.png"
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none select-none absolute top-0 left-0 w-28 sm:w-44 opacity-85"
-          />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/wedding/watercolor-orchid-corner.png"
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none select-none absolute top-0 right-0 w-28 sm:w-44 -scale-x-100 opacity-85"
-          />
+          {/* Delicate Watercolor Orchid Corner Artwork (only when theme uses orchids) */}
+          {showOrchids && (
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/wedding/watercolor-orchid-corner.png"
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute top-0 left-0 w-28 sm:w-44 opacity-85"
+              />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/wedding/watercolor-orchid-corner.png"
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute top-0 right-0 w-28 sm:w-44 -scale-x-100 opacity-85"
+              />
+            </>
+          )}
 
-          {/* Inner Champagne Gold Hairline Frame */}
+          {/* Inner Gold Hairline Frame */}
           <div
             className="pointer-events-none absolute inset-3 sm:inset-5 rounded-[1.85rem] border"
-            style={{ borderColor: `${accent}48` }}
+            style={{ borderColor: `${accent}55` }}
             aria-hidden="true"
           />
 
           <div className="relative z-10 space-y-5">
             {/* Top Ornamental Header */}
-            <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.3em] text-[#76645B]">
-              {lang === "si" ? "දෙමාපිය ආශිර්වාදය මධ්‍යයේ" : "Together With Our Families"}
+            <p
+              className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.3em]"
+              style={{ color: mutedText }}
+            >
+              {sigTheme?.eyebrow ||
+                (lang === "si" ? "දෙමාපිය ආශිර්වාදය මධ්‍යයේ" : "Together With Our Families")}
             </p>
 
             {/* Couple Names */}
             <div className="space-y-1.5 py-1">
-              <h1 className="font-serif-luxury text-4xl sm:text-6xl font-medium tracking-[0.06em] uppercase text-[#352923] leading-[1.12]">
+              <h1
+                className="font-serif-luxury text-4xl sm:text-6xl font-medium tracking-[0.06em] uppercase leading-[1.12]"
+                style={{ color: primary }}
+              >
                 {displayPerson}
               </h1>
               {displayPartner && (
@@ -294,14 +320,20 @@ export function WeddingInvitationTemplate({
                   >
                     &amp;
                   </p>
-                  <p className="font-serif-luxury text-4xl sm:text-6xl font-medium tracking-[0.06em] uppercase text-[#352923] leading-[1.12]">
+                  <p
+                    className="font-serif-luxury text-4xl sm:text-6xl font-medium tracking-[0.06em] uppercase leading-[1.12]"
+                    style={{ color: primary }}
+                  >
                     {displayPartner}
                   </p>
                 </>
               )}
             </div>
 
-            <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.28em] text-[#A66C72]">
+            <p
+              className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.28em]"
+              style={{ color: accent }}
+            >
               {displayTitle}
             </p>
 
@@ -311,14 +343,18 @@ export function WeddingInvitationTemplate({
               <span className="h-px w-12 sm:w-20" style={{ backgroundColor: `${accent}65` }} />
             </div>
 
-            {/* Watercolor Sri Lankan Kandyan Poruwa Pavilion Scene */}
-            <div className="relative mx-auto max-w-2xl pt-2">
+            {/* Unique Theme Centerpiece Artwork */}
+            <div className="relative mx-auto max-w-xl pt-2">
               <div className="relative">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/images/wedding/poruwa-pavilion.png"
-                  alt="Traditional Sri Lankan Kandyan Wedding Poruwa Pavilion"
-                  className="w-full h-auto mx-auto rounded-2xl select-none"
+                  src={heroArt}
+                  alt={sigTheme?.label || "Traditional Sri Lankan Kandyan Wedding Poruwa Pavilion"}
+                  className={`w-full h-auto mx-auto rounded-2xl select-none ${
+                    sigTheme && heroArt !== "/images/wedding/poruwa-pavilion.png"
+                      ? "max-w-[380px] shadow-[0_20px_50px_-22px_rgba(48,35,42,0.28)] border border-[#E7D8CB]"
+                      : ""
+                  }`}
                 />
 
                 {/* Overlaid 4-card Countdown Timer Strip across bottom of Poruwa scene */}

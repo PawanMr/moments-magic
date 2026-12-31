@@ -106,6 +106,7 @@ export interface InvitationConfig {
   palette: InvitationPalette;
   animationsEnabled: boolean;
   entranceStyle?: "kandyan-walk" | "wax-envelope" | "royal-bespoke";
+  designSlug?: string;
   countdownEnabled: boolean;
   rsvpEnabled: boolean;
   musicTrack: "champagne-waltz" | "ivory-serenade" | "candlelight-nocturne" | "starlight-lullaby" | "none";
