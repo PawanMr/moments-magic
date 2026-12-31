@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   Calendar,
+  CalendarPlus,
   Check,
   Clock,
   Heart,
@@ -140,6 +141,67 @@ export function WeddingInvitationTemplate({
       icon: "welcome",
     });
   }
+
+  const handleAddToCalendar = () => {
+    const cleanDate = (cfg.eventDate || "2027-08-24").replace(/-/g, "");
+    const title = `${displayPerson}${displayPartner ? ` & ${displayPartner}` : ""} — Wedding Celebration`;
+    const location = [cfg.venueName, cfg.venueAddress].filter(Boolean).join(", ");
+    const icsLines = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Moments & Magic//Wedding Invitation//EN",
+      "BEGIN:VEVENT",
+      `DTSTART;VALUE=DATE:${cleanDate}`,
+      `DTEND;VALUE=DATE:${cleanDate}`,
+      `SUMMARY:${title.replace(/[,;]/g, " ")}`,
+      `DESCRIPTION:${displayMessage.replace(/[\r\n]+/g, " ").replace(/[,;]/g, " ")}`,
+      `LOCATION:${location.replace(/[,;]/g, " ")}`,
+      "END:VEVENT",
+      "END:VCALENDAR",
+    ];
+    const blob = new Blob([icsLines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${(displayPerson || "wedding").toLowerCase().replace(/\s+/g, "-")}-wedding.ics`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const loveStorySteps = [
+    {
+      title: lang === "si" ? "අපි මුලින්ම හමුවුණු දවස" : "How We Met",
+      subtitle: lang === "si" ? "පළමු හමුව" : "The First Chapter",
+      desc:
+        lang === "si"
+          ? "අහම්බෙන් ඇතිවූ සිනහවක්, කෙටි කතාබහක් සහ ජීවිත කාලයම බැඳුණු ලස්සන ආරම්භයක්."
+          : "A chance conversation, warm smiles, and the quiet beginning of something unforgettable.",
+    },
+    {
+      title: lang === "si" ? "අපේ පළමු මතකය" : "Our First Memory",
+      subtitle: lang === "si" ? "ආදරණීය මොහොත" : "Growing Together",
+      desc:
+        lang === "si"
+          ? "හැම සිනහවක්ම, ගමනක්ම සහ ආදරණීය මොහොතක්ම අපව තව තවත් ළං කළා."
+          : "Through shared laughter, quiet evenings, and joyful journeys, our hearts found home.",
+    },
+    {
+      title: lang === "si" ? "විවාහ යෝජනාව" : "The Proposal",
+      subtitle: lang === "si" ? "සදාකාලික පොරොන්දුව" : "A Forever Promise",
+      desc:
+        lang === "si"
+          ? "දෙමාපිය ආශිර්වාදය සහ ආදරය මැද සදාකාලික ගමනකට අපි පොරොන්දු වුණා."
+          : "Surrounded by love and blessings, we promised to walk every tomorrow side by side.",
+    },
+    {
+      title: lang === "si" ? "අපේ මංගල දිනය" : "Our Wedding Day",
+      subtitle: cfg.eventDate || (lang === "si" ? "සුභ මොහොත" : "Save The Date"),
+      desc:
+        lang === "si"
+          ? "ඔබ සැමගේ ආශිර්වාදය මැද අපේ ජීවිතයේ ලස්සනම පරිච්ඡේදය ආරම්භ වෙනවා."
+          : "With the blessings of our families, we begin our forever — honored to celebrate with you.",
+    },
+  ];
 
   const handleShare = async () => {
     const shareUrl = typeof window !== "undefined" ? window.location.href : "";
@@ -442,6 +504,56 @@ export function WeddingInvitationTemplate({
                 </span>
               </a>
             )}
+
+            {cfg.eventDate && (
+              <button
+                type="button"
+                onClick={handleAddToCalendar}
+                className="touch-manipulation inline-flex items-center gap-2 rounded-full bg-[#8D3155] text-[#FFF9F8] px-6 py-2.5 text-sm font-semibold hover:bg-[#A83D65] transition-colors shadow-sm"
+              >
+                <CalendarPlus className="w-4 h-4 text-[#E8CFA0]" />
+                <span>{lang === "si" ? "දින දර්ශනයට එක් කරන්න" : "Add to Calendar"}</span>
+              </button>
+            )}
+          </div>
+        </motion.section>
+
+        {/* SECTION 3B: OUR LOVE STORY TIMELINE */}
+        <motion.section
+          {...revealMotion}
+          className="rounded-[2rem] border border-[#E2CEBF] bg-gradient-to-b from-[#FFFCF8] to-[#FAF1EE] p-6 sm:p-10 shadow-sm space-y-6"
+        >
+          <div className="text-center space-y-1">
+            <span className="text-[11px] uppercase tracking-[0.26em] text-[#A66C72] font-semibold">
+              {lang === "si" ? "අපේ ආදර කතාව" : "Our Journey"}
+            </span>
+            <h2 className="font-serif-luxury text-2xl sm:text-4xl font-semibold text-[#352923]">
+              {lang === "si" ? "අපගේ ආදර කතාව" : "Our Love Story"}
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
+            {loveStorySteps.map((step, idx) => (
+              <motion.div
+                key={step.title}
+                initial={animationsActive ? { opacity: 0, y: 16 } : undefined}
+                whileInView={animationsActive ? { opacity: 1, y: 0 } : undefined}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.5, delay: idx * 0.08 }}
+                className="rounded-2xl border border-[#E7D8CB] bg-[#FFFFFF]/95 p-5 space-y-2 shadow-sm"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#C5A46D]">
+                    {step.subtitle}
+                  </span>
+                  <Heart className="w-3.5 h-3.5 fill-current text-[#C68F91]" />
+                </div>
+                <h3 className="font-serif-luxury text-lg font-semibold text-[#352923]">
+                  {step.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-[#76645B] leading-relaxed">{step.desc}</p>
+              </motion.div>
+            ))}
           </div>
         </motion.section>
 
@@ -522,27 +634,66 @@ export function WeddingInvitationTemplate({
           </motion.section>
         )}
 
-        {/* SECTION 7: SHARE INVITATION & ROMANTIC CLOSING */}
+        {/* SECTION 7: ROYAL CLOSING SCENE WITH KANDYAN BRIDE & GROOM */}
         <motion.footer
           {...revealMotion}
-          className="text-center space-y-5 pt-8 pb-4 border-t border-[#E2CEBF]"
+          className="relative rounded-[2.25rem] border border-[#E2CEBF] bg-gradient-to-b from-[#FAF0EE] via-[#FFFCF8] to-[#F6ECE7] px-6 py-10 sm:p-12 text-center space-y-5 overflow-hidden shadow-sm"
         >
-          <p className="font-serif-luxury italic text-xl sm:text-2xl text-[#A66C72] max-w-xl mx-auto">
+          {/* Corner Watercolor Orchids */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/wedding/watercolor-orchid-corner.png"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute top-0 left-0 w-24 sm:w-32 opacity-75"
+          />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/wedding/watercolor-orchid-corner.png"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute top-0 right-0 w-24 sm:w-32 -scale-x-100 opacity-75"
+          />
+
+          <div className="relative z-10 flex items-end justify-center gap-1 sm:gap-2">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/wedding/kandyan-groom-walk.png"
+              alt="Kandyan Groom"
+              loading="lazy"
+              className="w-24 h-32 sm:w-28 sm:h-36 object-contain object-bottom drop-shadow-md"
+            />
+            <Heart className="w-5 h-5 fill-current text-[#C6537B] mb-20 animate-pulse" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/wedding/kandyan-bride-walk.png"
+              alt="Kandyan Bride"
+              loading="lazy"
+              className="w-24 h-32 sm:w-32 sm:h-36 object-contain object-bottom drop-shadow-md"
+            />
+          </div>
+
+          <p className="relative z-10 font-serif-luxury italic text-xl sm:text-2xl text-[#8D3155] max-w-xl mx-auto">
             {cfg.closingNote ||
               (lang === "si"
                 ? "ඔබගේ පැමිණීම සහ ආශිර්වාදය අපට මහත් ශක්තියකි."
                 : "Your presence and blessings are the greatest gift we could ask for.")}
           </p>
 
-          <div>
+          <p className="relative z-10 text-xs uppercase tracking-[0.26em] text-[#C5A46D] font-semibold">
+            {displayPerson}
+            {displayPartner ? ` & ${displayPartner}` : ""}
+          </p>
+
+          <div className="relative z-10 pt-1">
             <button
               type="button"
               onClick={handleShare}
-              className="touch-manipulation inline-flex items-center gap-2 rounded-full border border-[#DFCCB9] bg-[#FFFCF8] px-6 py-2.5 text-sm font-semibold text-[#352923] hover:border-[#C5A46D] hover:bg-[#FAF3EE] transition-colors shadow-sm"
+              className="touch-manipulation inline-flex items-center gap-2 rounded-full border border-[#DFCCB9] bg-[#FFFFFF] px-6 py-2.5 text-sm font-semibold text-[#352923] hover:border-[#C5A46D] hover:bg-[#FAF3EE] transition-colors shadow-sm"
             >
               {copiedLink ? (
                 <>
-                  <Check className="w-4 h-4 text-[#A66C72]" />
+                  <Check className="w-4 h-4 text-[#C6537B]" />
                   <span>{lang === "si" ? "ලින්ක් එක කොපි විය" : "Invitation Link Copied"}</span>
                 </>
               ) : (
@@ -555,9 +706,9 @@ export function WeddingInvitationTemplate({
           </div>
 
           {!embedded && (
-            <p className="text-xs text-[#76645B]">
+            <p className="relative z-10 text-xs text-[#76645B]">
               Crafted with{" "}
-              <Link href="/" className="underline text-[#A66C72] hover:text-[#352923]">
+              <Link href="/" className="underline text-[#8D3155] hover:text-[#352923]">
                 Moments &amp; Magic
               </Link>
             </p>
