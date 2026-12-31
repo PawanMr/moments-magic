@@ -99,30 +99,30 @@ export function TemplateCard({
         )}
       </div>
 
-      <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
+      <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4 bg-[#FFFFFF]">
         <div className="space-y-2">
           <div className="flex items-start justify-between gap-2">
-            <h3 className="font-serif-luxury text-xl font-semibold text-[#352923]">
+            <h3 className="font-serif-luxury text-xl font-semibold text-[#17345F]">
               {name}
             </h3>
-            <span className="text-xs font-semibold text-[#A66C72] shrink-0 pt-1">
+            <span className="text-xs font-semibold text-[#C5A15D] shrink-0 pt-1">
               {formatPrice(template.price_lkr, template.price_usd)}
             </span>
           </div>
-          <p className="text-sm text-[#76645B] line-clamp-2">{description}</p>
+          <p className="text-sm text-[#77716C] line-clamp-2">{description}</p>
         </div>
 
         <div className="grid grid-cols-2 gap-2.5 pt-2">
           <Link
             href={`/i/${demoSlug}`}
-            className="text-center rounded-full border border-[#C5A46D] bg-[#FFFCF8] px-3 py-2 text-xs font-semibold text-[#352923] hover:bg-[#F6EDE5] transition-colors inline-flex items-center justify-center gap-1.5"
+            className="mm-btn-gold-outline text-center rounded-full px-3 py-2 text-xs font-semibold inline-flex items-center justify-center gap-1.5"
           >
-            <Eye className="w-3.5 h-3.5 text-[#C5A46D]" />
+            <Eye className="w-3.5 h-3.5 text-[#C5A15D]" />
             <span>{t.actions.viewDemo}</span>
           </Link>
           <Link
             href={`/order?template=${encodeURIComponent(template.slug)}&category=${encodeURIComponent(template.template_type)}`}
-            className="text-center rounded-full bg-gradient-to-r from-[#A66C72] to-[#C68F91] px-3 py-2 text-xs font-semibold text-[#FFFCF8] hover:opacity-95 transition-opacity inline-flex items-center justify-center gap-1.5 shadow-sm"
+            className="mm-btn-navy text-center rounded-full px-3 py-2 text-xs font-semibold inline-flex items-center justify-center gap-1.5"
           >
             <Wand2 className="w-3.5 h-3.5" />
             <span>{t.actions.customize}</span>

@@ -13,6 +13,7 @@ import {
   LogOut,
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 import type { AuthSession } from "@/types/database";
 
 interface SiteHeaderProps {
@@ -47,33 +48,23 @@ export function SiteHeader({ session, announcement }: SiteHeaderProps) {
       : announcement?.en || "Bespoke Bilingual English & Sinhala Interactive Invitations — Delivered Worldwide";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#E7D8CB]/80 bg-[#FFFCF8]/90 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-[#EADEC9] bg-[#FFF8EF]/92 backdrop-blur-xl">
       {announcement?.enabled !== false && (
-        <div className="bg-[#352923] text-[#F6EDE5] text-[11px] sm:text-xs py-1.5 px-4 text-center tracking-wide">
+        <div className="bg-[#17345F] text-[#FFF8EF] text-[11px] sm:text-xs py-1.5 px-4 text-center tracking-wide">
           <span className="inline-flex items-center gap-1.5">
-            <Sparkles className="w-3 h-3 text-[#C5A46D] shrink-0" />
+            <Sparkles className="w-3 h-3 text-[#C5A15D] shrink-0" />
             <span>{announcementText}</span>
           </span>
         </div>
       )}
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-3 shrink-0 group">
-          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#C5A46D] via-[#B98574] to-[#A66C72] flex items-center justify-center text-[#FFFCF8] font-serif-luxury italic text-lg shadow-sm ring-2 ring-[#F6EDE5] group-hover:scale-105 transition-transform">
-            M
-          </div>
-          <div className="leading-tight">
-            <span className="block font-serif-luxury text-lg sm:text-xl font-semibold tracking-tight text-[#352923]">
-              Moments &amp; Magic
-            </span>
-            <span className="hidden sm:block text-[10px] uppercase tracking-[0.22em] text-[#A66C72]">
-              Digital Invitation Atelier
-            </span>
-          </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[76px] flex items-center justify-between gap-4">
+        <Link href="/" className="group inline-flex shrink-0">
+          <BrandLogo variant="horizontal" theme="light" />
         </Link>
 
         <nav
-          className="hidden lg:flex items-center gap-1 rounded-full border border-[#E7D8CB]/85 bg-[#F6EDE5]/55 p-1 backdrop-blur-sm"
+          className="hidden lg:flex items-center gap-1 rounded-full border border-[#EADEC9] bg-[#FFFFFF]/80 p-1 shadow-sm"
           aria-label="Main navigation"
         >
           {navLinks.map((link) => {
@@ -84,8 +75,8 @@ export function SiteHeader({ session, announcement }: SiteHeaderProps) {
                 href={link.href}
                 className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all ${
                   active
-                    ? "bg-[#FFFCF8] text-[#352923] shadow-sm border border-[#E7D8CB]/70"
-                    : "text-[#352923]/75 hover:text-[#352923] hover:bg-[#FFFCF8]/50"
+                    ? "bg-[#17345F] text-[#FFF8EF] shadow-sm"
+                    : "text-[#263653]/80 hover:text-[#17345F] hover:bg-[#FFF8EF]"
                 }`}
               >
                 {link.label}
@@ -165,13 +156,13 @@ export function SiteHeader({ session, announcement }: SiteHeaderProps) {
             <div className="flex items-center gap-2">
               <Link
                 href="/auth/login"
-                className="px-3.5 py-1.5 rounded-full text-xs font-medium text-[#352923] hover:text-[#A66C72] transition-colors"
+                className="px-3.5 py-1.5 rounded-full text-xs font-medium text-[#263653] hover:text-[#17345F] transition-colors"
               >
                 {t.nav.login}
               </Link>
               <Link
                 href="/order"
-                className="px-4 py-2 rounded-full bg-gradient-to-r from-[#A66C72] to-[#C68F91] text-[#FFFCF8] text-xs font-semibold shadow-sm hover:opacity-95 transition-opacity"
+                className="mm-btn-navy px-4 py-2 rounded-full text-xs font-semibold"
               >
                 {t.nav.order}
               </Link>

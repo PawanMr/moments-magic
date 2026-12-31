@@ -94,16 +94,32 @@ export function HomeClient({
 
   return (
     <main>
-      {/* HERO SECTION */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#FFFCF8] via-[#FAF1EC]/85 to-[#FFFCF8] pt-10 pb-16 sm:pt-16 sm:pb-24">
-        {/* Subtle Ambient Glows */}
+      {/* HERO SECTION: Luxury Ivory + Royal Navy + Gold Editorial Showcase */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#FFF8EF] via-[#FFF8EF] to-[#FFFFFF] pt-10 pb-16 sm:pt-14 sm:pb-24">
+        {/* Soft Blush & Champagne Ambient Halos */}
         <div
-          className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-[#E8C5C8]/25 blur-3xl"
+          className="pointer-events-none absolute -top-20 -left-24 w-80 h-80 rounded-full bg-[#EAC6C2]/32 blur-3xl"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute top-16 -right-24 w-96 h-96 rounded-full bg-[#DFC89F]/22 blur-3xl"
+          className="pointer-events-none absolute top-10 -right-24 w-96 h-96 rounded-full bg-[#C5A15D]/18 blur-3xl"
           aria-hidden="true"
+        />
+
+        {/* Delicate Watercolor Corner Orchids */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/wedding/watercolor-orchid-corner.png"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none select-none hidden lg:block absolute top-0 left-0 w-44 opacity-60"
+        />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/wedding/watercolor-orchid-corner.png"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none select-none hidden lg:block absolute top-0 right-0 w-44 -scale-x-100 opacity-60"
         />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -111,133 +127,146 @@ export function HomeClient({
             initial={prefersReducedMotion ? undefined : { opacity: 0, y: 20 }}
             animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="lg:col-span-6 space-y-6"
+            className="lg:col-span-5 space-y-6"
           >
-            <span className="luxury-glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold text-[#A66C72] shadow-sm">
-              <Sparkles className="w-3.5 h-3.5 text-[#C5A46D]" />
-              {t.hero.badge}
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#C5A15D]/55 bg-[#FFFFFF] px-4 py-1.5 text-xs font-semibold text-[#17345F] shadow-sm">
+              <Sparkles className="w-3.5 h-3.5 text-[#C5A15D]" />
+              Every Moment Deserves Magic.
             </span>
 
-            <h1 className="font-serif-luxury text-4xl sm:text-5xl lg:text-[3.75rem] font-semibold tracking-tight text-[#352923] leading-[1.08]">
+            <h1 className="font-serif-luxury text-4xl sm:text-5xl lg:text-[3.55rem] font-semibold tracking-tight text-[#17345F] leading-[1.08]">
               {heroHeadline}
             </h1>
 
-            <p className="text-base sm:text-lg text-[#6E5C53] leading-relaxed max-w-xl">
+            <div className="flex items-center gap-3" aria-hidden="true">
+              <span className="h-px w-12 bg-[#C5A15D]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C5A15D]" />
+              <span className="h-px w-6 bg-[#EAC6C2]" />
+            </div>
+
+            <p className="text-base sm:text-[17px] text-[#77716C] leading-relaxed max-w-xl">
               {heroSubheadline}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3.5 pt-2">
+            <div className="flex flex-wrap items-center gap-3.5 pt-1">
               <Link
                 href="/order"
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#A66C72] to-[#C68F91] px-7 py-3.5 text-sm font-semibold text-[#FFFCF8] shadow-[0_14px_30px_-14px_rgba(166,108,114,0.55)] hover:-translate-y-0.5 hover:opacity-95 transition-all"
+                className="mm-btn-navy inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold"
               >
-                <Wand2 className="w-4 h-4" />
+                <Wand2 className="w-4 h-4 text-[#C5A15D]" />
                 <span>{t.hero.createBtn}</span>
               </Link>
               <Link
                 href="/gallery"
-                className="inline-flex items-center gap-2 rounded-full border border-[#DFCCB9] bg-[#FFFCF8] px-7 py-3.5 text-sm font-semibold text-[#352923] shadow-sm hover:border-[#C5A46D] hover:bg-[#F6EDE5]/60 transition-all"
+                className="mm-btn-gold-outline inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold"
               >
                 <span>{t.hero.exploreBtn}</span>
-                <ArrowRight className="w-4 h-4 text-[#C5A46D]" />
+                <ArrowRight className="w-4 h-4 text-[#C5A15D]" />
               </Link>
             </div>
 
-            {/* SaaS Trust Strip */}
-            <div className="pt-4 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl border-t border-[#E7D8CB]/75">
+            {/* Clean Navy/Gold Trust Strip */}
+            <div className="pt-5 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl border-t border-[#EADEC9]">
               {[
                 { label: "Bilingual", sub: "EN & සිංහල" },
-                { label: "Animated", sub: "Envelope & Cast" },
+                { label: "Animated", sub: "Walk & Envelope" },
                 { label: "Live RSVP", sub: "Guest Tracking" },
                 { label: "Turnaround", sub: "24–48 Hours" },
               ].map((stat) => (
                 <div key={stat.label} className="space-y-0.5">
-                  <p className="font-serif-luxury text-sm font-semibold text-[#352923]">
+                  <p className="font-serif-luxury text-sm font-semibold text-[#17345F]">
                     {stat.label}
                   </p>
-                  <p className="text-[11px] text-[#76645B]">{stat.sub}</p>
+                  <p className="text-[11px] text-[#77716C]">{stat.sub}</p>
                 </div>
               ))}
             </div>
           </motion.div>
 
-          {/* Interactive Multi-Layer Hero Showcase */}
+          {/* Luxury Laptop + Smartphone Invitation Preview Mockups */}
           <motion.div
-            initial={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.96, y: 12 }}
+            initial={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.96, y: 14 }}
             animate={prefersReducedMotion ? undefined : { opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="lg:col-span-6 relative"
+            transition={{ duration: 0.72 }}
+            className="lg:col-span-7 relative pt-2 pb-10 sm:pb-12"
           >
-            <div className="relative rounded-[2.5rem] border border-[#E2CEBF] bg-gradient-to-b from-[#FAF0EE] via-[#FFFCF8] to-[#F6ECE7] p-5 sm:p-7 shadow-[0_32px_80px_-34px_rgba(53,41,35,0.28)] overflow-hidden">
-              {/* Watercolor Orchid Corners */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/wedding/watercolor-orchid-corner.png"
-                alt=""
-                aria-hidden="true"
-                className="pointer-events-none select-none absolute top-0 left-0 w-28 sm:w-36 opacity-85"
-              />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/wedding/watercolor-orchid-corner.png"
-                alt=""
-                aria-hidden="true"
-                className="pointer-events-none select-none absolute top-0 right-0 w-28 sm:w-36 -scale-x-100 opacity-85"
-              />
-
-              <div className="relative z-10 text-center space-y-2 pt-2">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#A66C72]">
-                  {language === "si" ? "සජීවී ආදර්ශන ආරාධනාව" : "Featured Interactive Experience"}
-                </p>
-                <p className="font-serif-luxury italic text-2xl sm:text-3xl text-[#352923]">
-                  Kavinda <span className="not-italic text-[#C5A46D]">&amp;</span> Nethmi
-                </p>
-              </div>
-
-              {/* Watercolor Poruwa Pavilion Preview */}
-              <div className="relative z-10 mt-2">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/images/wedding/poruwa-pavilion.png"
-                  alt="Interactive Sri Lankan Kandyan Wedding Poruwa preview"
-                  className="w-full h-auto rounded-2xl select-none"
-                />
-              </div>
-
-              {/* Interactive Open Live Sample Pill */}
-              <Link
-                href="/i/kavinda-and-nethmi-wedding"
-                className="relative z-20 -mt-3 sm:-mt-5 mx-auto max-w-md luxury-glass rounded-2xl px-5 py-3.5 shadow-lg flex items-center justify-between gap-4 hover:border-[#C5A46D] hover:-translate-y-0.5 transition-all"
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="flex -space-x-2 shrink-0">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src="/images/wedding/kandyan-groom-walk.png"
-                      alt=""
-                      className="w-9 h-9 rounded-full object-contain bg-[#FAF0EE] border border-[#E7D8CB]"
-                    />
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src="/images/wedding/kandyan-bride-walk.png"
-                      alt=""
-                      className="w-9 h-9 rounded-full object-contain bg-[#FAF0EE] border border-[#E7D8CB]"
-                    />
-                  </div>
-                  <div className="min-w-0">
-                    <span className="block text-[10px] uppercase tracking-[0.2em] text-[#A66C72] font-semibold">
-                      {language === "si" ? "සජීවීව බලන්න" : "Open Animated Demo"}
-                    </span>
-                    <span className="block text-sm font-semibold text-[#352923] truncate">
-                      Kandyan Wedding Suite
-                    </span>
-                  </div>
+            {/* Laptop Frame Mockup */}
+            <div className="relative mx-auto max-w-[590px]">
+              <div className="rounded-t-2xl border-[3px] border-[#17345F] bg-[#17345F] p-1.5 pb-2 shadow-[0_32px_70px_-28px_rgba(23,52,95,0.42)]">
+                <div className="flex items-center gap-1.5 px-2 pb-1.5">
+                  <span className="w-2 h-2 rounded-full bg-[#EAC6C2]/80" />
+                  <span className="w-2 h-2 rounded-full bg-[#C5A15D]/90" />
+                  <span className="w-2 h-2 rounded-full bg-[#FFF8EF]/50" />
+                  <span className="ml-2 text-[9px] tracking-wider text-[#FFF8EF]/70 truncate">
+                    moments-magicweb.vercel.app/i/kavinda-and-nethmi-wedding
+                  </span>
                 </div>
-                <span className="w-9 h-9 rounded-full bg-[#352923] flex items-center justify-center text-[#C5A46D] shrink-0">
-                  <ArrowRight className="w-4 h-4" />
-                </span>
-              </Link>
+                <div className="relative rounded-lg bg-[#FFF8EF] border border-[#EADEC9] overflow-hidden pt-5 pb-4 px-4 text-center">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/wedding/watercolor-orchid-corner.png"
+                    alt=""
+                    aria-hidden="true"
+                    className="pointer-events-none select-none absolute top-0 left-0 w-24 opacity-80"
+                  />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/wedding/watercolor-orchid-corner.png"
+                    alt=""
+                    aria-hidden="true"
+                    className="pointer-events-none select-none absolute top-0 right-0 w-24 -scale-x-100 opacity-80"
+                  />
+                  <p className="text-[9px] uppercase tracking-[0.28em] text-[#77716C] font-semibold">
+                    Together With Our Families
+                  </p>
+                  <p className="font-serif-luxury text-xl sm:text-2xl font-semibold text-[#17345F] mt-0.5">
+                    Kavinda <span className="italic font-normal text-[#C5A15D]">&amp;</span> Nethmi
+                  </p>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/wedding/poruwa-pavilion.png"
+                    alt="Moments & Magic Kandyan Wedding Poruwa preview on laptop"
+                    className="w-full max-w-[380px] h-auto mx-auto mt-1 rounded-xl select-none"
+                  />
+                </div>
+              </div>
+              {/* Laptop Base */}
+              <div className="mx-auto h-3 w-[108%] -ml-[4%] rounded-b-xl bg-gradient-to-b from-[#263653] to-[#17345F] shadow-lg" />
             </div>
+
+            {/* Overlapping Smartphone Frame Mockup */}
+            <Link
+              href="/i/kavinda-and-nethmi-wedding"
+              className="group absolute -bottom-2 right-1 sm:right-2 md:right-4 w-[148px] sm:w-[178px] rounded-[1.85rem] border-[4px] border-[#17345F] bg-[#17345F] p-1 shadow-[0_24px_55px_-18px_rgba(23,52,95,0.5)] hover:-translate-y-1.5 transition-transform duration-300"
+              aria-label="Open live Kandyan Wedding invitation demo"
+            >
+              <div className="mx-auto mb-1 h-1.5 w-10 rounded-full bg-[#263653]" />
+              <div className="rounded-[1.45rem] bg-[#FFF8EF] px-2.5 pt-3 pb-3 text-center overflow-hidden border border-[#C5A15D]/40">
+                <p className="text-[7px] uppercase tracking-[0.22em] text-[#C5A15D] font-semibold">
+                  Animated Opener
+                </p>
+                <p className="font-serif-luxury italic text-xs text-[#17345F] mt-0.5">
+                  Kavinda &amp; Nethmi
+                </p>
+                <div className="flex items-end justify-center gap-0.5 my-2">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/wedding/kandyan-groom-walk.png"
+                    alt="Kandyan Groom mobile preview"
+                    className="w-14 h-20 sm:w-16 sm:h-24 object-contain"
+                  />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/wedding/kandyan-bride-walk.png"
+                    alt="Kandyan Bride mobile preview"
+                    className="w-14 h-20 sm:w-16 sm:h-24 object-contain"
+                  />
+                </div>
+                <span className="inline-flex items-center justify-center w-full rounded-full bg-[#17345F] text-[#FFF8EF] py-1.5 text-[8px] font-semibold uppercase tracking-[0.18em] group-hover:bg-[#C5A15D] transition-colors">
+                  Tap To Reveal
+                </span>
+              </div>
+            </Link>
           </motion.div>
         </div>
       </section>
