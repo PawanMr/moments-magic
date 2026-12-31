@@ -22,12 +22,16 @@ export type WeddingOpeningExperience =
 
 export type FrameStyle = "arch" | "double-gold" | "scallop" | "botanical" | "geometric" | "classic";
 
+export type WeddingPackageTier = "essential" | "signature" | "royal-luxe";
+
 export interface WeddingTemplateDesign {
   id: string;
   slug: string;
   name: string;
   category: WeddingLibraryCategory;
   categoryLabel: string;
+  packageTier: WeddingPackageTier;
+  packageLabel: string;
   palette: {
     bg: string;
     card: string;
@@ -272,19 +276,37 @@ export const WEDDING_TEMPLATE_LIBRARY: WeddingTemplateDesign[] = SEEDS.flatMap(
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/(^-|-$)/g, "")}`;
 
+      const packageTier: WeddingPackageTier =
+        openingStyle === "royal-bespoke" || openingStyle === "gate-opening"
+          ? "royal-luxe"
+          : openingStyle === "kandyan-walk" ||
+              openingStyle === "floral-curtain" ||
+              openingStyle === "floating-floral"
+            ? "signature"
+            : "essential";
+
+      const packageLabel =
+        packageTier === "royal-luxe"
+          ? "Royal Luxe"
+          : packageTier === "signature"
+            ? "Signature"
+            : "Essential";
+
       return {
         id: `wed-${catIdx + 1}-${idx + 1}`,
         slug,
         name,
         category: seed.slug,
         categoryLabel: seed.label,
+        packageTier,
+        packageLabel,
         palette,
         fontStyle,
         frameStyle,
         openingStyle,
         openingLabel: OPENING_LABELS[openingStyle],
         featured: idx < 2,
-        requiresRoyalBespoke: openingStyle === "royal-bespoke",
+        requiresRoyalBespoke: packageTier === "royal-luxe",
         artwork: seed.artwork,
       };
     })

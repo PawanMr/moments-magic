@@ -15,6 +15,7 @@ import {
   WEDDING_CATEGORIES,
   WEDDING_TEMPLATE_LIBRARY,
   type WeddingLibraryCategory,
+  type WeddingPackageTier,
   type WeddingTemplateDesign,
 } from "@/lib/templates/wedding-library";
 
@@ -149,6 +150,7 @@ function TemplateMiniCardVisual({
 
 export function WeddingLibraryClient() {
   const [selectedCategory, setSelectedCategory] = useState<"all" | WeddingLibraryCategory>("all");
+  const [selectedPackage, setSelectedPackage] = useState<"all" | WeddingPackageTier>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [previewDesign, setPreviewDesign] = useState<WeddingTemplateDesign | null>(null);
 
@@ -162,17 +164,19 @@ export function WeddingLibraryClient() {
     const q = searchQuery.trim().toLowerCase();
     return WEDDING_TEMPLATE_LIBRARY.filter((d) => {
       if (selectedCategory !== "all" && d.category !== selectedCategory) return false;
+      if (selectedPackage !== "all" && d.packageTier !== selectedPackage) return false;
       if (
         q &&
         !d.name.toLowerCase().includes(q) &&
         !d.categoryLabel.toLowerCase().includes(q) &&
-        !d.openingLabel.toLowerCase().includes(q)
+        !d.openingLabel.toLowerCase().includes(q) &&
+        !d.packageLabel.toLowerCase().includes(q)
       ) {
         return false;
       }
       return true;
     });
-  }, [selectedCategory, searchQuery]);
+  }, [selectedCategory, selectedPackage, searchQuery]);
 
   return (
     <div className="space-y-8">
@@ -192,6 +196,34 @@ export function WeddingLibraryClient() {
           <p className="text-xs font-semibold text-[#8D3155] px-3">
             Showing {filtered.length} of {WEDDING_TEMPLATE_LIBRARY.length} original designs
           </p>
+        </div>
+
+        {/* Wedding Package Filter Bar */}
+        <div className="flex flex-wrap items-center gap-2 pb-2 border-b border-[#F0DCE3]">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#81727A] mr-1">
+            Package:
+          </span>
+          {[
+            { id: "all", label: "All Packages" },
+            { id: "essential", label: "Essential" },
+            { id: "signature", label: "Signature" },
+            { id: "royal-luxe", label: "Royal Luxe" },
+          ].map((pkg) => (
+            <button
+              key={pkg.id}
+              type="button"
+              onClick={() => setSelectedPackage(pkg.id as "all" | WeddingPackageTier)}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+                selectedPackage === pkg.id
+                  ? pkg.id === "royal-luxe"
+                    ? "bg-[#8D3155] text-[#FFF9F8] shadow-sm"
+                    : "bg-[#C6537B] text-[#FFFFFF] shadow-sm"
+                  : "border border-[#F0DCE3] bg-[#FFFFFF] text-[#30232A] hover:border-[#C6537B]"
+              }`}
+            >
+              {pkg.label}
+            </button>
+          ))}
         </div>
 
         {/* 10 Category Filter Pills */}
@@ -234,12 +266,20 @@ export function WeddingLibraryClient() {
             <div className="relative">
               <TemplateMiniCardVisual design={design} />
               <div className="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
-                {design.requiresRoyalBespoke && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#8D3155] text-[#FFF9F8] px-2.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wider shadow-sm">
+                <span
+                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wider shadow-sm ${
+                    design.packageTier === "royal-luxe"
+                      ? "bg-[#8D3155] text-[#FFF9F8]"
+                      : design.packageTier === "signature"
+                        ? "bg-[#C6537B] text-[#FFFFFF]"
+                        : "bg-[#FFFFFF]/95 border border-[#C6A15B]/60 text-[#30232A]"
+                  }`}
+                >
+                  {design.packageTier === "royal-luxe" && (
                     <Crown className="w-2.5 h-2.5 text-[#C6A15B]" />
-                    Royal Bespoke
-                  </span>
-                )}
+                  )}
+                  {design.packageLabel}
+                </span>
               </div>
               <button
                 type="button"
