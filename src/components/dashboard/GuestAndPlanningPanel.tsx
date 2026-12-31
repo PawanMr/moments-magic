@@ -226,8 +226,8 @@ export function GuestAndPlanningPanel({
 
   if (loading) {
     return (
-      <div className="luxury-card rounded-3xl p-10 flex items-center justify-center gap-2 text-sm text-[#77716C]">
-        <Loader2 className="w-4 h-4 animate-spin text-[#17345F]" />
+      <div className="luxury-card rounded-3xl p-10 flex items-center justify-center gap-2 text-sm text-[#81727A]">
+        <Loader2 className="w-4 h-4 animate-spin text-[#C6537B]" />
         <span>Loading {mode === "guests" ? "guest list" : "planning tools"}...</span>
       </div>
     );
@@ -236,13 +236,13 @@ export function GuestAndPlanningPanel({
   return (
     <div className="space-y-6">
       {migrationRequired && (
-        <div className="rounded-2xl border border-[#C5A15D] bg-[#FFF8EF] p-4 text-sm text-[#17345F]">
+        <div className="rounded-2xl border border-[#C6A15B] bg-[#FFF9F8] p-4 text-sm text-[#C6537B]">
           Run <code>supabase/migrations/0003_guest_planning_tools.sql</code> in your Supabase SQL
           Editor to enable persistent Guest Management &amp; Planning Tools.
         </div>
       )}
       {error && (
-        <div className="rounded-2xl border border-[#EAC6C2] bg-[#FAF0EE] p-4 text-sm text-[#17345F]">
+        <div className="rounded-2xl border border-[#E8A0B5] bg-[#FAF0EE] p-4 text-sm text-[#C6537B]">
           {error}
         </div>
       )}
@@ -251,11 +251,11 @@ export function GuestAndPlanningPanel({
         <div className="luxury-card rounded-3xl p-6 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="font-serif-luxury text-2xl font-semibold text-[#17345F] flex items-center gap-2">
-                <Users className="w-5 h-5 text-[#C5A15D]" />
+              <h2 className="font-serif-luxury text-2xl font-semibold text-[#C6537B] flex items-center gap-2">
+                <Users className="w-5 h-5 text-[#C6A15B]" />
                 Guest List &amp; WhatsApp Sharing
               </h2>
-              <p className="text-xs text-[#77716C] mt-1">
+              <p className="text-xs text-[#81727A] mt-1">
                 Create personalized invitation links and send directly to guests via WhatsApp.
               </p>
             </div>
@@ -265,7 +265,7 @@ export function GuestAndPlanningPanel({
                 onClick={handleExportCsv}
                 className="mm-btn-gold-outline rounded-full px-4 py-2 text-xs font-semibold inline-flex items-center gap-1.5"
               >
-                <Download className="w-3.5 h-3.5 text-[#C5A15D]" />
+                <Download className="w-3.5 h-3.5 text-[#C6A15B]" />
                 Export CSV
               </button>
             )}
@@ -277,12 +277,12 @@ export function GuestAndPlanningPanel({
               onChange={(e) => setGuestName(e.target.value)}
               placeholder="Guest Name *"
               required
-              className="sm:col-span-2 rounded-xl border border-[#EADEC9] bg-[#FFF8EF] px-3.5 py-2 text-sm text-[#263653]"
+              className="sm:col-span-2 rounded-xl border border-[#F0DCE3] bg-[#FFF9F8] px-3.5 py-2 text-sm text-[#30232A]"
             />
             <select
               value={guestCategory}
               onChange={(e) => setGuestCategory(e.target.value as GuestRecord["category"])}
-              className="rounded-xl border border-[#EADEC9] bg-[#FFF8EF] px-3 py-2 text-sm text-[#263653]"
+              className="rounded-xl border border-[#F0DCE3] bg-[#FFF9F8] px-3 py-2 text-sm text-[#30232A]"
             >
               <option value="Family">Family</option>
               <option value="Friends">Friends</option>
@@ -294,14 +294,14 @@ export function GuestAndPlanningPanel({
               value={guestPhone}
               onChange={(e) => setGuestPhone(e.target.value)}
               placeholder="WhatsApp (+94...)"
-              className="rounded-xl border border-[#EADEC9] bg-[#FFF8EF] px-3 py-2 text-sm text-[#263653]"
+              className="rounded-xl border border-[#F0DCE3] bg-[#FFF9F8] px-3 py-2 text-sm text-[#30232A]"
             />
             <button
               type="submit"
               disabled={submitting || migrationRequired}
               className="mm-btn-navy rounded-xl px-4 py-2 text-sm font-semibold inline-flex items-center justify-center gap-1.5 disabled:opacity-60"
             >
-              <Plus className="w-4 h-4 text-[#C5A15D]" />
+              <Plus className="w-4 h-4 text-[#C6A15B]" />
               Add Guest
             </button>
           </form>
@@ -314,8 +314,8 @@ export function GuestAndPlanningPanel({
                 onClick={() => setGuestFilter(cat)}
                 className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${
                   guestFilter === cat
-                    ? "bg-[#17345F] text-[#FFF8EF]"
-                    : "border border-[#EADEC9] bg-[#FFF8EF] text-[#77716C] hover:text-[#17345F]"
+                    ? "bg-[#C6537B] text-[#FFF9F8]"
+                    : "border border-[#F0DCE3] bg-[#FFF9F8] text-[#81727A] hover:text-[#C6537B]"
                 }`}
               >
                 {cat}
@@ -324,11 +324,11 @@ export function GuestAndPlanningPanel({
           </div>
 
           {filteredGuests.length === 0 ? (
-            <p className="text-sm text-[#77716C] text-center py-8">
+            <p className="text-sm text-[#81727A] text-center py-8">
               No guests added yet. Add your first guest above to generate a personalized link.
             </p>
           ) : (
-            <div className="divide-y divide-[#EADEC9]">
+            <div className="divide-y divide-[#F0DCE3]">
               {filteredGuests.map((guest) => {
                 const url = getPersonalUrl(guest);
                 const waText = encodeURIComponent(
@@ -345,8 +345,8 @@ export function GuestAndPlanningPanel({
                     className="py-3.5 flex flex-wrap items-center justify-between gap-3"
                   >
                     <div>
-                      <p className="font-semibold text-sm text-[#17345F]">{guest.full_name}</p>
-                      <p className="text-xs text-[#77716C]">
+                      <p className="font-semibold text-sm text-[#C6537B]">{guest.full_name}</p>
+                      <p className="text-xs text-[#81727A]">
                         {guest.category}
                         {guest.phone ? ` • ${guest.phone}` : ""}
                         {guest.table_assignment ? ` • Table ${guest.table_assignment}` : ""}
@@ -365,9 +365,9 @@ export function GuestAndPlanningPanel({
                             className="mm-btn-gold-outline rounded-full px-3 py-1.5 text-xs font-medium inline-flex items-center gap-1"
                           >
                             {copiedId === guest.id ? (
-                              <Check className="w-3.5 h-3.5 text-[#C5A15D]" />
+                              <Check className="w-3.5 h-3.5 text-[#C6A15B]" />
                             ) : (
-                              <Copy className="w-3.5 h-3.5 text-[#C5A15D]" />
+                              <Copy className="w-3.5 h-3.5 text-[#C6A15B]" />
                             )}
                             {copiedId === guest.id ? "Copied" : "Copy Link"}
                           </button>
@@ -375,9 +375,9 @@ export function GuestAndPlanningPanel({
                             href={waHref}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="rounded-full bg-[#17345F] text-[#FFF8EF] px-3 py-1.5 text-xs font-medium inline-flex items-center gap-1 hover:bg-[#102546]"
+                            className="rounded-full bg-[#C6537B] text-[#FFF9F8] px-3 py-1.5 text-xs font-medium inline-flex items-center gap-1 hover:bg-[#A83D65]"
                           >
-                            <MessageCircle className="w-3.5 h-3.5 text-[#EAC6C2]" />
+                            <MessageCircle className="w-3.5 h-3.5 text-[#E8A0B5]" />
                             WhatsApp
                           </a>
                         </>
@@ -386,7 +386,7 @@ export function GuestAndPlanningPanel({
                         type="button"
                         onClick={() => handleDeleteGuest(guest.id)}
                         aria-label={`Delete ${guest.full_name}`}
-                        className="p-1.5 rounded-full text-[#77716C] hover:text-[#A66C72]"
+                        className="p-1.5 rounded-full text-[#81727A] hover:text-[#A66C72]"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -401,15 +401,15 @@ export function GuestAndPlanningPanel({
         <div className="luxury-card rounded-3xl p-6 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="font-serif-luxury text-2xl font-semibold text-[#17345F] flex items-center gap-2">
-                <Wallet className="w-5 h-5 text-[#C5A15D]" />
+              <h2 className="font-serif-luxury text-2xl font-semibold text-[#C6537B] flex items-center gap-2">
+                <Wallet className="w-5 h-5 text-[#C6A15B]" />
                 Event Checklist, Budget &amp; Vendors
               </h2>
-              <p className="text-xs text-[#77716C] mt-1">
+              <p className="text-xs text-[#81727A] mt-1">
                 Keep track of planning tasks, estimated budget, and vendor contacts in one place.
               </p>
             </div>
-            <div className="rounded-full border border-[#C5A15D]/60 bg-[#FFF8EF] px-4 py-1.5 text-xs font-semibold text-[#17345F]">
+            <div className="rounded-full border border-[#C6A15B]/60 bg-[#FFF9F8] px-4 py-1.5 text-xs font-semibold text-[#C6537B]">
               Total Budget: LKR {totalBudget.toLocaleString()}
             </div>
           </div>
@@ -418,7 +418,7 @@ export function GuestAndPlanningPanel({
             <select
               value={itemType}
               onChange={(e) => setItemType(e.target.value as PlanningItem["item_type"])}
-              className="rounded-xl border border-[#EADEC9] bg-[#FFF8EF] px-3 py-2 text-sm text-[#263653]"
+              className="rounded-xl border border-[#F0DCE3] bg-[#FFF9F8] px-3 py-2 text-sm text-[#30232A]"
             >
               <option value="checklist">Checklist Task</option>
               <option value="budget">Budget Item</option>
@@ -429,7 +429,7 @@ export function GuestAndPlanningPanel({
               onChange={(e) => setItemTitle(e.target.value)}
               placeholder="Title (e.g. Book photographer) *"
               required
-              className="sm:col-span-2 rounded-xl border border-[#EADEC9] bg-[#FFF8EF] px-3.5 py-2 text-sm text-[#263653]"
+              className="sm:col-span-2 rounded-xl border border-[#F0DCE3] bg-[#FFF9F8] px-3.5 py-2 text-sm text-[#30232A]"
             />
             {itemType === "budget" ? (
               <input
@@ -438,14 +438,14 @@ export function GuestAndPlanningPanel({
                 value={itemAmount}
                 onChange={(e) => setItemAmount(e.target.value)}
                 placeholder="Amount (LKR)"
-                className="rounded-xl border border-[#EADEC9] bg-[#FFF8EF] px-3 py-2 text-sm text-[#263653]"
+                className="rounded-xl border border-[#F0DCE3] bg-[#FFF9F8] px-3 py-2 text-sm text-[#30232A]"
               />
             ) : itemType === "vendor" ? (
               <input
                 value={itemContact}
                 onChange={(e) => setItemContact(e.target.value)}
                 placeholder="Phone / Contact"
-                className="rounded-xl border border-[#EADEC9] bg-[#FFF8EF] px-3 py-2 text-sm text-[#263653]"
+                className="rounded-xl border border-[#F0DCE3] bg-[#FFF9F8] px-3 py-2 text-sm text-[#30232A]"
               />
             ) : (
               <div className="hidden sm:block" />
@@ -455,17 +455,17 @@ export function GuestAndPlanningPanel({
               disabled={submitting || migrationRequired}
               className="mm-btn-navy rounded-xl px-4 py-2 text-sm font-semibold inline-flex items-center justify-center gap-1.5 disabled:opacity-60"
             >
-              <Plus className="w-4 h-4 text-[#C5A15D]" />
+              <Plus className="w-4 h-4 text-[#C6A15B]" />
               Add
             </button>
           </form>
 
           {items.length === 0 ? (
-            <p className="text-sm text-[#77716C] text-center py-8">
+            <p className="text-sm text-[#81727A] text-center py-8">
               No planning items yet. Add a checklist task, budget item, or vendor above.
             </p>
           ) : (
-            <div className="divide-y divide-[#EADEC9]">
+            <div className="divide-y divide-[#F0DCE3]">
               {items.map((item) => (
                 <div
                   key={item.id}
@@ -477,21 +477,21 @@ export function GuestAndPlanningPanel({
                     className="flex items-center gap-3 text-left flex-1 min-w-0"
                   >
                     {item.is_completed ? (
-                      <CheckSquare className="w-4 h-4 text-[#C5A15D] shrink-0" />
+                      <CheckSquare className="w-4 h-4 text-[#C6A15B] shrink-0" />
                     ) : (
-                      <Square className="w-4 h-4 text-[#77716C] shrink-0" />
+                      <Square className="w-4 h-4 text-[#81727A] shrink-0" />
                     )}
                     <div className="min-w-0">
                       <p
                         className={`text-sm font-medium truncate ${
                           item.is_completed
-                            ? "line-through text-[#77716C]"
-                            : "text-[#17345F]"
+                            ? "line-through text-[#81727A]"
+                            : "text-[#C6537B]"
                         }`}
                       >
                         {item.title}
                       </p>
-                      <p className="text-[11px] uppercase tracking-wider text-[#77716C]">
+                      <p className="text-[11px] uppercase tracking-wider text-[#81727A]">
                         {item.item_type}
                         {item.item_type === "budget"
                           ? ` • LKR ${Number(item.estimated_amount || 0).toLocaleString()}`
@@ -504,7 +504,7 @@ export function GuestAndPlanningPanel({
                     type="button"
                     onClick={() => handleDeleteItem(item.id)}
                     aria-label={`Delete ${item.title}`}
-                    className="p-1.5 rounded-full text-[#77716C] hover:text-[#A66C72]"
+                    className="p-1.5 rounded-full text-[#81727A] hover:text-[#A66C72]"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>

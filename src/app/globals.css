@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --mm-bg: #fff8ef;
+  --mm-bg: #FFF9F8;
   --mm-surface: #ffffff;
-  --mm-navy: #17345f;
-  --mm-gold: #c5a15d;
-  --mm-blush: #eac6c2;
-  --mm-text: #263653;
-  --mm-muted: #77716c;
-  --mm-border: #eadec9;
+  --mm-navy: #C6537B;
+  --mm-gold: #C6A15B;
+  --mm-blush: #E8A0B5;
+  --mm-text: #30232A;
+  --mm-muted: #81727A;
+  --mm-border: #F0DCE3;
 
   /* Compatibility aliases for existing components */
-  --mm-champagne: #fff8ef;
-  --mm-ivory: #fff8ef;
-  --mm-dusty-rose: #eac6c2;
-  --mm-deep-rose: #17345f;
-  --mm-brown: #263653;
+  --mm-champagne: #FFF9F8;
+  --mm-ivory: #FFF9F8;
+  --mm-dusty-rose: #E8A0B5;
+  --mm-deep-rose: #C6537B;
+  --mm-brown: #30232A;
 }
 
 @layer base {
@@ -42,31 +42,31 @@
 .luxury-card {
   background: #ffffff;
   border: 1px solid var(--mm-border);
-  box-shadow: 0 18px 46px -22px rgba(23, 52, 95, 0.16);
+  box-shadow: 0 18px 46px -22px rgba(141, 49, 85, 0.16);
 }
 
 .mm-btn-navy {
-  background-color: #17345f;
-  color: #fff8ef;
-  box-shadow: 0 14px 30px -14px rgba(23, 52, 95, 0.45);
+  background-color: #c6537b;
+  color: #fff9f8;
+  box-shadow: 0 14px 30px -14px rgba(198, 83, 123, 0.45);
   transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .mm-btn-navy:hover {
-  background-color: #102546;
+  background-color: #a83d65;
   transform: translateY(-1px);
-  box-shadow: 0 18px 34px -14px rgba(23, 52, 95, 0.55);
+  box-shadow: 0 18px 34px -14px rgba(168, 61, 101, 0.52);
 }
 
 .mm-btn-gold-outline {
   background-color: #ffffff;
-  color: #17345f;
-  border: 1.5px solid #c5a15d;
+  color: #C6537B;
+  border: 1.5px solid #C6A15B;
   transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .mm-btn-gold-outline:hover {
-  background-color: #fff8ef;
+  background-color: #FFF9F8;
   border-color: #a8833e;
   transform: translateY(-1px);
 }

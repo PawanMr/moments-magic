@@ -16,9 +16,9 @@ export function BrandLogoMark({
   className?: string;
 }) {
   const isDark = theme === "dark";
-  const frameFill = isDark ? "#17345F" : "#FFF8EF";
-  const monogramStroke = isDark ? "#FFF8EF" : "#17345F";
-  const gold = "#C5A15D";
+  const frameFill = isDark ? "#C6537B" : "#FFF9F8";
+  const monogramStroke = isDark ? "#FFF9F8" : "#C6537B";
+  const gold = "#C6A15B";
   const goldLight = "#DFC387";
 
   return (
@@ -101,14 +101,14 @@ export function BrandLogo({
       <div className="leading-tight">
         <span
           className={`block font-serif-luxury text-lg sm:text-[21px] font-semibold tracking-tight ${
-            isDark ? "text-[#FFF8EF]" : "text-[#17345F]"
+            isDark ? "text-[#FFF9F8]" : "text-[#C6537B]"
           }`}
         >
-          Moments <span className="italic font-normal text-[#C5A15D]">&amp;</span> Magic
+          Moments <span className="italic font-normal text-[#C6A15B]">&amp;</span> Magic
         </span>
         <span
           className={`hidden sm:block text-[9.5px] uppercase tracking-[0.26em] font-medium ${
-            isDark ? "text-[#EAC6C2]" : "text-[#77716C]"
+            isDark ? "text-[#E8A0B5]" : "text-[#81727A]"
           }`}
         >
           Every Moment Deserves Magic

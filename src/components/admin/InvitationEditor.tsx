@@ -677,18 +677,18 @@ export function InvitationEditor({
         {/* Real-time Live Preview with Desktop / Mobile Frame Toggle */}
         {showLivePreview && (
           <div className="xl:col-span-7 space-y-3">
-            <div className="flex items-center justify-between gap-2 rounded-2xl border border-[#EADEC9] bg-[#FFFFFF] px-4 py-2">
-              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#17345F]">
+            <div className="flex items-center justify-between gap-2 rounded-2xl border border-[#F0DCE3] bg-[#FFFFFF] px-4 py-2">
+              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C6537B]">
                 Live Preview
               </span>
-              <div className="inline-flex items-center gap-1 rounded-full border border-[#EADEC9] bg-[#FFF8EF] p-0.5">
+              <div className="inline-flex items-center gap-1 rounded-full border border-[#F0DCE3] bg-[#FFF9F8] p-0.5">
                 <button
                   type="button"
                   onClick={() => setPreviewDevice("desktop")}
                   className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                     previewDevice === "desktop"
-                      ? "bg-[#17345F] text-[#FFF8EF]"
-                      : "text-[#77716C] hover:text-[#17345F]"
+                      ? "bg-[#C6537B] text-[#FFF9F8]"
+                      : "text-[#81727A] hover:text-[#C6537B]"
                   }`}
                 >
                   <Monitor className="w-3.5 h-3.5" />
@@ -699,8 +699,8 @@ export function InvitationEditor({
                   onClick={() => setPreviewDevice("mobile")}
                   className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                     previewDevice === "mobile"
-                      ? "bg-[#17345F] text-[#FFF8EF]"
-                      : "text-[#77716C] hover:text-[#17345F]"
+                      ? "bg-[#C6537B] text-[#FFF9F8]"
+                      : "text-[#81727A] hover:text-[#C6537B]"
                   }`}
                 >
                   <Smartphone className="w-3.5 h-3.5" />
@@ -711,11 +711,11 @@ export function InvitationEditor({
             <div
               className={
                 previewDevice === "mobile"
-                  ? "mx-auto w-full max-w-[390px] rounded-[2.25rem] border-[6px] border-[#17345F] bg-[#17345F] p-1 shadow-2xl overflow-hidden"
+                  ? "mx-auto w-full max-w-[390px] rounded-[2.25rem] border-[6px] border-[#C6537B] bg-[#C6537B] p-1 shadow-2xl overflow-hidden"
                   : "w-full"
               }
             >
-              <div className={previewDevice === "mobile" ? "rounded-[1.75rem] overflow-hidden bg-[#FFF8EF]" : ""}>
+              <div className={previewDevice === "mobile" ? "rounded-[1.75rem] overflow-hidden bg-[#FFF9F8]" : ""}>
                 <InvitationExperience
                   invitation={previewInvitation}
                   embedded
