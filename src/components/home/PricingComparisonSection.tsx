@@ -5,8 +5,17 @@ import { Check } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
 import type { Package } from "@/types/database";
 
+export interface ComparisonSettings {
+  guestCount?: number;
+  cardsCostLkr?: number;
+  designerCostLkr?: number;
+  deliveryCostLkr?: number;
+  reprintCostLkr?: number;
+}
+
 interface PricingComparisonSectionProps {
   packages: Package[];
+  comparisonConfig?: ComparisonSettings;
 }
 
 const BENEFITS_EN = [
@@ -14,7 +23,7 @@ const BENEFITS_EN = [
   "Unlimited personalised guest links, sent on WhatsApp",
   "Live RSVP dashboard and link-open tracking",
   "Google Maps, add to calendar, countdown, photo gallery",
-  "Guest list and event planning tools",
+  "Seating plan and wedding planning tools",
   "Edit anytime, even after sending",
 ];
 
@@ -27,7 +36,10 @@ const BENEFITS_SI = [
   "යැවීමෙන් පසුවත් ඕනෑම වේලාවක වෙනස් කරන්න",
 ];
 
-export function PricingComparisonSection({ packages }: PricingComparisonSectionProps) {
+export function PricingComparisonSection({
+  packages,
+  comparisonConfig,
+}: PricingComparisonSectionProps) {
   const { language, currency } = useI18n();
   const isSi = language === "si";
 
@@ -35,10 +47,16 @@ export function PricingComparisonSection({ packages }: PricingComparisonSectionP
     currency === "USD" ? a.price_usd - b.price_usd : a.price_lkr - b.price_lkr
   );
   const starterPkg = sortedByPrice[0];
-  const digitalPriceLkr = starterPkg?.price_lkr || 5000;
+  const digitalPriceLkr = starterPkg?.price_lkr || 4500;
   const digitalPriceUsd = starterPkg?.price_usd || 19;
 
-  const printedTotalLkr = 66500;
+  const cardsCostLkr = comparisonConfig?.cardsCostLkr ?? 45000;
+  const designerCostLkr = comparisonConfig?.designerCostLkr ?? 8000;
+  const deliveryCostLkr = comparisonConfig?.deliveryCostLkr ?? 4500;
+  const reprintCostLkr = comparisonConfig?.reprintCostLkr ?? 9000;
+  const guestCount = comparisonConfig?.guestCount ?? 200;
+
+  const printedTotalLkr = cardsCostLkr + designerCostLkr + deliveryCostLkr + reprintCostLkr;
   const printedTotalUsd = 240;
 
   const savingsLkr = Math.max(0, printedTotalLkr - digitalPriceLkr);
@@ -71,12 +89,12 @@ export function PricingComparisonSection({ packages }: PricingComparisonSectionP
           { label: "Delivery / courier", amount: "$15" },
           { label: "Reprint after list changes", amount: "$25" },
         ]
-      : [
-          { label: "Cards, 200 × Rs. 225", amount: "45,000" },
-          { label: "Designer", amount: "8,000" },
-          { label: "Delivery / courier", amount: "4,500" },
-          { label: "Reprint after list changes", amount: "9,000" },
-        ];
+        : [
+            { label: `Cards, ${guestCount} × Rs. ${Math.round(cardsCostLkr / guestCount)}`, amount: cardsCostLkr.toLocaleString() },
+            { label: "Designer", amount: designerCostLkr.toLocaleString() },
+            { label: "Delivery / courier", amount: deliveryCostLkr.toLocaleString() },
+            { label: "Reprint after list changes", amount: reprintCostLkr.toLocaleString() },
+          ];
 
   return (
     <section
@@ -134,7 +152,7 @@ export function PricingComparisonSection({ packages }: PricingComparisonSectionP
             />
 
             {/* White Receipt Body */}
-            <div className="relative -mt-1 bg-[#FFFFFF] px-7 sm:px-8 pt-8 pb-9 shadow-[0_24px_60px_-24px_rgba(23,25,35,0.22)] border-x border-[#EDE4E7]">
+            <div className="relative -mt-1 rounded-t-md bg-[#FFFFFF] px-7 sm:px-8 pt-8 pb-9 shadow-[0_24px_60px_-24px_rgba(23,25,35,0.22)] border-x border-[#EDE4E7]">
               <div className="text-center pb-6 border-b border-dashed border-[#DCD3D6]">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#171923]">
                   {isSi ? "මුද්‍රිත ආරාධනා" : "Printed Cards"}
@@ -197,8 +215,8 @@ export function PricingComparisonSection({ packages }: PricingComparisonSectionP
                 </div>
 
                 {/* Tilted Paid Once Stamp */}
-                <div className="pt-2 flex items-center justify-start">
-                  <div className="inline-flex flex-col items-center justify-center rounded-xl border-2 border-[#D92959] px-4 py-1.5 -rotate-6 text-[#D92959] bg-[#FFFFFF]/95 shadow-sm">
+                <div className="-mt-1 flex items-center justify-start">
+                  <div className="inline-flex flex-col items-center justify-center rounded-xl border-2 border-[#D92959] px-4 py-1.5 -rotate-[7deg] text-[#D92959] bg-[#FFFFFF]/95 shadow-sm">
                     <span className="text-[9px] font-bold uppercase tracking-[0.18em]">
                       Paid Once
                     </span>
