@@ -28,7 +28,7 @@ export function TemplateCard({
   category,
   onQuickPreview,
 }: TemplateCardProps) {
-  const { language, t, formatPrice } = useI18n();
+  const { language, t } = useI18n();
   const [imgError, setImgError] = useState(false);
 
   const name = language === "si" ? template.name_si : template.name_en;
@@ -105,8 +105,8 @@ export function TemplateCard({
             <h3 className="font-serif-luxury text-xl font-semibold text-[#C6537B]">
               {name}
             </h3>
-            <span className="text-xs font-semibold text-[#C6A15B] shrink-0 pt-1">
-              {formatPrice(template.price_lkr, template.price_usd)}
+            <span className="rounded-full bg-[#F8E8ED] border border-[#E8A0B5]/60 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#8D3155] shrink-0 mt-0.5 whitespace-nowrap">
+              {language === "si" ? "පැකේජයට ඇතුළත්" : "In Any Package"}
             </span>
           </div>
           <p className="text-sm text-[#81727A] line-clamp-2">{description}</p>

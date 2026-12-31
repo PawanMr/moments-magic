@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Heart } from "lucide-react";
+import { ArrowRight, Check, Sparkles } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
 import type { Package } from "@/types/database";
 
@@ -14,170 +14,107 @@ export function PricingTiersSection({ packages }: PricingTiersSectionProps) {
   const { language, currency } = useI18n();
   const isSi = language === "si";
 
-  const sorted = [...packages].sort((a, b) => a.display_order - b.display_order);
-
-  // Build 4-column layout using live Supabase packages; append Signature Luxe concierge tier if DB has 3
-  const luxeFallback = {
-    id: "signature-luxe-concierge",
-    slug: "signature-luxe",
-    name_en: "Signature Luxe",
-    name_si: "Signature Luxe",
-    description_en: "Our most exclusive done-for-you service, handled personally",
-    description_si: "ඔබ වෙනුවෙන්ම සම්පූර්ණයෙන්ම නිර්මාණය කරන අති විශේෂ පැකේජය",
-    price_lkr: 100000,
-    price_usd: 349,
-    features_en: [
-      "Your own custom domain",
-      "Full done-for-you concierge service",
-      "Full custom illustration & animation",
-      "Invitations for all wedding events",
-      "Dedicated designer & support person",
-      "Priority WhatsApp response",
-      "Express delivery",
-    ],
-    features_si: [
-      "ඔබගේම custom domain නාමය",
-      "සම්පූර්ණ concierge සේවාව",
-      "විශේෂ නිර්මාණ සහ සජීවීකරණ",
-      "සියලුම මංගල උත්සව සඳහා ආරාධනා",
-      "කැපවූ නිර්මාණකරුවෙකුගේ සහාය",
-      "ප්‍රමුඛ WhatsApp සහාය",
-      "කඩිනම් භාරදීම",
-    ],
-    is_popular: false,
-    isLuxe: true,
-    ctaLabel: isSi ? "අප හා කතා කරන්න" : "Talk to us",
-    href: "/contact",
-  };
-
-  type DisplayTier = {
-    id: string;
-    slug: string;
-    name_en: string;
-    name_si: string;
-    description_en: string;
-    description_si: string;
-    price_lkr: number;
-    price_usd: number;
-    features_en: string[];
-    features_si: string[];
-    is_popular: boolean;
-    isLuxe: boolean;
-    ctaLabel: string;
-    href: string;
-  };
-
-  const displayTiers: DisplayTier[] = sorted.slice(0, 4).map((pkg, idx) => {
-    const isLuxe = idx === 3 || pkg.slug.includes("luxe");
-    const ctaLabel = isLuxe
-      ? isSi
-        ? "අප හා කතා කරන්න"
-        : "Talk to us"
-      : idx === 2
-        ? isSi
-          ? "විශේෂ නිර්මාණයක් ඉල්ලන්න"
-          : "Request Custom Design"
-        : isSi
-          ? "නොමිලේ පෙරදසුනක් සාදන්න"
-          : "Create Free Preview";
-
-    return {
-      id: pkg.id,
-      slug: pkg.slug,
-      name_en: pkg.name_en,
-      name_si: pkg.name_si,
-      description_en: pkg.description_en,
-      description_si: pkg.description_si,
-      price_lkr: pkg.price_lkr,
-      price_usd: pkg.price_usd,
-      features_en: Array.isArray(pkg.features_en) ? pkg.features_en : [],
-      features_si: Array.isArray(pkg.features_si) ? pkg.features_si : [],
-      is_popular: pkg.is_popular,
-      isLuxe,
-      ctaLabel,
-      href: isLuxe ? "/contact" : `/order?package=${encodeURIComponent(pkg.slug)}`,
-    };
-  });
-
-  if (displayTiers.length === 3) {
-    displayTiers.push(luxeFallback);
-  }
+  const activePackages = [...packages]
+    .filter((p) => p.is_active !== false)
+    .sort((a, b) => a.display_order - b.display_order);
 
   return (
-    <section id="pricing" className="py-16 sm:py-24 bg-[#F8F1F3]">
+    <section
+      id="pricing"
+      className="py-16 sm:py-24 bg-gradient-to-b from-[#FFF9F8] via-[#F8E8ED]/65 to-[#FFF9F8]"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <div className="text-center max-w-2xl mx-auto space-y-2.5">
-          <h2 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-tight text-[#171923] font-sans">
-            {isSi ? "සරල, පැහැදිලි මිල ගණන්" : "Simple, one-time pricing"}
+        <div className="text-center max-w-2xl mx-auto space-y-3">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C6A15B]/50 bg-[#FFFFFF] px-4 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8D3155] shadow-sm">
+            <Sparkles className="w-3 h-3 text-[#C6A15B]" />
+            {isSi ? "පැකේජ මිල ගණන්" : "Package-Based Pricing"}
+          </span>
+          <h2 className="font-serif-luxury text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-tight text-[#30232A]">
+            {isSi ? "ඔබේ සැමරුමට ගැලපෙන පැකේජය" : "Choose Your Celebration Package"}
           </h2>
-          <p className="text-sm sm:text-base text-[#737783]">
+          <p className="text-sm sm:text-base text-[#81727A]">
             {isSi
-              ? "මාසික ගාස්තු නැත. ඔබ ප්‍රකාශයට පත් කර බෙදා ගන්නා විට පමණක් ගෙවන්න."
-              : "No monthly fees. Pay once, only when you publish and start sharing."}
+              ? "ඕනෑම ආරාධනා නිර්මාණයක් තෝරා ගන්න — මිල තීරණය වන්නේ ඔබ තෝරන පැකේජය අනුව පමණි."
+              : "Pick any design from our gallery — templates are included inside your chosen package with simple one-time pricing."}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch pt-3">
-          {displayTiers.map((tier) => {
-            const features = isSi ? tier.features_si : tier.features_en;
-            const amountFormatted =
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7 items-stretch pt-3">
+          {activePackages.map((pkg) => {
+            const features = isSi ? pkg.features_si : pkg.features_en;
+            const discount = Number(pkg.discount_percent || 0);
+            const rawAmount = currency === "USD" ? Number(pkg.price_usd) : Number(pkg.price_lkr);
+            const finalAmount =
+              discount > 0 ? Math.round(rawAmount * (1 - discount / 100)) : rawAmount;
+            const formattedRaw =
               currency === "USD"
-                ? `$${Number(tier.price_usd).toLocaleString()}`
-                : `${Number(tier.price_lkr).toLocaleString()}`;
+                ? `$${rawAmount.toLocaleString()}`
+                : `LKR ${rawAmount.toLocaleString()}`;
+            const formattedFinal =
+              currency === "USD"
+                ? `$${finalAmount.toLocaleString()}`
+                : `${finalAmount.toLocaleString()}`;
 
             return (
               <div
-                key={tier.id}
-                className={`relative rounded-[1.5rem] p-6 sm:p-7 flex flex-col h-full transition-all duration-300 hover:-translate-y-1 ${
-                  tier.isLuxe
-                    ? "border-[1.5px] border-[#801C43] bg-gradient-to-b from-[#FDF5F7] to-[#F7E8EC] shadow-[0_18px_40px_-24px_rgba(128,28,67,0.3)]"
-                    : tier.is_popular
-                      ? "border-2 border-[#D92959] bg-[#FFFFFF] shadow-[0_22px_50px_-22px_rgba(217,41,89,0.28)]"
-                      : "border border-[#ECE3E6] bg-[#FFFFFF] shadow-[0_14px_34px_-22px_rgba(23,25,35,0.16)]"
+                key={pkg.id}
+                className={`relative rounded-[2rem] p-7 sm:p-8 flex flex-col h-full transition-all duration-300 hover:-translate-y-1.5 ${
+                  pkg.is_popular
+                    ? "border-2 border-[#C6537B] bg-[#FFFFFF] shadow-[0_26px_60px_-24px_rgba(198,83,123,0.32)] ring-1 ring-[#C6A15B]/30"
+                    : "border border-[#F0DCE3] bg-[#FFFFFF] shadow-[0_16px_42px_-24px_rgba(141,49,85,0.16)]"
                 }`}
               >
-                {tier.is_popular && (
-                  <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 rounded-full bg-[#D92959] text-[#FFFFFF] px-4 py-1 text-[11px] font-bold shadow-md whitespace-nowrap">
-                    <Heart className="w-3 h-3 fill-current" />
-                    {isSi ? "වඩාත් ජනප්‍රිය" : "Most popular"}
+                {pkg.is_popular && (
+                  <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#C6537B] to-[#8D3155] text-[#FFFFFF] px-4 py-1 text-[11px] font-bold uppercase tracking-wider shadow-md whitespace-nowrap">
+                    <Sparkles className="w-3 h-3 text-[#F7DCE4]" />
+                    {isSi ? "වඩාත් ජනප්‍රිය" : "Most Popular"}
                   </span>
                 )}
 
-                <div className="space-y-3">
-                  <h3
-                    className={`text-lg font-bold font-sans ${
-                      tier.isLuxe ? "text-[#801C43]" : "text-[#171923]"
-                    }`}
-                  >
-                    {isSi ? tier.name_si : tier.name_en}
+                <div className="space-y-2.5">
+                  <h3 className="font-serif-luxury text-2xl font-semibold text-[#30232A]">
+                    {isSi ? pkg.name_si : pkg.name_en}
                   </h3>
-                  <p className="text-xs text-[#737783] leading-relaxed min-h-[34px]">
-                    {isSi ? tier.description_si : tier.description_en}
+                  <p className="text-sm text-[#81727A] leading-relaxed min-h-[40px]">
+                    {isSi ? pkg.description_si : pkg.description_en}
                   </p>
                 </div>
 
-                {/* Large Price Display */}
-                <div className="pt-5 pb-6 flex items-baseline gap-1.5 flex-wrap">
-                  {currency === "LKR" && (
-                    <span className="text-xs font-medium text-[#737783]">Rs.</span>
+                {/* Price Block */}
+                <div className="pt-5 pb-6 border-b border-[#F0DCE3] space-y-1">
+                  <div className="flex items-baseline gap-1.5 flex-wrap">
+                    {currency === "LKR" && (
+                      <span className="text-xs font-semibold text-[#81727A]">LKR</span>
+                    )}
+                    <span className="font-serif-luxury text-4xl font-semibold tabular-nums text-[#C6537B] leading-none">
+                      {formattedFinal}
+                    </span>
+                    <span className="text-xs text-[#81727A]">
+                      {isSi ? "එක වරක්" : "one-time"}
+                    </span>
+                  </div>
+                  {discount > 0 && (
+                    <div className="flex items-center gap-2 text-xs">
+                      <span className="line-through text-[#81727A]">{formattedRaw}</span>
+                      <span className="rounded-full bg-[#F8E8ED] px-2 py-0.5 font-semibold text-[#8D3155]">
+                        Save {discount}%
+                      </span>
+                    </div>
                   )}
-                  <span className="text-[2.15rem] sm:text-[2.35rem] font-extrabold tracking-tight tabular-nums text-[#171923] leading-none">
-                    {amountFormatted}
-                  </span>
-                  <span className="text-xs text-[#737783]">one-time</span>
                 </div>
 
                 {/* Features List */}
-                <ul className="space-y-3 flex-1 pb-8">
+                <ul className="space-y-3 flex-1 py-6">
                   {features.map((feat) => (
-                    <li key={feat} className="flex items-start gap-2.5 text-[13px] text-[#353945] leading-snug">
+                    <li
+                      key={feat}
+                      className="flex items-start gap-2.5 text-sm text-[#30232A]/90 leading-snug"
+                    >
                       <span
                         className={`mt-0.5 w-4 h-4 rounded-full flex items-center justify-center shrink-0 ${
-                          tier.isLuxe
-                            ? "bg-[#EED6DE] text-[#801C43]"
-                            : tier.is_popular
-                              ? "bg-[#FCE0E8] text-[#D92959]"
-                              : "bg-[#F3ECEE] text-[#4E5361]"
+                          pkg.is_popular
+                            ? "bg-[#F8E8ED] text-[#C6537B]"
+                            : "bg-[#FFF9F8] border border-[#E8A0B5]/70 text-[#8D3155]"
                         }`}
                       >
                         <Check className="w-2.5 h-2.5 stroke-[3]" />
@@ -187,18 +124,16 @@ export function PricingTiersSection({ packages }: PricingTiersSectionProps) {
                   ))}
                 </ul>
 
-                {/* Bottom Pinned CTA */}
+                {/* Pinned Bottom CTA */}
                 <Link
-                  href={tier.href}
-                  className={`mt-auto w-full rounded-full py-3.5 px-5 text-sm font-semibold inline-flex items-center justify-center gap-2 transition-all ${
-                    tier.isLuxe
-                      ? "bg-[#801C43] text-[#FFFFFF] hover:bg-[#661434] shadow-md"
-                      : tier.is_popular
-                        ? "bg-[#D92959] text-[#FFFFFF] hover:bg-[#BF1F4B] shadow-md"
-                        : "border border-[#D8D0D3] bg-[#FFFFFF] text-[#171923] hover:border-[#D92959] hover:text-[#D92959]"
+                  href={`/order?package=${encodeURIComponent(pkg.slug)}`}
+                  className={`mt-auto w-full rounded-full py-3.5 px-6 text-sm font-semibold inline-flex items-center justify-center gap-2 transition-all ${
+                    pkg.is_popular
+                      ? "bg-[#C6537B] text-[#FFFFFF] hover:bg-[#A83D65] shadow-[0_14px_28px_-12px_rgba(198,83,123,0.55)]"
+                      : "border border-[#C6A15B] bg-[#FFFFFF] text-[#30232A] hover:bg-[#F8E8ED] hover:border-[#C6537B]"
                   }`}
                 >
-                  <span>{tier.ctaLabel}</span>
+                  <span>{isSi ? "මෙම පැකේජය තෝරන්න" : "Select Package"}</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
@@ -206,10 +141,10 @@ export function PricingTiersSection({ packages }: PricingTiersSectionProps) {
           })}
         </div>
 
-        <p className="text-center text-xs text-[#737783]">
+        <p className="text-center text-xs text-[#81727A]">
           {isSi
-            ? "ඔබ ප්‍රකාශයට පත් කර බෙදා ගන්නා විට පමණක් එක වරක් ගෙවන්න."
-            : "You pay once, only when you publish and start sharing."}
+            ? "සියලුම පැකේජවලට අභිරුචි ලින්ක් එකක් සහ ජංගම දුරකථන හිතකාමී නිර්මාණයක් ඇතුළත් වේ."
+            : "Every package includes a shareable custom URL and mobile-responsive experience."}
         </p>
       </div>
     </section>
