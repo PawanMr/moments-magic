@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Heart, Sparkles, Star } from "lucide-react";
 import { KandyanWeddingOpener } from "@/components/invitation/KandyanWeddingOpener";
+import { RoyalBespokeOpener } from "@/components/invitation/RoyalBespokeOpener";
 import type { Language, TemplateType } from "@/types/database";
 
 interface EnvelopeTheme {
@@ -128,7 +129,7 @@ const FLOATING_DECOR = [
 
 interface EnvelopeOpenerProps {
   templateType: TemplateType;
-  entranceStyle?: "kandyan-walk" | "wax-envelope";
+  entranceStyle?: "kandyan-walk" | "wax-envelope" | "royal-bespoke";
   displayTitle: string;
   displayPerson: string;
   displayPartner?: string;
@@ -197,6 +198,23 @@ export function EnvelopeOpener({
 
   const isBreakingOrOpening = stage === "breaking" || stage === "opening";
   const isOpening = stage === "opening";
+
+  if (templateType === "wedding" && entranceStyle === "royal-bespoke") {
+    return (
+      <RoyalBespokeOpener
+        displayTitle={displayTitle}
+        displayPerson={displayPerson}
+        displayPartner={displayPartner}
+        accentColor={accentColor}
+        lang={lang}
+        stage={stage}
+        hasMusic={hasMusic}
+        musicPlaying={musicPlaying}
+        onToggleMusic={onToggleMusic}
+        onReveal={handleBreakSeal}
+      />
+    );
+  }
 
   if (templateType === "wedding" && entranceStyle !== "wax-envelope") {
     return (

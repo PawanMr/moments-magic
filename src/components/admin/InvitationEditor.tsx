@@ -396,12 +396,13 @@ export function InvitationEditor({
                   value={state.config.entranceStyle || "kandyan-walk"}
                   onChange={(e) =>
                     updateConfig({
-                      entranceStyle: e.target.value as "kandyan-walk" | "wax-envelope",
+                      entranceStyle: e.target.value as "kandyan-walk" | "wax-envelope" | "royal-bespoke",
                     })
                   }
                   className="w-full rounded-xl border border-[#E7D8CB] bg-[#FFFCF8] px-3 py-2 text-sm"
                 >
                   <option value="kandyan-walk">Kandyan Couple Walking Entrance</option>
+                  <option value="royal-bespoke">Royal Bespoke — Cinematic Sunset Car</option>
                   <option value="wax-envelope">Classic 3D Wax-Seal Envelope</option>
                 </select>
               </div>
