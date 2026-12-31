@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { DM_Sans, Noto_Sans_Sinhala, Playfair_Display } from "next/font/google";
 import { cookies } from "next/headers";
 import { I18nProvider } from "@/lib/i18n/context";
+import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import type { Currency, Language } from "@/types/database";
 import "./globals.css";
 
@@ -82,6 +83,7 @@ export default async function RootLayout({
           initialCurrency={initialCurrency}
         >
           {children}
+          <WhatsAppButton />
         </I18nProvider>
       </body>
     </html>

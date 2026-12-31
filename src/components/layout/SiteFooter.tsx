@@ -69,8 +69,13 @@ export function SiteFooter() {
           </div>
           <div className="flex items-center gap-2 text-sm text-[#FFF9F8]/80">
             <Phone className="w-4 h-4 text-[#C6A15B] shrink-0" />
-            <a href="tel:+94770000000" className="hover:text-[#C6A15B] transition-colors">
-              +94 77 000 0000 (WhatsApp)
+            <a
+              href="https://wa.me/94714841616"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#C6A15B] transition-colors"
+            >
+              071 484 1616 (WhatsApp only)
             </a>
           </div>
           <div className="flex items-center gap-2 text-sm text-[#FFF9F8]/80">
