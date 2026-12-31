@@ -17,6 +17,7 @@ import { TemplateCard } from "@/components/catalog/TemplateCard";
 import { InvitationExperience } from "@/components/invitation/InvitationExperience";
 import { PricingComparisonSection } from "@/components/home/PricingComparisonSection";
 import { PricingTiersSection } from "@/components/home/PricingTiersSection";
+import { SignatureWeddingCollection } from "@/components/home/SignatureWeddingCollection";
 import type { Category, Faq, Invitation, Package, Template } from "@/types/database";
 
 interface HomeClientProps {
@@ -271,6 +272,9 @@ export function HomeClient({
           </motion.div>
         </div>
       </section>
+
+      {/* ILLUSTRATED SIGNATURE WEDDING COLLECTION */}
+      <SignatureWeddingCollection />
 
       {/* FEATURED CATEGORIES */}
       <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
