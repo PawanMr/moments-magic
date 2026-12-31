@@ -287,12 +287,48 @@ export function WeddingInvitationTemplate({
             </>
           )}
 
-          {/* Inner Gold Hairline Frame */}
+          {/* Inner Gold Hairline Frame + Corner Diamond Ornaments */}
           <div
             className="pointer-events-none absolute inset-3 sm:inset-5 rounded-[1.85rem] border"
-            style={{ borderColor: `${accent}55` }}
+            style={{ borderColor: `${accent}60` }}
             aria-hidden="true"
           />
+          <div
+            className="pointer-events-none absolute inset-4 sm:inset-6 rounded-[1.6rem] border border-dashed"
+            style={{ borderColor: `${accent}35` }}
+            aria-hidden="true"
+          />
+
+          {/* Subtle Cinema Spotlight & Rising Golden Motes inside Hero */}
+          {animationsActive && (
+            <>
+              <div
+                className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 sm:w-[480px] sm:h-[480px] rounded-full blur-3xl opacity-30"
+                style={{ backgroundColor: accent }}
+                aria-hidden="true"
+              />
+              <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+                {["14%", "32%", "52%", "70%", "86%"].map((left, idx) => (
+                  <span
+                    key={left}
+                    className="animate-cinema-ember absolute bottom-0 rounded-full"
+                    style={
+                      {
+                        left,
+                        width: idx % 2 === 0 ? 5 : 4,
+                        height: idx % 2 === 0 ? 5 : 4,
+                        backgroundColor: accent,
+                        boxShadow: `0 0 10px ${accent}`,
+                        animationDelay: `${idx * 0.9}s`,
+                        animationDuration: `${5.8 + idx * 0.45}s`,
+                        "--ember-x": idx % 2 === 0 ? "18px" : "-18px",
+                      } as React.CSSProperties
+                    }
+                  />
+                ))}
+              </div>
+            </>
+          )}
 
           <div className="relative z-10 space-y-5">
             {/* Top Ornamental Header */}
@@ -343,17 +379,40 @@ export function WeddingInvitationTemplate({
               <span className="h-px w-12 sm:w-20" style={{ backgroundColor: `${accent}65` }} />
             </div>
 
-            {/* Unique Theme Centerpiece Artwork */}
-            <div className="relative mx-auto max-w-xl pt-2">
-              <div className="relative">
+            {/* Unique Theme Centerpiece Artwork with Rotating Golden Halo */}
+            <div className="relative mx-auto max-w-xl pt-3">
+              {animationsActive && sigTheme?.slug === "kandyan-mandala-crest" && (
+                <svg
+                  viewBox="0 0 360 360"
+                  className="pointer-events-none select-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[310px] h-[310px] sm:w-[420px] sm:h-[420px] opacity-65 animate-mandala-spin"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <circle cx="180" cy="180" r="168" stroke={accent} strokeWidth="1" strokeDasharray="4 6" />
+                  <circle cx="180" cy="180" r="154" stroke={primary} strokeWidth="0.75" strokeOpacity="0.4" />
+                  {Array.from({ length: 12 }).map((_, i) => (
+                    <g key={i} transform={`rotate(${i * 30} 180 180)`}>
+                      <circle cx="180" cy="12" r="3" fill={accent} />
+                    </g>
+                  ))}
+                </svg>
+              )}
+              <motion.div
+                initial={animationsActive ? { opacity: 0, scale: 0.9, y: 12 } : undefined}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                className="relative"
+              >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={heroArt}
                   alt={sigTheme?.label || "Traditional Sri Lankan Kandyan Wedding Poruwa Pavilion"}
-                  className={`w-full h-auto mx-auto rounded-2xl select-none ${
-                    sigTheme && heroArt !== "/images/wedding/poruwa-pavilion.png"
-                      ? "max-w-[380px] shadow-[0_20px_50px_-22px_rgba(48,35,42,0.28)] border border-[#E7D8CB]"
-                      : ""
+                  className={`w-full h-auto mx-auto select-none ${
+                    sigTheme?.slug === "kandyan-mandala-crest"
+                      ? "max-w-[310px] sm:max-w-[350px] rounded-full p-2 bg-gradient-to-br from-[#F5D99F] via-[#C6A15B] to-[#7A1E34] shadow-[0_26px_65px_-20px_rgba(92,22,40,0.42)]"
+                      : sigTheme && heroArt !== "/images/wedding/poruwa-pavilion.png"
+                        ? "max-w-[380px] rounded-2xl shadow-[0_24px_55px_-20px_rgba(48,35,42,0.32)] border-2 border-[#C6A15B]/60"
+                        : "rounded-2xl"
                   }`}
                 />
 
@@ -369,7 +428,7 @@ export function WeddingInvitationTemplate({
                     />
                   </div>
                 )}
-              </div>
+              </motion.div>
             </div>
 
             {/* Romantic Message & Music Player */}
