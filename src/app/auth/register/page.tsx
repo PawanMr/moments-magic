@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
+import { AuthShowcaseShell } from "@/components/auth/AuthShowcaseShell";
 
 export default function RegisterPage() {
   const { t, language } = useI18n();
@@ -59,17 +60,8 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#FFFCF8] to-[#F6EDE5] flex flex-col items-center justify-center p-4 py-10">
-      <Link href="/" className="mb-8 flex items-center gap-2.5">
-        <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#C5A46D] to-[#A66C72] flex items-center justify-center text-[#FFFCF8] font-serif-luxury italic">
-          M
-        </div>
-        <span className="font-serif-luxury text-2xl font-semibold text-[#352923]">
-          Moments &amp; Magic
-        </span>
-      </Link>
-
-      <div className="max-w-md w-full luxury-card rounded-3xl p-7 sm:p-9 space-y-6">
+    <AuthShowcaseShell mode="register">
+      <div className="w-full space-y-6">
         <div className="text-center space-y-1.5">
           <h1 className="font-serif-luxury text-3xl font-semibold">{t.auth.registerTitle}</h1>
           <p className="text-sm text-[#76645B]">
@@ -180,6 +172,6 @@ export default function RegisterPage() {
           </Link>
         </div>
       </div>
-    </div>
+    </AuthShowcaseShell>
   );
 }
