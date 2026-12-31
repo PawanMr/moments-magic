@@ -5,7 +5,6 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
-  Check,
   ChevronDown,
   Mail,
   MapPin,
@@ -16,6 +15,8 @@ import {
 import { useI18n } from "@/lib/i18n/context";
 import { TemplateCard } from "@/components/catalog/TemplateCard";
 import { InvitationExperience } from "@/components/invitation/InvitationExperience";
+import { PricingComparisonSection } from "@/components/home/PricingComparisonSection";
+import { PricingTiersSection } from "@/components/home/PricingTiersSection";
 import type { Category, Faq, Invitation, Package, Template } from "@/types/database";
 
 interface HomeClientProps {
@@ -77,7 +78,7 @@ export function HomeClient({
   heroContent,
   contactInfo,
 }: HomeClientProps) {
-  const { language, t, formatPrice } = useI18n();
+  const { language, t } = useI18n();
   const prefersReducedMotion = useReducedMotion();
   const [openFaqId, setOpenFaqId] = useState<string | null>(faqs[0]?.id || null);
 
@@ -377,7 +378,7 @@ export function HomeClient({
 
       {/* INTERACTIVE INVITATION DEMONSTRATION */}
       {demoInvitation && (
-        <section className="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section id="features" className="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto space-y-3 mb-10">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F6EDE5] border border-[#E7D8CB] px-3.5 py-1 text-xs font-semibold text-[#A66C72]">
               <Sparkles className="w-3.5 h-3.5 text-[#C5A46D]" />
@@ -423,7 +424,7 @@ export function HomeClient({
       )}
 
       {/* HOW IT WORKS */}
-      <section className="py-16 sm:py-20 bg-[#352923] text-[#F6EDE5]">
+      <section id="how-it-works" className="py-16 sm:py-20 bg-[#352923] text-[#F6EDE5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto space-y-2 mb-12">
             <h2 className="font-serif-luxury text-3xl sm:text-4xl font-semibold">
@@ -458,79 +459,11 @@ export function HomeClient({
         </div>
       </section>
 
-      {/* FEATURED PACKAGES */}
-      <section className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto space-y-2 mb-12">
-          <h2 className="font-serif-luxury text-3xl sm:text-4xl font-semibold">
-            {t.sections.packagesTitle}
-          </h2>
-          <p className="text-sm sm:text-base text-[#76645B]">
-            {t.sections.packagesSubtitle}
-          </p>
-        </div>
+      {/* PRICING COMPARISON (RECEIPT BREAKDOWN) */}
+      <PricingComparisonSection packages={packages} />
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-          {packages.map((pkg) => {
-            const features = language === "si" ? pkg.features_si : pkg.features_en;
-            return (
-              <div
-                key={pkg.id}
-                className={`rounded-3xl p-7 sm:p-8 flex flex-col justify-between border transition-shadow ${
-                  pkg.is_popular
-                    ? "border-[#C5A46D] bg-gradient-to-b from-[#FFFCF8] to-[#F6EDE5] shadow-xl ring-1 ring-[#C5A46D]/30"
-                    : "border-[#E7D8CB] bg-[#FFFCF8] shadow-sm"
-                }`}
-              >
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-serif-luxury text-2xl font-semibold">
-                      {language === "si" ? pkg.name_si : pkg.name_en}
-                    </h3>
-                    {pkg.is_popular && (
-                      <span className="rounded-full bg-[#A66C72] text-[#FFFCF8] px-3 py-1 text-[11px] font-semibold shrink-0 whitespace-nowrap">
-                        Most Popular
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-sm text-[#76645B]">
-                    {language === "si" ? pkg.description_si : pkg.description_en}
-                  </p>
-                  <div className="pt-2">
-                    <span className="font-serif-luxury text-3xl sm:text-4xl font-semibold text-[#352923]">
-                      {formatPrice(pkg.price_lkr, pkg.price_usd, pkg.discount_percent)}
-                    </span>
-                    {pkg.discount_percent > 0 && (
-                      <span className="ml-2 text-xs font-semibold text-[#A66C72]">
-                        Save {pkg.discount_percent}%
-                      </span>
-                    )}
-                  </div>
-
-                  <ul className="space-y-2.5 pt-3 border-t border-[#E7D8CB]">
-                    {features.map((feat) => (
-                      <li key={feat} className="flex items-start gap-2.5 text-sm text-[#352923]/90">
-                        <Check className="w-4 h-4 text-[#C5A46D] shrink-0 mt-0.5" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <Link
-                  href={`/order?package=${encodeURIComponent(pkg.slug)}`}
-                  className={`mt-8 w-full text-center rounded-full py-3.5 text-sm font-semibold transition-all ${
-                    pkg.is_popular
-                      ? "bg-gradient-to-r from-[#A66C72] to-[#C68F91] text-[#FFFCF8] shadow-md hover:opacity-95"
-                      : "bg-[#352923] text-[#FFFCF8] hover:bg-[#4b3b32]"
-                  }`}
-                >
-                  {t.actions.selectPackage}
-                </Link>
-              </div>
-            );
-          })}
-        </div>
-      </section>
+      {/* 4-COLUMN PREMIUM PRICING TIERS */}
+      <PricingTiersSection packages={packages} />
 
       {/* ILLUSTRATIVE SHOWCASE TESTIMONIALS */}
       <section className="py-16 bg-[#F6EDE5]/50 border-y border-[#E7D8CB]">

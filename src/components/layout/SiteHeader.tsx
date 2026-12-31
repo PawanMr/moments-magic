@@ -35,11 +35,12 @@ export function SiteHeader({ session, announcement }: SiteHeaderProps) {
   };
 
   const navLinks = [
-    { href: "/", label: t.nav.home },
-    { href: "/gallery", label: t.nav.gallery },
-    { href: "/categories", label: t.nav.categories },
-    { href: "/i/emma-25th-birthday", label: t.nav.demoInvitation },
-    { href: "/order", label: t.nav.order },
+    { href: "/gallery", label: language === "si" ? "නිර්මාණ" : "Templates" },
+    { href: "/#how-it-works", label: language === "si" ? "ක්‍රියා කරන හැටි" : "How it Works" },
+    { href: "/#features", label: language === "si" ? "විශේෂාංග" : "Features" },
+    { href: "/pricing", label: language === "si" ? "මිල ගණන්" : "Pricing" },
+    { href: "/categories/greeting-cards", label: language === "si" ? "සුභ පැතුම්" : "Gift Cards" },
+    { href: "/contact", label: language === "si" ? "සම්බන්ධ වන්න" : "Contact" },
   ];
 
   const announcementText =
@@ -48,23 +49,23 @@ export function SiteHeader({ session, announcement }: SiteHeaderProps) {
       : announcement?.en || "Bespoke Bilingual English & Sinhala Interactive Invitations — Delivered Worldwide";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#EADEC9] bg-[#FFF8EF]/92 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-[#ECE0E4] bg-[#FFFFFF]/95 backdrop-blur-xl">
       {announcement?.enabled !== false && (
-        <div className="bg-[#17345F] text-[#FFF8EF] text-[11px] sm:text-xs py-1.5 px-4 text-center tracking-wide">
+        <div className="bg-[#801C43] text-[#FFFFFF] text-[11px] sm:text-xs py-1.5 px-4 text-center tracking-wide">
           <span className="inline-flex items-center gap-1.5">
-            <Sparkles className="w-3 h-3 text-[#C5A15D] shrink-0" />
+            <Sparkles className="w-3 h-3 text-[#F7DCE4] shrink-0" />
             <span>{announcementText}</span>
           </span>
         </div>
       )}
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[76px] flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
         <Link href="/" className="group inline-flex shrink-0">
           <BrandLogo variant="horizontal" theme="light" />
         </Link>
 
         <nav
-          className="hidden lg:flex items-center gap-1 rounded-full border border-[#EADEC9] bg-[#FFFFFF]/80 p-1 shadow-sm"
+          className="hidden lg:flex items-center gap-6"
           aria-label="Main navigation"
         >
           {navLinks.map((link) => {
@@ -73,10 +74,10 @@ export function SiteHeader({ session, announcement }: SiteHeaderProps) {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all ${
+                className={`text-sm font-medium transition-colors whitespace-nowrap ${
                   active
-                    ? "bg-[#17345F] text-[#FFF8EF] shadow-sm"
-                    : "text-[#263653]/80 hover:text-[#17345F] hover:bg-[#FFF8EF]"
+                    ? "text-[#D92959]"
+                    : "text-[#171923]/80 hover:text-[#D92959]"
                 }`}
               >
                 {link.label}
@@ -156,15 +157,15 @@ export function SiteHeader({ session, announcement }: SiteHeaderProps) {
             <div className="flex items-center gap-2">
               <Link
                 href="/auth/login"
-                className="px-3.5 py-1.5 rounded-full text-xs font-medium text-[#263653] hover:text-[#17345F] transition-colors"
+                className="px-3.5 py-1.5 rounded-full text-sm font-medium text-[#171923]/80 hover:text-[#D92959] transition-colors whitespace-nowrap"
               >
-                {t.nav.login}
+                {language === "si" ? "පිවිසෙන්න" : "Log in"}
               </Link>
               <Link
                 href="/order"
-                className="mm-btn-navy px-4 py-2 rounded-full text-xs font-semibold"
+                className="px-5 py-2.5 rounded-full bg-[#D92959] text-[#FFFFFF] text-sm font-semibold shadow-sm hover:bg-[#BF1F4B] transition-colors whitespace-nowrap"
               >
-                {t.nav.order}
+                {language === "si" ? "ආරම්භ කරන්න" : "Get Started"}
               </Link>
             </div>
           )}
