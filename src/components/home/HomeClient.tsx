@@ -408,6 +408,12 @@ export function HomeClient({
               Wedding Demo (/i/kavinda-and-nethmi-wedding)
             </Link>
             <Link
+              href="/i/kavinda-and-nethmi-wedding?style=royal-bespoke"
+              className="rounded-full border border-[#C6537B] bg-[#F8E8ED] text-[#8D3155] px-4 py-2 font-semibold hover:bg-[#C6537B] hover:text-[#FFFFFF] transition-colors"
+            >
+              Royal Bespoke Demo (Sunset Car)
+            </Link>
+            <Link
               href="/i/rohan-and-amaya-anniversary"
               className="rounded-full border border-[#E7D8CB] bg-[#FFFCF8] px-4 py-2 font-medium hover:border-[#C5A46D]"
             >

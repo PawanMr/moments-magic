@@ -43,10 +43,10 @@ export default async function PublicInvitationPage({
   searchParams,
 }: {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ preview?: string }>;
+  searchParams: Promise<{ preview?: string; style?: string }>;
 }) {
   const { slug } = await params;
-  const { preview } = await searchParams;
+  const { preview, style } = await searchParams;
 
   let invitation = await getInvitationBySlug(slug, false);
   if (!invitation && preview === "1") {
@@ -60,5 +60,19 @@ export default async function PublicInvitationPage({
     notFound();
   }
 
-  return <InvitationExperience invitation={invitation} />;
+  // Allow style preview override strictly on public demo invitations
+  const displayInvitation =
+    invitation.is_demo &&
+    invitation.template_type === "wedding" &&
+    (style === "royal-bespoke" || style === "kandyan-walk" || style === "wax-envelope")
+      ? {
+          ...invitation,
+          config: {
+            ...invitation.config,
+            entranceStyle: style as "kandyan-walk" | "wax-envelope" | "royal-bespoke",
+          },
+        }
+      : invitation;
+
+  return <InvitationExperience invitation={displayInvitation} />;
 }

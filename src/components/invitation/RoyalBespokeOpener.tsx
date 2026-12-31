@@ -150,7 +150,7 @@ export function RoyalBespokeOpener({
       </div>
 
       {/* Center Stage: Vintage Luxury Wedding Car Driving Through Sunset */}
-      <div className="relative z-10 w-full max-w-2xl mx-auto my-auto pt-4 pb-2 flex items-end justify-center">
+      <div className="relative z-10 w-full max-w-2xl mx-auto mt-auto pt-4 flex items-end justify-center translate-y-6 sm:translate-y-8">
         <div className={prefersReducedMotion ? "" : "animate-royal-car-drive"}>
           <div className={prefersReducedMotion ? "" : "animate-royal-car-cruise"}>
             {/* eslint-disable-next-line @next/next/no-img-element */}

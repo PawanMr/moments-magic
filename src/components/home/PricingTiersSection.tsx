@@ -125,17 +125,27 @@ export function PricingTiersSection({ packages }: PricingTiersSectionProps) {
                 </ul>
 
                 {/* Pinned Bottom CTA */}
-                <Link
-                  href={`/order?package=${encodeURIComponent(pkg.slug)}`}
-                  className={`mt-auto w-full rounded-full py-3.5 px-6 text-sm font-semibold inline-flex items-center justify-center gap-2 transition-all ${
-                    pkg.is_popular
-                      ? "bg-[#C6537B] text-[#FFFFFF] hover:bg-[#A83D65] shadow-[0_14px_28px_-12px_rgba(198,83,123,0.55)]"
-                      : "border border-[#C6A15B] bg-[#FFFFFF] text-[#30232A] hover:bg-[#F8E8ED] hover:border-[#C6537B]"
-                  }`}
-                >
-                  <span>{isSi ? "මෙම පැකේජය තෝරන්න" : "Select Package"}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
+                <div className="mt-auto space-y-2.5">
+                  <Link
+                    href={`/order?package=${encodeURIComponent(pkg.slug)}`}
+                    className={`w-full rounded-full py-3.5 px-6 text-sm font-semibold inline-flex items-center justify-center gap-2 transition-all ${
+                      pkg.is_popular
+                        ? "bg-[#C6537B] text-[#FFFFFF] hover:bg-[#A83D65] shadow-[0_14px_28px_-12px_rgba(198,83,123,0.55)]"
+                        : "border border-[#C6A15B] bg-[#FFFFFF] text-[#30232A] hover:bg-[#F8E8ED] hover:border-[#C6537B]"
+                    }`}
+                  >
+                    <span>{isSi ? "මෙම පැකේජය තෝරන්න" : "Select Package"}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  {pkg.slug.includes("royal") && (
+                    <Link
+                      href="/i/kavinda-and-nethmi-wedding?style=royal-bespoke"
+                      className="block text-center text-xs font-semibold text-[#8D3155] hover:text-[#C6537B] underline underline-offset-4 transition-colors"
+                    >
+                      {isSi ? "සජීවී රෝයල් දසුන බලන්න →" : "Preview Sunset Car Experience →"}
+                    </Link>
+                  )}
+                </div>
               </div>
             );
           })}
