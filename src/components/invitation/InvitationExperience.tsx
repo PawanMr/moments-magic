@@ -320,6 +320,7 @@ export function InvitationExperience({
             <EnvelopeOpener
               templateType={invitation.template_type}
               entranceStyle={cfg.entranceStyle}
+              designSlug={cfg.designSlug}
               displayTitle={displayTitle}
               displayPerson={displayPerson}
               displayPartner={displayPartner}

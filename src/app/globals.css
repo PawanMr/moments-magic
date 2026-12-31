@@ -253,6 +253,99 @@
   animation: royal-car-cruise 2.4s ease-in-out infinite;
 }
 
+@keyframes mandala-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes mandala-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes velvet-curtain-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-102%);
+  }
+}
+
+@keyframes velvet-curtain-right {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(102%);
+  }
+}
+
+@keyframes cinema-ken-burns {
+  0% {
+    transform: scale(0.76);
+    opacity: 0;
+  }
+  28% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes cinema-ember-rise {
+  0% {
+    transform: translate3d(0, 18vh, 0) scale(0.5);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(var(--ember-x, 16px), -68vh, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.animate-mandala-spin {
+  animation: mandala-spin-slow 42s linear infinite;
+}
+
+.animate-mandala-spin-reverse {
+  animation: mandala-spin-reverse 56s linear infinite;
+}
+
+.animate-curtain-left {
+  animation: velvet-curtain-left 1.75s cubic-bezier(0.76, 0, 0.24, 1) 0.25s forwards;
+}
+
+.animate-curtain-right {
+  animation: velvet-curtain-right 1.75s cubic-bezier(0.76, 0, 0.24, 1) 0.25s forwards;
+}
+
+.animate-cinema-medallion {
+  animation: cinema-ken-burns 2.1s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+}
+
+.animate-cinema-ember {
+  animation-name: cinema-ember-rise;
+  animation-timing-function: ease-out;
+  animation-iteration-count: infinite;
+}
+
 @keyframes float-slow {
   0%, 100% {
     transform: translateY(0);

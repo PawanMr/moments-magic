@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Heart, Sparkles, Star } from "lucide-react";
 import { KandyanWeddingOpener } from "@/components/invitation/KandyanWeddingOpener";
+import { KandyanMandalaCinemaOpener } from "@/components/invitation/KandyanMandalaCinemaOpener";
 import { RoyalBespokeOpener } from "@/components/invitation/RoyalBespokeOpener";
 import type { Language, TemplateType } from "@/types/database";
 
@@ -130,6 +131,7 @@ const FLOATING_DECOR = [
 interface EnvelopeOpenerProps {
   templateType: TemplateType;
   entranceStyle?: "kandyan-walk" | "wax-envelope" | "royal-bespoke";
+  designSlug?: string;
   displayTitle: string;
   displayPerson: string;
   displayPartner?: string;
@@ -146,6 +148,7 @@ interface EnvelopeOpenerProps {
 export function EnvelopeOpener({
   templateType,
   entranceStyle,
+  designSlug,
   displayTitle,
   displayPerson,
   displayPartner,
@@ -198,6 +201,22 @@ export function EnvelopeOpener({
 
   const isBreakingOrOpening = stage === "breaking" || stage === "opening";
   const isOpening = stage === "opening";
+
+  if (templateType === "wedding" && designSlug === "kandyan-mandala-crest") {
+    return (
+      <KandyanMandalaCinemaOpener
+        displayTitle={displayTitle}
+        displayPerson={displayPerson}
+        displayPartner={displayPartner}
+        lang={lang}
+        stage={stage}
+        hasMusic={hasMusic}
+        musicPlaying={musicPlaying}
+        onToggleMusic={onToggleMusic}
+        onReveal={handleBreakSeal}
+      />
+    );
+  }
 
   if (templateType === "wedding" && entranceStyle === "royal-bespoke") {
     return (
