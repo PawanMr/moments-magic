@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ExternalLink, Eye, ImagePlus, Loader2, Save, Send, Trash2 } from "lucide-react";
+import { ExternalLink, Eye, ImagePlus, Loader2, Monitor, Save, Send, Smartphone, Trash2 } from "lucide-react";
 import { InvitationExperience } from "@/components/invitation/InvitationExperience";
 import { sanitizeSlug } from "@/lib/security/sanitize";
 import type {
@@ -149,6 +149,7 @@ export function InvitationEditor({
   );
   const [saving, setSaving] = useState(false);
   const [showLivePreview, setShowLivePreview] = useState(true);
+  const [previewDevice, setPreviewDevice] = useState<"desktop" | "mobile">("desktop");
   const [feedback, setFeedback] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [photoInput, setPhotoInput] = useState("");
@@ -673,14 +674,55 @@ export function InvitationEditor({
           </div>
         </div>
 
-        {/* Real-time Live Preview */}
+        {/* Real-time Live Preview with Desktop / Mobile Frame Toggle */}
         {showLivePreview && (
-          <div className="xl:col-span-7">
-            <InvitationExperience
-              invitation={previewInvitation}
-              embedded
-              isPreviewOnly
-            />
+          <div className="xl:col-span-7 space-y-3">
+            <div className="flex items-center justify-between gap-2 rounded-2xl border border-[#EADEC9] bg-[#FFFFFF] px-4 py-2">
+              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#17345F]">
+                Live Preview
+              </span>
+              <div className="inline-flex items-center gap-1 rounded-full border border-[#EADEC9] bg-[#FFF8EF] p-0.5">
+                <button
+                  type="button"
+                  onClick={() => setPreviewDevice("desktop")}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+                    previewDevice === "desktop"
+                      ? "bg-[#17345F] text-[#FFF8EF]"
+                      : "text-[#77716C] hover:text-[#17345F]"
+                  }`}
+                >
+                  <Monitor className="w-3.5 h-3.5" />
+                  Desktop
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPreviewDevice("mobile")}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+                    previewDevice === "mobile"
+                      ? "bg-[#17345F] text-[#FFF8EF]"
+                      : "text-[#77716C] hover:text-[#17345F]"
+                  }`}
+                >
+                  <Smartphone className="w-3.5 h-3.5" />
+                  Mobile
+                </button>
+              </div>
+            </div>
+            <div
+              className={
+                previewDevice === "mobile"
+                  ? "mx-auto w-full max-w-[390px] rounded-[2.25rem] border-[6px] border-[#17345F] bg-[#17345F] p-1 shadow-2xl overflow-hidden"
+                  : "w-full"
+              }
+            >
+              <div className={previewDevice === "mobile" ? "rounded-[1.75rem] overflow-hidden bg-[#FFF8EF]" : ""}>
+                <InvitationExperience
+                  invitation={previewInvitation}
+                  embedded
+                  isPreviewOnly
+                />
+              </div>
+            </div>
           </div>
         )}
       </div>

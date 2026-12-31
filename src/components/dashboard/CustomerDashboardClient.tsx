@@ -24,6 +24,7 @@ import {
   UserCheck,
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
+import { GuestAndPlanningPanel } from "@/components/dashboard/GuestAndPlanningPanel";
 import type {
   AuthSession,
   Invitation,
@@ -54,7 +55,7 @@ interface CustomerDashboardClientProps {
   dbNotifications?: Notification[];
 }
 
-type DashboardTab = "orders" | "invitations" | "notifications" | "settings";
+type DashboardTab = "orders" | "invitations" | "guests" | "planning" | "notifications" | "settings";
 
 const TIMELINE_STEPS: { key: OrderStatus; en: string; si: string }[] = [
   { key: "Pending", en: "Pending", si: "පොරොත්තු" },
@@ -369,6 +370,8 @@ export function CustomerDashboardClient({
       label: isSi ? "භාර දුන් ආරාධනා" : "Delivered Invitations",
       count: deliveredInvitations.length,
     },
+    { id: "guests", label: isSi ? "අමුත්තන්" : "Guest List" },
+    { id: "planning", label: isSi ? "සැලසුම් මෙවලම්" : "Planning Tools" },
     {
       id: "notifications",
       label: isSi ? "දැනුම්දීම්" : "Notifications",
@@ -1085,6 +1088,14 @@ export function CustomerDashboardClient({
       )}
 
       {/* TAB 4: ACCOUNT SETTINGS */}
+      {activeTab === "guests" && (
+        <GuestAndPlanningPanel invitations={invitations} mode="guests" />
+      )}
+
+      {activeTab === "planning" && (
+        <GuestAndPlanningPanel invitations={invitations} mode="planning" />
+      )}
+
       {activeTab === "settings" && (
         <div className="max-w-xl">
           <form onSubmit={handleSaveProfile} className="luxury-card rounded-3xl p-6 sm:p-8 space-y-4">
