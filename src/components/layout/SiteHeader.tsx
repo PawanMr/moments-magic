@@ -47,19 +47,19 @@ export function SiteHeader({ session, announcement }: SiteHeaderProps) {
       : announcement?.en || "Bespoke Bilingual English & Sinhala Interactive Invitations — Delivered Worldwide";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#E7D8CB] bg-[#FFFCF8]/95 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#E7D8CB]/80 bg-[#FFFCF8]/90 backdrop-blur-xl">
       {announcement?.enabled !== false && (
-        <div className="bg-[#352923] text-[#F6EDE5] text-xs py-2 px-4 text-center tracking-wide">
+        <div className="bg-[#352923] text-[#F6EDE5] text-[11px] sm:text-xs py-1.5 px-4 text-center tracking-wide">
           <span className="inline-flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#C5A46D] shrink-0" />
+            <Sparkles className="w-3 h-3 text-[#C5A46D] shrink-0" />
             <span>{announcementText}</span>
           </span>
         </div>
       )}
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-3 shrink-0 group">
-          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#C5A46D] to-[#A66C72] flex items-center justify-center text-[#FFFCF8] font-serif-luxury italic text-lg shadow-sm group-hover:scale-105 transition-transform">
+          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#C5A46D] via-[#B98574] to-[#A66C72] flex items-center justify-center text-[#FFFCF8] font-serif-luxury italic text-lg shadow-sm ring-2 ring-[#F6EDE5] group-hover:scale-105 transition-transform">
             M
           </div>
           <div className="leading-tight">
@@ -72,17 +72,20 @@ export function SiteHeader({ session, announcement }: SiteHeaderProps) {
           </div>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-7" aria-label="Main navigation">
+        <nav
+          className="hidden lg:flex items-center gap-1 rounded-full border border-[#E7D8CB]/85 bg-[#F6EDE5]/55 p-1 backdrop-blur-sm"
+          aria-label="Main navigation"
+        >
           {navLinks.map((link) => {
             const active = pathname === link.href;
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`text-sm font-medium transition-colors ${
+                className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all ${
                   active
-                    ? "text-[#A66C72] underline underline-offset-8 decoration-[#C5A46D]"
-                    : "text-[#352923]/80 hover:text-[#A66C72]"
+                    ? "bg-[#FFFCF8] text-[#352923] shadow-sm border border-[#E7D8CB]/70"
+                    : "text-[#352923]/75 hover:text-[#352923] hover:bg-[#FFFCF8]/50"
                 }`}
               >
                 {link.label}

@@ -61,9 +61,14 @@ export function TemplateCard({
         )}
 
         <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
-          <span className="rounded-full bg-[#FFFCF8]/92 backdrop-blur-sm border border-[#E7D8CB] px-3 py-1 text-[11px] font-medium text-[#352923]">
+          <span className="rounded-full bg-[#FFFCF8]/94 backdrop-blur-sm border border-[#E7D8CB] px-3 py-1 text-[11px] font-medium text-[#352923] shadow-sm">
             {categoryName}
           </span>
+          {template.is_featured && (
+            <span className="rounded-full bg-[#C5A46D] text-[#FFFCF8] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider shadow-sm">
+              Featured
+            </span>
+          )}
         </div>
 
         <div className="absolute top-3 right-3">

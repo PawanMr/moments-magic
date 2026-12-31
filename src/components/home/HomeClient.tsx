@@ -95,79 +95,145 @@ export function HomeClient({
   return (
     <main>
       {/* HERO SECTION */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#FFFCF8] via-[#F6EDE5]/75 to-[#FFFCF8] pt-10 pb-16 sm:pt-16 sm:pb-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#FFFCF8] via-[#FAF1EC]/85 to-[#FFFCF8] pt-10 pb-16 sm:pt-16 sm:pb-24">
+        {/* Subtle Ambient Glows */}
+        <div
+          className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-[#E8C5C8]/25 blur-3xl"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute top-16 -right-24 w-96 h-96 rounded-full bg-[#DFC89F]/22 blur-3xl"
+          aria-hidden="true"
+        />
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <motion.div
             initial={prefersReducedMotion ? undefined : { opacity: 0, y: 20 }}
             animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             className="lg:col-span-6 space-y-6"
           >
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#E7D8CB] bg-[#FFFCF8] px-4 py-1.5 text-xs font-medium text-[#A66C72] shadow-sm">
+            <span className="luxury-glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold text-[#A66C72] shadow-sm">
               <Sparkles className="w-3.5 h-3.5 text-[#C5A46D]" />
               {t.hero.badge}
             </span>
 
-            <h1 className="font-serif-luxury text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[#352923] leading-[1.12]">
+            <h1 className="font-serif-luxury text-4xl sm:text-5xl lg:text-[3.75rem] font-semibold tracking-tight text-[#352923] leading-[1.08]">
               {heroHeadline}
             </h1>
 
-            <p className="text-base sm:text-lg text-[#76645B] leading-relaxed max-w-xl">
+            <p className="text-base sm:text-lg text-[#6E5C53] leading-relaxed max-w-xl">
               {heroSubheadline}
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
               <Link
-                href="/gallery"
-                className="inline-flex items-center gap-2 rounded-full bg-[#352923] px-7 py-3.5 text-sm font-semibold text-[#FFFCF8] shadow-md hover:bg-[#4b3b32] transition-colors"
-              >
-                <span>{t.hero.exploreBtn}</span>
-                <ArrowRight className="w-4 h-4 text-[#C5A46D]" />
-              </Link>
-              <Link
                 href="/order"
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#A66C72] to-[#C68F91] px-7 py-3.5 text-sm font-semibold text-[#FFFCF8] shadow-md hover:opacity-95 transition-opacity"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#A66C72] to-[#C68F91] px-7 py-3.5 text-sm font-semibold text-[#FFFCF8] shadow-[0_14px_30px_-14px_rgba(166,108,114,0.55)] hover:-translate-y-0.5 hover:opacity-95 transition-all"
               >
                 <Wand2 className="w-4 h-4" />
                 <span>{t.hero.createBtn}</span>
               </Link>
+              <Link
+                href="/gallery"
+                className="inline-flex items-center gap-2 rounded-full border border-[#DFCCB9] bg-[#FFFCF8] px-7 py-3.5 text-sm font-semibold text-[#352923] shadow-sm hover:border-[#C5A46D] hover:bg-[#F6EDE5]/60 transition-all"
+              >
+                <span>{t.hero.exploreBtn}</span>
+                <ArrowRight className="w-4 h-4 text-[#C5A46D]" />
+              </Link>
             </div>
 
-            <div className="pt-2 flex flex-wrap items-center gap-4 text-xs text-[#76645B]">
-              <span>English &amp; සිංහල</span>
-              <span>•</span>
-              <span>LKR &amp; USD</span>
-              <span>•</span>
-              <span>24–48h Bespoke Turnaround</span>
+            {/* SaaS Trust Strip */}
+            <div className="pt-4 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl border-t border-[#E7D8CB]/75">
+              {[
+                { label: "Bilingual", sub: "EN & සිංහල" },
+                { label: "Animated", sub: "Envelope & Cast" },
+                { label: "Live RSVP", sub: "Guest Tracking" },
+                { label: "Turnaround", sub: "24–48 Hours" },
+              ].map((stat) => (
+                <div key={stat.label} className="space-y-0.5">
+                  <p className="font-serif-luxury text-sm font-semibold text-[#352923]">
+                    {stat.label}
+                  </p>
+                  <p className="text-[11px] text-[#76645B]">{stat.sub}</p>
+                </div>
+              ))}
             </div>
           </motion.div>
 
+          {/* Interactive Multi-Layer Hero Showcase */}
           <motion.div
-            initial={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.96 }}
-            animate={prefersReducedMotion ? undefined : { opacity: 1, scale: 1 }}
+            initial={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.96, y: 12 }}
+            animate={prefersReducedMotion ? undefined : { opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.7 }}
-            className="lg:col-span-6"
+            className="lg:col-span-6 relative"
           >
-            <div className="relative rounded-[2.25rem] border border-[#E7D8CB] bg-[#FFFCF8] p-3 shadow-2xl">
+            <div className="relative rounded-[2.5rem] border border-[#E2CEBF] bg-gradient-to-b from-[#FAF0EE] via-[#FFFCF8] to-[#F6ECE7] p-5 sm:p-7 shadow-[0_32px_80px_-34px_rgba(53,41,35,0.28)] overflow-hidden">
+              {/* Watercolor Orchid Corners */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/hero-celebration.svg"
-                alt="Moments & Magic luxury wax-sealed invitation suite"
-                className="w-full h-auto rounded-[1.75rem]"
+                src="/images/wedding/watercolor-orchid-corner.png"
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute top-0 left-0 w-28 sm:w-36 opacity-85"
               />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/wedding/watercolor-orchid-corner.png"
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute top-0 right-0 w-28 sm:w-36 -scale-x-100 opacity-85"
+              />
+
+              <div className="relative z-10 text-center space-y-2 pt-2">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#A66C72]">
+                  {language === "si" ? "සජීවී ආදර්ශන ආරාධනාව" : "Featured Interactive Experience"}
+                </p>
+                <p className="font-serif-luxury italic text-2xl sm:text-3xl text-[#352923]">
+                  Kavinda <span className="not-italic text-[#C5A46D]">&amp;</span> Nethmi
+                </p>
+              </div>
+
+              {/* Watercolor Poruwa Pavilion Preview */}
+              <div className="relative z-10 mt-2">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/wedding/poruwa-pavilion.png"
+                  alt="Interactive Sri Lankan Kandyan Wedding Poruwa preview"
+                  className="w-full h-auto rounded-2xl select-none"
+                />
+              </div>
+
+              {/* Interactive Open Live Sample Pill */}
               <Link
-                href="/i/emma-25th-birthday"
-                className="absolute bottom-6 left-6 right-6 sm:right-auto rounded-2xl bg-[#FFFCF8]/95 backdrop-blur-md border border-[#E7D8CB] px-5 py-3.5 shadow-lg flex items-center justify-between gap-4 hover:border-[#C5A46D] transition-colors"
+                href="/i/kavinda-and-nethmi-wedding"
+                className="relative z-20 -mt-3 sm:-mt-5 mx-auto max-w-md luxury-glass rounded-2xl px-5 py-3.5 shadow-lg flex items-center justify-between gap-4 hover:border-[#C5A46D] hover:-translate-y-0.5 transition-all"
               >
-                <div>
-                  <span className="block text-[10px] uppercase tracking-[0.2em] text-[#A66C72] font-semibold">
-                    Interactive Sample URL
-                  </span>
-                  <span className="text-sm font-semibold text-[#352923]">
-                    {t.hero.previewLabel}
-                  </span>
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="flex -space-x-2 shrink-0">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/images/wedding/kandyan-groom-walk.png"
+                      alt=""
+                      className="w-9 h-9 rounded-full object-contain bg-[#FAF0EE] border border-[#E7D8CB]"
+                    />
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/images/wedding/kandyan-bride-walk.png"
+                      alt=""
+                      className="w-9 h-9 rounded-full object-contain bg-[#FAF0EE] border border-[#E7D8CB]"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="block text-[10px] uppercase tracking-[0.2em] text-[#A66C72] font-semibold">
+                      {language === "si" ? "සජීවීව බලන්න" : "Open Animated Demo"}
+                    </span>
+                    <span className="block text-sm font-semibold text-[#352923] truncate">
+                      Kandyan Wedding Suite
+                    </span>
+                  </div>
                 </div>
-                <span className="w-9 h-9 rounded-full bg-[#F6EDE5] flex items-center justify-center text-[#A66C72] shrink-0">
+                <span className="w-9 h-9 rounded-full bg-[#352923] flex items-center justify-center text-[#C5A46D] shrink-0">
                   <ArrowRight className="w-4 h-4" />
                 </span>
               </Link>

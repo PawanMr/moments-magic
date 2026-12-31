@@ -184,6 +184,32 @@
   will-change: transform, opacity;
 }
 
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 5.5s ease-in-out infinite;
+}
+
+.luxury-glass {
+  background: rgba(255, 252, 248, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(231, 216, 203, 0.85);
+}
+
+.editorial-card {
+  background: linear-gradient(180deg, #FFFCF8 0%, #FBF5EF 100%);
+  border: 1px solid #E7D8CB;
+  box-shadow: 0 22px 55px -32px rgba(53, 41, 35, 0.22);
+}
+
 .animate-groom-walk {
   animation: groom-walk-in 2.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
