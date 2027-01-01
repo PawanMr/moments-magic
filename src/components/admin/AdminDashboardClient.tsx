@@ -634,6 +634,26 @@ export function AdminDashboardClient(props: AdminDashboardClientProps) {
     }
   };
 
+  const handleQuickPublishOrder = async (orderId: string) => {
+    setBusyId(orderId);
+    try {
+      const res = await fetch(`/api/admin/orders/${orderId}/publish`, {
+        method: "POST",
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        notifyError(data.error || "Unable to publish invitation.");
+        return;
+      }
+      notify(`Invitation published live at /i/${data.invitation.slug} & delivered!`);
+      router.refresh();
+    } catch {
+      notifyError("Network error while publishing invitation.");
+    } finally {
+      setBusyId(null);
+    }
+  };
+
   const handleSaveSettings = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
@@ -1290,6 +1310,20 @@ export function AdminDashboardClient(props: AdminDashboardClientProps) {
                             </span>
                           )}
 
+                          {!linkedInv && (
+                            <button
+                              type="button"
+                              disabled={busyId === order.id}
+                              onClick={() => handleQuickPublishOrder(order.id)}
+                              className="touch-manipulation inline-flex items-center gap-1 rounded-full bg-[#C6537B] px-4 py-1.5 text-xs font-semibold text-[#FFFFFF] hover:bg-[#A83D65] shadow-sm disabled:opacity-60"
+                            >
+                              <Sparkles className="w-3.5 h-3.5" />
+                              <span>
+                                {busyId === order.id ? "Publishing..." : "Publish to Customer"}
+                              </span>
+                            </button>
+                          )}
+
                           <button
                             type="button"
                             onClick={() => {
@@ -1297,11 +1331,11 @@ export function AdminDashboardClient(props: AdminDashboardClientProps) {
                               setEditingInv(linkedInv || null);
                               setTab("editor");
                             }}
-                            className="touch-manipulation inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#A66C72] to-[#C68F91] px-4 py-1.5 text-xs font-semibold text-[#FFFCF8]"
+                            className="touch-manipulation inline-flex items-center gap-1 rounded-full border border-[#C6A15B] bg-[#FFFFFF] px-4 py-1.5 text-xs font-semibold text-[#30232A] hover:bg-[#F8E8ED]"
                           >
-                            <Wand2 className="w-3.5 h-3.5" />
+                            <Wand2 className="w-3.5 h-3.5 text-[#C6537B]" />
                             <span>
-                              {linkedInv ? "Edit Invitation" : "Create Invitation"}
+                              {linkedInv ? "Edit Invitation" : "Customize First"}
                             </span>
                           </button>
                         </div>
