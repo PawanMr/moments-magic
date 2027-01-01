@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getCurrentSession } from "@/lib/auth/session";
 import {
+  getProfileById,
   getSiteSettings,
   listCategories,
   listPackages,
@@ -35,11 +36,12 @@ export default async function OrderPage({
     redirect(`/auth/login?next=${encodeURIComponent(nextPath)}`);
   }
 
-  const [categories, templates, packages, settings] = await Promise.all([
+  const [categories, templates, packages, settings, profile] = await Promise.all([
     listCategories(),
     listTemplates(),
     listPackages(),
     getSiteSettings(),
+    getProfileById(session.userId),
   ]);
 
   return (
@@ -69,6 +71,10 @@ export default async function OrderPage({
           templates={templates}
           packages={packages}
           session={session}
+          initialFullName={profile?.full_name || session.fullName}
+          initialPhone={profile?.phone || ""}
+          initialCountry={profile?.country || session.country}
+          initialLanguage={profile?.preferred_language || session.preferredLanguage}
           initialTemplateSlug={params.template}
           initialPackageSlug={params.package}
           initialCategorySlug={params.category}

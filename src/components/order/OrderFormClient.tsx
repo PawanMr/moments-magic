@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Check, ImagePlus, Loader2, Sparkles, Trash2 } from "lucide-react";
+import { Check, ImagePlus, Loader2, Lock, Sparkles, Trash2 } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
 import type { AuthSession, Category, Package, Template } from "@/types/database";
 
@@ -44,6 +44,10 @@ interface OrderFormClientProps {
   templates: Template[];
   packages: Package[];
   session: AuthSession | null;
+  initialFullName?: string;
+  initialPhone?: string;
+  initialCountry?: string;
+  initialLanguage?: "en" | "si";
   initialTemplateSlug?: string;
   initialPackageSlug?: string;
   initialCategorySlug?: string;
@@ -54,6 +58,10 @@ export function OrderFormClient({
   templates,
   packages,
   session,
+  initialFullName,
+  initialPhone,
+  initialCountry,
+  initialLanguage,
   initialTemplateSlug,
   initialPackageSlug,
   initialCategorySlug,
@@ -79,6 +87,14 @@ export function OrderFormClient({
     packages.find((p) => p.is_popular) ||
     packages[0];
 
+  const isPackageLocked = Boolean(
+    initialPackageSlug && packages.some((p) => p.slug === initialPackageSlug)
+  );
+  const isCategoryLocked = Boolean(
+    normalizedCategorySlug &&
+      categories.some((c) => c.slug === normalizedCategorySlug)
+  );
+
   const [uploads, setUploads] = useState<UploadedImage[]>([]);
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
@@ -92,11 +108,11 @@ export function OrderFormClient({
   } = useForm<OrderFormValues>({
     resolver: zodResolver(OrderFormSchema),
     defaultValues: {
-      customerName: session?.fullName || "",
+      customerName: initialFullName || session?.fullName || "",
       customerEmail: session?.email || "",
-      contactNumber: "",
-      country: session?.country || "Sri Lanka",
-      preferredLanguage: session?.preferredLanguage || language,
+      contactNumber: initialPhone || "",
+      country: initialCountry || session?.country || "Sri Lanka",
+      preferredLanguage: initialLanguage || session?.preferredLanguage || language,
       eventType:
         normalizedCategorySlug ||
         (defaultTemplate?.template_type === "greeting-card"
@@ -269,12 +285,20 @@ export function OrderFormClient({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs uppercase tracking-wider text-[#76645B] mb-1.5">
-                {t.orderForm.eventType} *
+              <label className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#76645B] mb-1.5">
+                <span>{t.orderForm.eventType} *</span>
+                {isCategoryLocked && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#F8E8ED] px-2 py-0.5 text-[10px] font-semibold text-[#8D3155] normal-case tracking-normal">
+                    <Lock className="w-2.5 h-2.5" /> Locked
+                  </span>
+                )}
               </label>
               <select
                 {...register("eventType")}
-                className="w-full rounded-xl border border-[#E7D8CB] bg-[#FFFCF8] px-4 py-2.5 text-sm"
+                disabled={isCategoryLocked}
+                className={`w-full rounded-xl border border-[#E7D8CB] px-4 py-2.5 text-sm ${
+                  isCategoryLocked ? "bg-[#F8E8ED]/55 text-[#30232A] cursor-not-allowed opacity-90" : "bg-[#FFFCF8]"
+                }`}
               >
                 {categories.map((cat) => (
                   <option key={cat.id} value={cat.slug}>
@@ -315,8 +339,13 @@ export function OrderFormClient({
           </div>
 
           <div className="space-y-2.5 pt-2">
-            <label className="block text-xs uppercase tracking-wider text-[#76645B]">
-              {t.orderForm.selectedPackage} *
+            <label className="flex items-center gap-2 text-xs uppercase tracking-wider text-[#76645B]">
+              <span>{t.orderForm.selectedPackage} *</span>
+              {isPackageLocked && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#F8E8ED] border border-[#E8A0B5]/60 px-2.5 py-0.5 text-[10px] font-semibold text-[#8D3155] normal-case tracking-normal">
+                  <Lock className="w-2.5 h-2.5" /> Locked to your selection
+                </span>
+              )}
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {packages.map((pkg) => {
@@ -324,15 +353,20 @@ export function OrderFormClient({
                 return (
                   <label
                     key={pkg.id}
-                    className={`cursor-pointer rounded-2xl border p-4 transition-all flex flex-col justify-between ${
-                      active
-                        ? "border-[#A66C72] bg-[#F6EDE5] shadow-sm"
-                        : "border-[#E7D8CB] bg-[#FFFCF8] hover:border-[#C5A46D]"
+                    className={`rounded-2xl border p-4 transition-all flex flex-col justify-between ${
+                      isPackageLocked
+                        ? active
+                          ? "border-[#C6537B] bg-[#F8E8ED] shadow-sm cursor-default"
+                          : "border-[#E7D8CB] bg-[#FFFCF8]/60 opacity-50 cursor-not-allowed"
+                        : active
+                          ? "cursor-pointer border-[#C6537B] bg-[#F8E8ED] shadow-sm"
+                          : "cursor-pointer border-[#E7D8CB] bg-[#FFFCF8] hover:border-[#C6A15B]"
                     }`}
                   >
                     <input
                       type="radio"
                       value={pkg.id}
+                      disabled={isPackageLocked && !active}
                       {...register("packageId")}
                       className="sr-only"
                     />
