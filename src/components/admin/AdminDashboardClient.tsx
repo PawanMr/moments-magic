@@ -1512,11 +1512,16 @@ export function AdminDashboardClient(props: AdminDashboardClientProps) {
         {/* 3. INVITATION EDITOR & MANAGEMENT */}
         {tab === "editor" && (
           <div className="space-y-8">
-            <div className="luxury-card rounded-3xl p-6 space-y-4">
+            <div className="luxury-card rounded-3xl p-6 space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2 className="font-serif-luxury text-2xl font-semibold">
-                  Existing Invitations ({props.invitations.length})
-                </h2>
+                <div>
+                  <h2 className="font-serif-luxury text-2xl font-semibold">
+                    Customer Invitations ({props.invitations.filter((i) => !i.is_demo).length})
+                  </h2>
+                  <p className="text-xs text-[#76645B]">
+                    Private invitations created for individual orders (hidden from public gallery &amp; Google).
+                  </p>
+                </div>
                 <button
                   type="button"
                   onClick={() => {
@@ -1528,71 +1533,152 @@ export function AdminDashboardClient(props: AdminDashboardClientProps) {
                   + Blank Invitation
                 </button>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-                {props.invitations.map((inv) => (
-                  <div
-                    key={inv.id}
-                    className="rounded-2xl border border-[#E7D8CB] bg-[#FFFCF8] p-4 space-y-2.5 text-xs"
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <span className="font-semibold text-[#352923] block">{inv.title}</span>
-                        <span className="text-[#76645B]">
-                          /i/{inv.slug} • {inv.template_type}
-                        </span>
+              {props.invitations.filter((i) => !i.is_demo).length === 0 ? (
+                <p className="text-xs text-[#76645B] rounded-2xl border border-dashed border-[#E7D8CB] p-4">
+                  No customer invitations published yet. Use &ldquo;Publish to Customer&rdquo; on an order in the Orders tab.
+                </p>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {props.invitations
+                    .filter((inv) => !inv.is_demo)
+                    .map((inv) => (
+                      <div
+                        key={inv.id}
+                        className="rounded-2xl border border-[#E8A0B5] bg-[#FFF9F8] p-4 space-y-2.5 text-xs"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div>
+                            <span className="font-semibold text-[#352923] block">{inv.title}</span>
+                            <span className="text-[#76645B]">
+                              /i/{inv.slug} • {inv.template_type}
+                            </span>
+                          </div>
+                          <span className="rounded-full px-2 py-0.5 text-[10px] font-semibold bg-[#F8E8ED] text-[#8D3155] border border-[#E8A0B5]">
+                            Private • {inv.status}
+                          </span>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2 pt-1">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setSelectedOrderForEditor(null);
+                              setEditingInv(inv);
+                            }}
+                            className="rounded-full bg-[#352923] text-[#FFFCF8] px-3 py-1 font-semibold"
+                          >
+                            Edit
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleCopyInvLink(inv.slug)}
+                            className="inline-flex items-center gap-1 rounded-full border border-[#E7D8CB] px-3 py-1 font-semibold hover:border-[#C5A46D]"
+                          >
+                            {copiedInvSlug === inv.slug ? (
+                              <Check className="w-3 h-3 text-[#A66C72]" />
+                            ) : (
+                              <Copy className="w-3 h-3 text-[#C5A46D]" />
+                            )}
+                            <span>{copiedInvSlug === inv.slug ? "Copied" : "Copy"}</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleShareInvLink(inv)}
+                            className="inline-flex items-center gap-1 rounded-full border border-[#E7D8CB] px-3 py-1 font-semibold hover:border-[#C5A46D]"
+                          >
+                            <Share2 className="w-3 h-3 text-[#A66C72]" />
+                            <span>Share</span>
+                          </button>
+                          <Link
+                            href={`/i/${inv.slug}`}
+                            target="_blank"
+                            className="inline-flex items-center gap-1 text-[#A66C72] font-semibold underline"
+                          >
+                            <ExternalLink className="w-3 h-3" />
+                            <span>Open</span>
+                          </Link>
+                        </div>
                       </div>
-                      <span
-                        className={`rounded-full px-2 py-0.5 text-[10px] font-semibold capitalize ${
-                          inv.status === "published"
-                            ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
-                            : "bg-[#F6EDE5] text-[#76645B]"
-                        }`}
+                    ))}
+                </div>
+              )}
+
+              <div className="pt-4 border-t border-[#E7D8CB] space-y-3">
+                <div>
+                  <h3 className="font-serif-luxury text-lg font-semibold text-[#352923]">
+                    Public Demo Templates ({props.invitations.filter((i) => i.is_demo).length})
+                  </h3>
+                  <p className="text-xs text-[#76645B]">
+                    Sample previews shown on the public website. Do not edit these for customer orders.
+                  </p>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {props.invitations
+                    .filter((inv) => inv.is_demo)
+                    .map((inv) => (
+                      <div
+                        key={inv.id}
+                        className="rounded-2xl border border-[#E7D8CB] bg-[#FFFCF8] p-4 space-y-2.5 text-xs"
                       >
-                        {inv.status}
-                      </span>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-2 pt-1">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSelectedOrderForEditor(null);
-                          setEditingInv(inv);
-                        }}
-                        className="rounded-full bg-[#352923] text-[#FFFCF8] px-3 py-1 font-semibold"
-                      >
-                        Edit
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleCopyInvLink(inv.slug)}
-                        className="inline-flex items-center gap-1 rounded-full border border-[#E7D8CB] px-3 py-1 font-semibold hover:border-[#C5A46D]"
-                      >
-                        {copiedInvSlug === inv.slug ? (
-                          <Check className="w-3 h-3 text-[#A66C72]" />
-                        ) : (
-                          <Copy className="w-3 h-3 text-[#C5A46D]" />
-                        )}
-                        <span>{copiedInvSlug === inv.slug ? "Copied" : "Copy"}</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleShareInvLink(inv)}
-                        className="inline-flex items-center gap-1 rounded-full border border-[#E7D8CB] px-3 py-1 font-semibold hover:border-[#C5A46D]"
-                      >
-                        <Share2 className="w-3 h-3 text-[#A66C72]" />
-                        <span>Share</span>
-                      </button>
-                      <Link
-                        href={`/i/${inv.slug}`}
-                        target="_blank"
-                        className="inline-flex items-center gap-1 text-[#A66C72] font-semibold underline"
-                      >
-                        <ExternalLink className="w-3 h-3" />
-                        <span>Open</span>
-                      </Link>
-                    </div>
-                  </div>
-                ))}
+                        <div className="flex items-start justify-between gap-2">
+                          <div>
+                            <span className="font-semibold text-[#352923] block">{inv.title}</span>
+                            <span className="text-[#76645B]">
+                              /i/{inv.slug} • {inv.template_type}
+                            </span>
+                          </div>
+                          <span
+                            className={`rounded-full px-2 py-0.5 text-[10px] font-semibold capitalize ${
+                              inv.status === "published"
+                                ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                                : "bg-[#F6EDE5] text-[#76645B]"
+                            }`}
+                          >
+                            Demo • {inv.status}
+                          </span>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2 pt-1">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setSelectedOrderForEditor(null);
+                              setEditingInv(inv);
+                            }}
+                            className="rounded-full bg-[#352923] text-[#FFFCF8] px-3 py-1 font-semibold"
+                          >
+                            Edit Demo
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleCopyInvLink(inv.slug)}
+                            className="inline-flex items-center gap-1 rounded-full border border-[#E7D8CB] px-3 py-1 font-semibold hover:border-[#C5A46D]"
+                          >
+                            {copiedInvSlug === inv.slug ? (
+                              <Check className="w-3 h-3 text-[#A66C72]" />
+                            ) : (
+                              <Copy className="w-3 h-3 text-[#C5A46D]" />
+                            )}
+                            <span>{copiedInvSlug === inv.slug ? "Copied" : "Copy"}</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleShareInvLink(inv)}
+                            className="inline-flex items-center gap-1 rounded-full border border-[#E7D8CB] px-3 py-1 font-semibold hover:border-[#C5A46D]"
+                          >
+                            <Share2 className="w-3 h-3 text-[#A66C72]" />
+                            <span>Share</span>
+                          </button>
+                          <Link
+                            href={`/i/${inv.slug}`}
+                            target="_blank"
+                            className="inline-flex items-center gap-1 text-[#A66C72] font-semibold underline"
+                          >
+                            <ExternalLink className="w-3 h-3" />
+                            <span>Open</span>
+                          </Link>
+                        </div>
+                      </div>
+                    ))}
+                </div>
               </div>
             </div>
 

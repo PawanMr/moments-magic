@@ -64,12 +64,18 @@ export async function POST(
         venueName: order.event_venue,
         googleMapsUrl: order.google_maps_url || "",
         message: order.invitation_message,
-        palette: tpl?.default_palette || {
-          primary: "#C6537B",
-          accent: "#C6A15B",
-          background: "#FFF9F8",
-          text: "#30232A",
-        },
+        palette:
+          tpl?.default_palette &&
+          typeof tpl.default_palette === "object" &&
+          "primary" in tpl.default_palette &&
+          tpl.default_palette.primary
+            ? tpl.default_palette
+            : {
+                primary: "#C6537B",
+                accent: "#C6A15B",
+                background: "#FFF9F8",
+                text: "#30232A",
+              },
         animationsEnabled: true,
         entranceStyle:
           typeCandidate === "wedding" ? "kandyan-walk" : undefined,
