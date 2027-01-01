@@ -24,23 +24,25 @@ const InvitationSaveSchema = z.object({
   language: z.enum(["en", "si"]),
   status: z.enum(["draft", "published", "unpublished"]),
   config: z.object({
+    demoLabel: z.string().nullable().optional(),
     eventTitle: z.string().min(1),
-    eventTitleSi: z.string().optional(),
+    eventTitleSi: z.string().nullable().optional(),
     personName: z.string().min(1),
-    personNameSi: z.string().optional(),
-    partnerName: z.string().optional(),
-    partnerNameSi: z.string().optional(),
-    ageOrMilestone: z.string().optional(),
+    personNameSi: z.string().nullable().optional(),
+    partnerName: z.string().nullable().optional(),
+    partnerNameSi: z.string().nullable().optional(),
+    ageOrMilestone: z.string().nullable().optional(),
     eventDate: z.string().min(1),
     eventTime: z.string().min(1),
+    eventTimezone: z.string().nullable().optional(),
     venueName: z.string().min(1),
-    venueAddress: z.string().optional(),
-    ceremonyDetails: z.string().optional(),
-    receptionDetails: z.string().optional(),
-    googleMapsUrl: z.string().optional(),
+    venueAddress: z.string().nullable().optional(),
+    ceremonyDetails: z.string().nullable().optional(),
+    receptionDetails: z.string().nullable().optional(),
+    googleMapsUrl: z.string().nullable().optional(),
     message: z.string().min(1),
-    messageSi: z.string().optional(),
-    dressCode: z.string().optional(),
+    messageSi: z.string().nullable().optional(),
+    dressCode: z.string().nullable().optional(),
     palette: z.object({
       primary: z.string(),
       accent: z.string(),
@@ -48,7 +50,8 @@ const InvitationSaveSchema = z.object({
       text: z.string(),
     }),
     animationsEnabled: z.boolean(),
-    entranceStyle: z.enum(["kandyan-walk", "wax-envelope", "royal-bespoke"]).optional(),
+    entranceStyle: z.enum(["kandyan-walk", "wax-envelope", "royal-bespoke"]).nullable().optional(),
+    designSlug: z.string().nullable().optional(),
     countdownEnabled: z.boolean(),
     rsvpEnabled: z.boolean(),
     musicTrack: z.enum([
@@ -58,8 +61,9 @@ const InvitationSaveSchema = z.object({
       "starlight-lullaby",
       "none",
     ]),
+    musicUrl: z.string().nullable().optional(),
     photos: z.array(z.string()),
-    closingNote: z.string().optional(),
+    closingNote: z.string().nullable().optional(),
   }),
 });
 
@@ -77,6 +81,9 @@ export async function POST(request: Request) {
 
     const cleanConfig = {
       ...parsed.data.config,
+      demoLabel: parsed.data.config.demoLabel
+        ? sanitizeText(parsed.data.config.demoLabel, 80)
+        : undefined,
       eventTitle: sanitizeText(parsed.data.config.eventTitle, 160),
       eventTitleSi: parsed.data.config.eventTitleSi
         ? sanitizeText(parsed.data.config.eventTitleSi, 160)
@@ -91,7 +98,35 @@ export async function POST(request: Request) {
       partnerNameSi: parsed.data.config.partnerNameSi
         ? sanitizeText(parsed.data.config.partnerNameSi, 120)
         : undefined,
+      ageOrMilestone: parsed.data.config.ageOrMilestone
+        ? sanitizeText(parsed.data.config.ageOrMilestone, 80)
+        : undefined,
+      eventTimezone: parsed.data.config.eventTimezone
+        ? sanitizeText(parsed.data.config.eventTimezone, 80)
+        : undefined,
       venueName: sanitizeText(parsed.data.config.venueName, 200),
+      venueAddress: parsed.data.config.venueAddress
+        ? sanitizeText(parsed.data.config.venueAddress, 300)
+        : undefined,
+      ceremonyDetails: parsed.data.config.ceremonyDetails
+        ? sanitizeText(parsed.data.config.ceremonyDetails, 600)
+        : undefined,
+      receptionDetails: parsed.data.config.receptionDetails
+        ? sanitizeText(parsed.data.config.receptionDetails, 600)
+        : undefined,
+      dressCode: parsed.data.config.dressCode
+        ? sanitizeText(parsed.data.config.dressCode, 160)
+        : undefined,
+      closingNote: parsed.data.config.closingNote
+        ? sanitizeText(parsed.data.config.closingNote, 400)
+        : undefined,
+      entranceStyle: parsed.data.config.entranceStyle || undefined,
+      designSlug: parsed.data.config.designSlug
+        ? sanitizeText(parsed.data.config.designSlug, 80)
+        : undefined,
+      musicUrl: parsed.data.config.musicUrl
+        ? sanitizeSafeUrl(parsed.data.config.musicUrl) || undefined
+        : undefined,
       message: sanitizeText(parsed.data.config.message, 2000),
       messageSi: parsed.data.config.messageSi
         ? sanitizeText(parsed.data.config.messageSi, 2000)

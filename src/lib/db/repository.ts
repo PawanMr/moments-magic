@@ -525,7 +525,8 @@ export async function saveInvitation(input: {
         .from("orders")
         .update({
           invitation_id: saved.id,
-          status: input.status === "published" ? "Delivered" : undefined,
+          ...(input.status === "published" ? { status: "Delivered" } : {}),
+          updated_at: now,
         })
         .eq("id", input.order_id);
     }
