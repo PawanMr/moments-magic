@@ -570,13 +570,13 @@ export function HomeClient({
                 {contactInfo?.email || "conciergemomentsandmagic@gmail.com"}
               </a>
               <a
-                href={`https://wa.me/${(contactInfo?.whatsapp || "+94770000000").replace(/\D/g, "")}`}
+                href={`https://wa.me/${(contactInfo?.whatsapp || "+94714841616").replace(/\D/g, "")}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 hover:text-[#A66C72] transition-colors"
               >
                 <MessageCircle className="w-4 h-4 text-[#A66C72]" />
-                {contactInfo?.whatsapp || "+94 77 000 0000"}
+                {contactInfo?.whatsapp || "+94 71 484 1616"}
               </a>
               <span className="inline-flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-[#A66C72]" />

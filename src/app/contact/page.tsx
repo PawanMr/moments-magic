@@ -17,7 +17,7 @@ export default async function ContactPage() {
   const [session, settings] = await Promise.all([getCurrentSession(), getSiteSettings()]);
   const contact = (settings.contact || {}) as Record<string, string>;
   const email = contact.email || "conciergemomentsandmagic@gmail.com";
-  const whatsapp = contact.whatsapp || "+94 77 000 0000";
+  const whatsapp = contact.whatsapp || "+94 71 484 1616";
 
   return (
     <div className="min-h-screen flex flex-col">
