@@ -11,8 +11,9 @@ import { checkRateLimit, getClientIdentifier } from "@/lib/security/rate-limit";
 
 const CheckoutSchema = z.object({
   orderId: z.string().min(1),
-  gateway: z.enum(["stripe", "payhere"]),
+  gateway: z.enum(["stripe", "payhere", "manual"]),
   orderToken: z.string().optional(),
+  referenceNote: z.string().max(120).optional(),
 });
 
 export async function POST(request: Request) {
@@ -56,10 +57,13 @@ export async function POST(request: Request) {
     }
 
     const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
-    const txRef = `${parsed.data.gateway.toUpperCase()}-${order.order_number}-${crypto
-      .randomBytes(3)
-      .toString("hex")
-      .toUpperCase()}`;
+    const txRef =
+      parsed.data.gateway === "manual" && parsed.data.referenceNote?.trim()
+        ? `BANK-${parsed.data.referenceNote.trim().replace(/[^a-zA-Z0-9-]/g, "").slice(0, 40)}`
+        : `${parsed.data.gateway.toUpperCase()}-${order.order_number}-${crypto
+            .randomBytes(3)
+            .toString("hex")
+            .toUpperCase()}`;
 
     await recordPayment({
       orderId: order.id,
@@ -68,8 +72,23 @@ export async function POST(request: Request) {
       amount: order.total_amount,
       status: "pending",
       transactionReference: txRef,
-      gatewayPayload: { initiatedAt: new Date().toISOString() },
+      gatewayPayload: {
+        initiatedAt: new Date().toISOString(),
+        method: parsed.data.gateway === "manual" ? "bank_transfer" : parsed.data.gateway,
+        customerReference: parsed.data.referenceNote?.trim() || null,
+      },
     });
+
+    if (parsed.data.gateway === "manual") {
+      return NextResponse.json({
+        configured: true,
+        gateway: "manual",
+        transactionReference: txRef,
+        status: "pending_verification",
+        message:
+          "Bank transfer submitted for admin review. Once verified, your order status will update to Paid.",
+      });
+    }
 
     if (parsed.data.gateway === "stripe") {
       const stripeRes = await createStripeCheckoutSession(order, appUrl, parsed.data.orderToken);

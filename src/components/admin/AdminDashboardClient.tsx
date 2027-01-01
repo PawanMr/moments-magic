@@ -189,12 +189,18 @@ export function AdminDashboardClient(props: AdminDashboardClientProps) {
   };
   const heroObj = (props.settings.hero || {}) as Record<string, string>;
   const contactObj = (props.settings.contact || {}) as Record<string, string>;
+  const bankObj = (props.settings.bank_details || {}) as Record<string, string>;
   const [annEn, setAnnEn] = useState(announcementObj.en || "");
   const [annSi, setAnnSi] = useState(announcementObj.si || "");
   const [heroEn, setHeroEn] = useState(heroObj.headline_en || "");
   const [heroSi, setHeroSi] = useState(heroObj.headline_si || "");
   const [contactEmail, setContactEmail] = useState(contactObj.email || "");
   const [contactWhatsapp, setContactWhatsapp] = useState(contactObj.whatsapp || "");
+  const [bankName, setBankName] = useState(bankObj.bankName || "");
+  const [bankBranch, setBankBranch] = useState(bankObj.branch || "");
+  const [bankAccountName, setBankAccountName] = useState(bankObj.accountName || "");
+  const [bankAccountNumber, setBankAccountNumber] = useState(bankObj.accountNumber || "");
+  const [bankInstructions, setBankInstructions] = useState(bankObj.instructions || "");
   const [newFaqQ, setNewFaqQ] = useState("");
   const [newFaqA, setNewFaqA] = useState("");
   const [newFaqQSi, setNewFaqQSi] = useState("");
@@ -657,6 +663,21 @@ export function AdminDashboardClient(props: AdminDashboardClientProps) {
             type: "setting",
             key: "contact",
             value: { ...contactObj, email: contactEmail, whatsapp: contactWhatsapp },
+          }),
+        }),
+        fetch("/api/admin/content", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            type: "setting",
+            key: "bank_details",
+            value: {
+              bankName,
+              branch: bankBranch,
+              accountName: bankAccountName,
+              accountNumber: bankAccountNumber,
+              instructions: bankInstructions,
+            },
           }),
         }),
       ]);
@@ -2424,6 +2445,74 @@ export function AdminDashboardClient(props: AdminDashboardClientProps) {
                     type="text"
                     value={contactWhatsapp}
                     onChange={(e) => setContactWhatsapp(e.target.value)}
+                    className="w-full rounded-xl border border-[#E7D8CB] bg-[#FFFCF8] px-3.5 py-2 text-sm"
+                  />
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-[#E7D8CB] space-y-3">
+                <h3 className="font-serif-luxury text-lg font-semibold text-[#8D3155]">
+                  Bank Transfer Account Details
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs uppercase tracking-wider text-[#76645B] mb-1">
+                      Bank Name
+                    </label>
+                    <input
+                      type="text"
+                      value={bankName}
+                      onChange={(e) => setBankName(e.target.value)}
+                      placeholder="e.g. Commercial Bank"
+                      className="w-full rounded-xl border border-[#E7D8CB] bg-[#FFFCF8] px-3.5 py-2 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs uppercase tracking-wider text-[#76645B] mb-1">
+                      Branch
+                    </label>
+                    <input
+                      type="text"
+                      value={bankBranch}
+                      onChange={(e) => setBankBranch(e.target.value)}
+                      placeholder="e.g. Colombo Main Branch"
+                      className="w-full rounded-xl border border-[#E7D8CB] bg-[#FFFCF8] px-3.5 py-2 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs uppercase tracking-wider text-[#76645B] mb-1">
+                      Account Name
+                    </label>
+                    <input
+                      type="text"
+                      value={bankAccountName}
+                      onChange={(e) => setBankAccountName(e.target.value)}
+                      placeholder="e.g. Moments & Magic Studio"
+                      className="w-full rounded-xl border border-[#E7D8CB] bg-[#FFFCF8] px-3.5 py-2 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs uppercase tracking-wider text-[#76645B] mb-1">
+                      Account Number
+                    </label>
+                    <input
+                      type="text"
+                      value={bankAccountNumber}
+                      onChange={(e) => setBankAccountNumber(e.target.value)}
+                      placeholder="e.g. 8001 2345 6789"
+                      className="w-full rounded-xl border border-[#E7D8CB] bg-[#FFFCF8] px-3.5 py-2 text-sm"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-xs uppercase tracking-wider text-[#76645B] mb-1">
+                    Transfer Instructions
+                  </label>
+                  <input
+                    type="text"
+                    value={bankInstructions}
+                    onChange={(e) => setBankInstructions(e.target.value)}
+                    placeholder="e.g. Include Order Reference and send slip on WhatsApp"
                     className="w-full rounded-xl border border-[#E7D8CB] bg-[#FFFCF8] px-3.5 py-2 text-sm"
                   />
                 </div>

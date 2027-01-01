@@ -6,7 +6,7 @@ import { sanitizeText } from "@/lib/security/sanitize";
 
 const SettingSchema = z.object({
   type: z.literal("setting"),
-  key: z.enum(["announcement_bar", "hero", "contact"]),
+  key: z.enum(["announcement_bar", "hero", "contact", "bank_details"]),
   value: z.record(z.unknown()),
 });
 

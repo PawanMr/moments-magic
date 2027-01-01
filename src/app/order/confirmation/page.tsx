@@ -84,6 +84,7 @@ export default async function OrderConfirmationPage({
             orderToken={params.token}
             currency={order.currency}
             amount={order.total_amount}
+            bankDetails={settings.bank_details as Record<string, string> | undefined}
           />
         )}
 
