@@ -880,7 +880,7 @@ function createSeedDatabase(): LocalDatabase {
       id: "set-contact",
       key: "contact",
       value: {
-        email: "concierge@momentsandmagic.com",
+        email: "conciergemomentsandmagic@gmail.com",
         phone_lk: "+94 77 000 0000",
         whatsapp: "+94 77 000 0000",
         studio_hours: "Mon – Sat, 9:00 AM – 8:00 PM IST",

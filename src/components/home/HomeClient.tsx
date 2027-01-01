@@ -563,11 +563,11 @@ export function HomeClient({
             </p>
             <div className="flex flex-wrap gap-4 pt-2 text-sm text-[#352923]">
               <a
-                href={`mailto:${contactInfo?.email || "concierge@momentsandmagic.com"}`}
+                href={`mailto:${contactInfo?.email || "conciergemomentsandmagic@gmail.com"}`}
                 className="inline-flex items-center gap-2 hover:text-[#A66C72] transition-colors"
               >
                 <Mail className="w-4 h-4 text-[#A66C72]" />
-                {contactInfo?.email || "concierge@momentsandmagic.com"}
+                {contactInfo?.email || "conciergemomentsandmagic@gmail.com"}
               </a>
               <a
                 href={`https://wa.me/${(contactInfo?.whatsapp || "+94770000000").replace(/\D/g, "")}`}

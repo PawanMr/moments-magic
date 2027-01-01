@@ -239,7 +239,7 @@ export async function sendBrandedEmail(
   payload: BrandedEmailPayload
 ): Promise<EmailSendResult> {
   const apiKey = process.env.RESEND_API_KEY;
-  const fromEmail = process.env.EMAIL_FROM || "Moments & Magic <concierge@momentsandmagic.com>";
+  const fromEmail = process.env.EMAIL_FROM || "Moments & Magic <conciergemomentsandmagic@gmail.com>";
 
   if (!apiKey) {
     return {

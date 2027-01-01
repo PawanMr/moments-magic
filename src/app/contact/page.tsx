@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default async function ContactPage() {
   const [session, settings] = await Promise.all([getCurrentSession(), getSiteSettings()]);
   const contact = (settings.contact || {}) as Record<string, string>;
-  const email = contact.email || "concierge@momentsandmagic.com";
+  const email = contact.email || "conciergemomentsandmagic@gmail.com";
   const whatsapp = contact.whatsapp || "+94 77 000 0000";
 
   return (

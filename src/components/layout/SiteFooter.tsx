@@ -63,8 +63,8 @@ export function SiteFooter() {
           </h3>
           <div className="flex items-start gap-2 text-sm text-[#FFF9F8]/80">
             <Mail className="w-4 h-4 text-[#C6A15B] shrink-0 mt-0.5" />
-            <a href="mailto:concierge@momentsandmagic.com" className="break-all hover:text-[#C6A15B] transition-colors">
-              concierge@momentsandmagic.com
+            <a href="mailto:conciergemomentsandmagic@gmail.com" className="break-all hover:text-[#C6A15B] transition-colors">
+              conciergemomentsandmagic@gmail.com
             </a>
           </div>
           <div className="flex items-center gap-2 text-sm text-[#FFF9F8]/80">

@@ -152,7 +152,7 @@ INSERT INTO public.site_settings (key, value)
 VALUES
   ('announcement_bar', '{"en": "Demo Showcase Ready — Custom Bilingual English & Sinhala Invitations Delivered Worldwide", "si": "ලොව පුරා ඉංග්‍රීසි සහ සිංහල සජීවී ඩිජිටල් ආරාධනා පැය 24–48 කින් ඔබේ අතට", "enabled": true}'::jsonb),
   ('hero', '{"headline_en": "Make Every Moment Unforgettable.", "headline_si": "සෑම මොහොතක්ම අමතක නොවන මතකයක් කරන්න.", "subheadline_en": "Bespoke animated digital invitations crafted with wax-seal elegance, curated music, live countdowns, and effortless RSVP tracking for Sri Lanka & worldwide celebrations.", "subheadline_si": "ශ්‍රී ලංකාව සහ ලොව පුරා සැමරුම් සඳහා සජීවී සංගීතය, ගණන් කිරීමේ ඔරලෝසු සහ RSVP සහිත අලංකාර ඩිජිටල් ආරාධනා."}'::jsonb),
-  ('contact', '{"email": "concierge@momentsandmagic.com", "phone_lk": "+94 77 000 0000", "whatsapp": "+94 77 000 0000", "studio_hours": "Mon – Sat, 9:00 AM – 8:00 PM IST"}'::jsonb)
+  ('contact', '{"email": "conciergemomentsandmagic@gmail.com", "phone_lk": "+94 77 000 0000", "whatsapp": "+94 77 000 0000", "studio_hours": "Mon – Sat, 9:00 AM – 8:00 PM IST"}'::jsonb)
 ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value;
 
 -- 6. DEMO PUBLISHED INVITATIONS (Clearly labeled as demo examples)
