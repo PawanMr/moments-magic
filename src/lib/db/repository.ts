@@ -960,8 +960,9 @@ export async function listOrdersForCustomer(profileId: string, email: string): P
     const orderIds = orderIdsFrom(orderList);
     const invIds = orderList.map((o) => o.invitation_id).filter(Boolean) as string[];
 
-    const [invRes, revRes, payRes, uplRes, tplRes, pkgRes] = await Promise.all([
+    const [invByIdRes, invByOrderRes, revRes, payRes, uplRes, tplRes, pkgRes] = await Promise.all([
       invIds.length ? supabase.from("invitations").select("*").in("id", invIds) : { data: [] },
+      orderIds.length ? supabase.from("invitations").select("*").in("order_id", orderIds) : { data: [] },
       orderIds.length ? supabase.from("revisions").select("*").in("order_id", orderIds) : { data: [] },
       orderIds.length ? supabase.from("payments").select("*").in("order_id", orderIds) : { data: [] },
       orderIds.length ? supabase.from("order_uploads").select("*").in("order_id", orderIds) : { data: [] },
@@ -969,9 +970,15 @@ export async function listOrdersForCustomer(profileId: string, email: string): P
       supabase.from("packages").select("*"),
     ]);
 
+    const invMap = new Map<string, Invitation>();
+    for (const row of [...(invByIdRes.data || []), ...(invByOrderRes.data || [])]) {
+      const inv = row as Invitation;
+      invMap.set(inv.id, inv);
+    }
+
     return {
       orders: orderList,
-      invitations: (invRes.data || []) as Invitation[],
+      invitations: Array.from(invMap.values()),
       revisions: (revRes.data || []) as Revision[],
       payments: (payRes.data || []) as Payment[],
       uploads: (uplRes.data || []) as OrderUpload[],
